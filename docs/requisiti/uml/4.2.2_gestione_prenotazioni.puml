@@ -1,0 +1,56 @@
+@startuml
+skinparam dpi 300
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 30
+skinparam ranksep 110
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #475569
+}
+
+actor "Amministratore\n(Operatore Segreteria)" as Admin
+
+rectangle "Sistema UniBook - Gestione Prenotazioni e Calendario" {
+
+  package "Area 3: Gestione Prenotazioni e Calendario" {
+    usecase "UC3.1 - Cercare aule disponibili" as UC3_1
+    usecase "UC3.2 - Creare prenotazione" as UC3_2
+    usecase "UC3.3 - Creare prenotazione ricorrente" as UC3_3
+    usecase "UC3.4 - Verificare conflitti" as UC3_4
+    usecase "UC3.5 - Visualizzare prenotazioni" as UC3_5
+    usecase "UC3.6 - Modificare prenotazione" as UC3_6
+    usecase "UC3.7 - Cancellare prenotazione" as UC3_7
+    usecase "UC3.8 - Cancellare serie futura" as UC3_8
+    usecase "UC3.9 - Visualizzare calendario giornaliero" as UC3_9
+    usecase "UC3.10 - Visualizzare calendario settimanale" as UC3_10
+  }
+}
+
+' --- Associazioni Amministratore (linee semplici) ---
+Admin -- UC3_1
+Admin -- UC3_2
+Admin -- UC3_3
+Admin -- UC3_5
+Admin -- UC3_6
+Admin -- UC3_7
+Admin -- UC3_8
+
+' --- Relazioni <<extend>> (da prenotazione precompilata verso ricerca) ---
+UC3_2 .up.> UC3_1 : <<extend>>
+UC3_3 .up.> UC3_1 : <<extend>>
+
+' --- Generalizzazione Viste Calendario ---
+UC3_9 -up-|> UC3_5
+UC3_10 -up-|> UC3_5
+
+' --- Relazioni <<include>> verso Verifica Conflitti (UC3.4) ---
+UC3_2 .right.> UC3_4 : <<include>>
+UC3_3 .right.> UC3_4 : <<include>>
+UC3_6 .right.> UC3_4 : <<include>>
+
+@enduml

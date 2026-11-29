@@ -1,0 +1,54 @@
+@startuml
+skinparam dpi 300
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 30
+skinparam ranksep 100
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #475569
+}
+
+actor "Amministratore\n(Operatore Segreteria)" as Admin
+
+rectangle "Sistema UniBook - Gestione Anagrafiche" {
+
+  package "Area 1: Gestione Aule" {
+    usecase "UC1.1 - Inserire aula" as UC1_1
+    usecase "UC1.2 - Modificare aula" as UC1_2
+    usecase "UC1.3 - Eliminare aula" as UC1_3
+    usecase "UC1.4 - Visualizzare elenco aule" as UC1_4
+    usecase "UC1.5 - Cercare aule" as UC1_5
+  }
+
+  package "Area 2: Gestione Docenti" {
+    usecase "UC2.1 - Inserire docente" as UC2_1
+    usecase "UC2.2 - Modificare docente" as UC2_2
+    usecase "UC2.3 - Eliminare docente" as UC2_3
+    usecase "UC2.4 - Visualizzare elenco docenti" as UC2_4
+    usecase "UC2.5 - Cercare docenti" as UC2_5
+  }
+}
+
+' --- Associazioni Amministratore (linee semplici) ---
+Admin -- UC1_1
+Admin -- UC1_2
+Admin -- UC1_3
+Admin -- UC1_4
+Admin -- UC1_5
+
+Admin -- UC2_1
+Admin -- UC2_2
+Admin -- UC2_3
+Admin -- UC2_4
+Admin -- UC2_5
+
+' --- Relazioni <<extend>> ---
+UC1_5 .up.> UC1_4 : <<extend>>
+UC2_5 .up.> UC2_4 : <<extend>>
+
+@enduml
