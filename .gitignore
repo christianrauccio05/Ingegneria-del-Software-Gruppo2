@@ -25,3 +25,14 @@ replay_pid*
 
 # Maven
 target/
+
+# IDE personal settings
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+
+# Local runtime data (avoid pushing test CSVs)
+aule.csv
+docenti.csv
+prenotazioni.csv
