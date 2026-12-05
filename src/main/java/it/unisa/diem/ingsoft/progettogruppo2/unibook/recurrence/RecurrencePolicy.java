@@ -1,14 +1,19 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file RecurrencePolicy.java
+ * @brief Interfaccia per le strategie di generazione di date ricorrenti.
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence;
 
-/**
- *
- * @author domenicoroseti
- */
-public class RecurrencePolicy {
-    
+import java.time.LocalDate;
+import java.util.List;
+
+public interface RecurrencePolicy {
+
+    /**
+     * @brief Genera la lista ordinata delle date comprese nell'intervallo specificato.
+     * @param dataInizio Prima data della serie.
+     * @param dataFine Data limite inclusa della serie.
+     * @return Lista delle date generate.
+     */
+    List<LocalDate> generaDate(LocalDate dataInizio, LocalDate dataFine);
 }

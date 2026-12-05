@@ -1,14 +1,16 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file WeeklyRecurrence.java
+ * @brief Implementazione della ricorrenza settimanale (+7 giorni) tra due date.
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence;
 
-/**
- *
- * @author domenicoroseti
- */
-public class WeeklyRecurrence {
-    
+import java.time.LocalDate;
+import java.util.List;
+
+public class WeeklyRecurrence implements RecurrencePolicy {
+
+    @Override
+    public List<LocalDate> generaDate(LocalDate dataInizio, LocalDate dataFine) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
