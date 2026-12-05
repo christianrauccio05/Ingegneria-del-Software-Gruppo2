@@ -17,7 +17,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.exception;
 public class PersistenzaException extends Exception {
     /**
      * @brief Costruisce l'eccezione con un messaggio descrittivo.
-     * @param message Messaggio di errore.
+     * @param[in] message Messaggio di errore.
      */
     public PersistenzaException(String message) {
         super(message);
@@ -25,8 +25,8 @@ public class PersistenzaException extends Exception {
 
     /**
      * @brief Costruisce l'eccezione con un messaggio e la causa originale.
-     * @param message Messaggio di errore.
-     * @param cause Eccezione originale.
+     * @param[in] message Messaggio di errore.
+     * @param[in] cause Eccezione originale.
      */
     public PersistenzaException(String message, Throwable cause) {
         super(message, cause);
