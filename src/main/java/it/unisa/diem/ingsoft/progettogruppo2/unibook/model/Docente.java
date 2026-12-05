@@ -24,7 +24,11 @@ public class Docente {
      * @brief Costruisce una nuova istanza di Docente.
      * @param[in] email Indirizzo e-mail istituzionale univoco del docente. 
      * @param[in] nome Nome del docente.
-     * @param[in] cognome Cognome del docente. 
+     * @param[in] cognome Cognome del docente.
+     * @pre `email != null && !email.trim().isEmpty()` (formato email istituzionale valido)
+     * @pre `nome != null && !nome.trim().isEmpty()`
+     * @pre `cognome != null && !cognome.trim().isEmpty()`
+     * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
      */
     public Docente(String email, String nome, String cognome) {
         throw new UnsupportedOperationException("Not supported yet.");
