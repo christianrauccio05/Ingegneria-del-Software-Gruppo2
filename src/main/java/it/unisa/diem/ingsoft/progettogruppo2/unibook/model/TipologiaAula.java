@@ -1,7 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file TipologiaAula.java
+ * @brief Enumerazione delle tipologie di spazio didattico gestite da UniBook.
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.model;
 
@@ -9,6 +8,14 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.model;
  *
  * @author chris
  */
-public class TipologiaAula {
+public enum TipologiaAula {
+    /**
+     * @brief Aula didattica tradizionale.
+     */
+    AULA,
     
+    /**
+     * @brief Laboratorio attrezzato per attività pratiche.
+     */
+    LABORATORIO
 }
