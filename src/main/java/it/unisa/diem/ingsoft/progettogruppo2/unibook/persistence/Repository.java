@@ -33,3 +33,4 @@ public interface Repository<T> {
      */
     void salvaTutti(List<T> elementi) throws PersistenzaException;
 }
+
