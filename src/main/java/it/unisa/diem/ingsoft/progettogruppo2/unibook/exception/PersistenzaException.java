@@ -32,3 +32,5 @@ public class PersistenzaException extends Exception {
         super(message, cause);
     }
 }
+
+
