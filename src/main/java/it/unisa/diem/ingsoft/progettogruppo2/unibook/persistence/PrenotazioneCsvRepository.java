@@ -49,3 +49,4 @@ public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
+

@@ -61,3 +61,4 @@ public abstract class CsvRepository<T> implements Repository<T> {
      */
     protected abstract T fromCsvRow(String riga) throws PersistenzaException;
 }
+
