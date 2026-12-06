@@ -51,6 +51,7 @@ public class Prenotazione {
      * @pre `nomeAttivita != null && !nomeAttivita.trim().isEmpty()`
      * @pre `data != null && oraInizio != null && oraFine != null && oraFine.isAfter(oraInizio)`
      * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
+     * @throws IllegalArgumentException
      */
     public Prenotazione(String id, String codiceAula, String emailDocente, Aula aula, Docente docente, TipologiaAttivita tipologiaAttivita, String nomeAttivita, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idSerieRicorrente) {
         throw new UnsupportedOperationException("Not supported yet.");

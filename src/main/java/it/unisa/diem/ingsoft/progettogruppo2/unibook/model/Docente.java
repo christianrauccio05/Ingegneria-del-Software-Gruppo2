@@ -29,6 +29,7 @@ public class Docente {
      * @pre `nome != null && !nome.trim().isEmpty()`
      * @pre `cognome != null && !cognome.trim().isEmpty()`
      * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
+     * @throws IllegalArgumentException
      */
     public Docente(String email, String nome, String cognome) {
         throw new UnsupportedOperationException("Not supported yet.");
