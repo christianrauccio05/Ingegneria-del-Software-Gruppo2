@@ -35,3 +35,4 @@ public class AulaCsvRepository extends CsvRepository<Aula> {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
+
