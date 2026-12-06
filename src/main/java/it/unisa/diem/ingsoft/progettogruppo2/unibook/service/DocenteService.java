@@ -1,6 +1,6 @@
 /**
  * @file DocenteService.java
- * @brief Servizio di business logic per la gestione dell'anagrafica dei docenti.
+ * @brief Servizio di business logic per la gestione dell'anagrafica dei docenti (requisiti BF02, FI2.1–FI2.7, UC2).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.service;
 
@@ -12,29 +12,96 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * @brief Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica dei docenti.
+ * @invariant `repository != null && docenti != null`
+ */
 public class DocenteService {
 
     private final Repository<Docente> repository;
     private final List<Docente> docenti;
 
+    /**
+     * @brief Costruisce il servizio di gestione docenti collegandolo al relativo repository.
+     * @param[in] repository Repository utilizzato per caricare e salvare l'anagrafica dei docenti.
+     * @pre `repository != null`
+     * @post L'istanza è inizializzata con una lista in memoria vuota e pronta al caricamento.
+     */
     public DocenteService(Repository<Docente> repository) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public void carica() throws PersistenzaException { throw new UnsupportedOperationException("Not supported yet."); }
-    public void salva() throws PersistenzaException { throw new UnsupportedOperationException("Not supported yet."); }
-    public List<Docente> getTutti() { throw new UnsupportedOperationException("Not supported yet."); }
-    public Optional<Docente> cercaPerMatricola(String matricola) { throw new UnsupportedOperationException("Not supported yet."); }
+    /**
+     * @brief Carica in memoria tutti i docenti dall'archivio persistente (requisito FI5.2).
+     * @post La collezione in memoria riflette il contenuto dell'archivio persistente.
+     * @throws PersistenzaException Se si verifica un errore di lettura o parsing dal file CSV.
+     */
+    public void carica() throws PersistenzaException {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 
+    /**
+     * @brief Salva sull'archivio persistente l'intera anagrafica dei docenti in memoria (requisito FI5.1).
+     * @post Tutti i docenti in memoria risultano salvati in modo persistente.
+     * @throws PersistenzaException Se si verifica un errore di scrittura su file CSV.
+     */
+    public void salva() throws PersistenzaException {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Restituisce l'elenco completo dei docenti registrati (requisito FI2.5).
+     * @return Lista dei docenti presenti in anagrafica.
+     * @post Il valore restituito non è mai `null`.
+     */
+    public List<Docente> getTutti() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Ricerca un docente tramite il suo indirizzo e-mail istituzionale univoco (case-insensitive) (requisito FI2.7).
+     * @param[in] email Indirizzo e-mail istituzionale del docente da cercare.
+     * @return `Optional` contenente il docente trovato, oppure `Optional.empty()` se assente o e-mail non valida.
+     */
+    public Optional<Docente> cercaPerEmail(String email) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Registra un nuovo docente in anagrafica verificando validità sintattica e univocità dell'e-mail (requisiti FI2.1, FI2.2).
+     * @param[in] docente Nuova istanza di `Docente` da registrare.
+     * @pre `docente != null`
+     * @post Il docente è aggiunto all'elenco in memoria e l'archivio è aggiornato su file.
+     * @throws ValidazioneException Se i campi sono vuoti, contengono `;` o l'e-mail non rispetta il formato istituzionale.
+     * @throws DuplicatoException Se esiste già un docente registrato con lo stesso indirizzo e-mail (case-insensitive).
+     * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
+     */
     public void aggiungi(Docente docente) throws ValidazioneException, DuplicatoException, PersistenzaException {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
+    /**
+     * @brief Aggiorna nome e/o cognome di un docente esistente mantenendone invariata l'e-mail istituzionale (requisito FI2.3).
+     * @param[in] docenteModificato Istanza di `Docente` contenente l'e-mail esistente e i dati anagrafici aggiornati.
+     * @pre `docenteModificato != null`
+     * @post I dati del docente corrispondente sono aggiornati in memoria e salvati su file.
+     * @throws ValidazioneException Se il docente non esiste in anagrafica oppure nome/cognome violano i vincoli di dominio.
+     * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
+     */
     public void modifica(Docente docenteModificato) throws ValidazioneException, PersistenzaException {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public void elimina(String matricola, boolean haPrenotazioniAssociate) throws ValidazioneException, PersistenzaException {
+    /**
+     * @brief Elimina un docente dall'anagrafica solo se non risultano prenotazioni future a suo carico (requisito FI2.4).
+     * @param[in] email Indirizzo e-mail istituzionale del docente da rimuovere.
+     * @param[in] haPrenotazioniFuture `true` se esistono prenotazioni future associate al docente, `false` altrimenti.
+     * @pre `email != null && !email.trim().isEmpty()`
+     * @post Il docente è rimosso dall'anagrafica in memoria e su file, preservando eventuali prenotazioni passate storiche.
+     * @throws ValidazioneException Se l'e-mail è invalida, il docente non esiste oppure `haPrenotazioniFuture` è `true`.
+     * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
+     */
+    public void elimina(String email, boolean haPrenotazioniFuture) throws ValidazioneException, PersistenzaException {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
