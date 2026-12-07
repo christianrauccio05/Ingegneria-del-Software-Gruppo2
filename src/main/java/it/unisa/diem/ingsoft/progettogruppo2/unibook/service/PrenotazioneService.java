@@ -21,6 +21,7 @@ import java.util.List;
 /**
  * @brief Coordina la logica applicativa delle prenotazioni singole e ricorrenti e la ricerca delle aule libere.
  * @invariant `repository != null && conflictChecker != null && recurrencePolicy != null && prenotazioni != null`
+ * @author Domenico Roseti
  */
 public class PrenotazioneService {
 

@@ -10,6 +10,7 @@ import java.util.List;
 
 /**
 * @brief Verifica l'assenza di sovrapposizioni orarie su aula, docente e margine post-esame di 60 minuti.
+* @author Domenico Roseti
 */
 public class ConflictChecker {
 
