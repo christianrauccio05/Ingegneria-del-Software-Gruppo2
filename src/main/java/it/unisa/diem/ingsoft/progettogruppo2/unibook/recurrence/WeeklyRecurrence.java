@@ -9,6 +9,7 @@ import java.util.List;
 
 /**
 * @brief Strategia concreta che genera una serie di date a cadenza settimanale (intervalli di 7 giorni).
+* @author Domenico Roseti
 */
 public class WeeklyRecurrence implements RecurrencePolicy {
 
