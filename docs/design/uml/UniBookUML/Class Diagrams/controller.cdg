@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="Ingegneria-del-Software-Gruppo2">
+  <ClassDiagramComponents>
+    <Class name="AuleController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="287.0" yPosition="368.0">
+      <Fields>
+        <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initServices" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+        </Method>
+        <Method name="onAggiungiAula" returnType="void" visibility="private"/>
+        <Method name="onModificaAula" returnType="void" visibility="private"/>
+        <Method name="onEliminaAula" returnType="void" visibility="private"/>
+        <Method name="onFiltraAule" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="CalendarioController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="20.0" yPosition="1103.0">
+      <Fields>
+        <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="docenteService" type="DocenteService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initServices" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="DocenteService" name="docenteService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+        </Method>
+        <Method name="onNuovaPrenotazione" returnType="void" visibility="private"/>
+        <Method name="onModificaPrenotazione" returnType="void" visibility="private"/>
+        <Method name="onEliminaPrenotazione" returnType="void" visibility="private"/>
+        <Method name="onApplicaFiltri" returnType="void" visibility="private"/>
+        <Method name="onResetFiltri" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="DocentiController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="101.0" yPosition="724.0">
+      <Fields>
+        <Field name="docenteService" type="DocenteService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initServices" returnType="void" visibility="public">
+          <Argument type="DocenteService" name="docenteService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+        </Method>
+        <Method name="onAggiungiDocente" returnType="void" visibility="private"/>
+        <Method name="onModificaDocente" returnType="void" visibility="private"/>
+        <Method name="onEliminaDocente" returnType="void" visibility="private"/>
+        <Method name="onFiltraDocenti" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="MainController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="1137.0" yPosition="1169.0">
+      <Fields>
+        <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="docenteService" type="DocenteService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initServices" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="DocenteService" name="docenteService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+        </Method>
+        <Method name="mostraCalendario" returnType="void" visibility="private"/>
+        <Method name="mostraAule" returnType="void" visibility="private"/>
+        <Method name="mostraDocenti" returnType="void" visibility="private"/>
+        <Method name="mostraRicercaDisponibilita" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="PrenotazioneDialogController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="843.0" yPosition="284.0">
+      <Fields>
+        <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="docenteService" type="DocenteService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+        <Field name="prenotazioneInModifica" type="Prenotazione" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initDati" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="DocenteService" name="docenteService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+          <Argument type="Prenotazione" name="prenotazioneInModifica"/>
+        </Method>
+        <Method name="onConferma" returnType="void" visibility="private"/>
+        <Method name="onAnnulla" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="RicercaDisponibilitaController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="2532.0" yPosition="839.0">
+      <Fields>
+        <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="initServices" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+        </Method>
+        <Method name="onCercaAuleLibere" returnType="void" visibility="private"/>
+        <Method name="onPrenotaAulaSelezionata" returnType="void" visibility="private"/>
+      </Methods>
+    </Class>
+    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1761.0" yPosition="52.0">
+      <Fields>
+        <Field name="id" type="String" visibility="private" isFinal="true"/>
+        <Field name="codiceAula" type="String" visibility="private"/>
+        <Field name="emailDocente" type="String" visibility="private"/>
+        <Field name="aula" type="Aula" visibility="private"/>
+        <Field name="docente" type="Docente" visibility="private"/>
+        <Field name="tipologiaAttivita" type="TipologiaAttivita" visibility="private"/>
+        <Field name="nomeAttivita" type="String" visibility="private"/>
+        <Field name="data" type="LocalDate" visibility="private"/>
+        <Field name="oraInizio" type="LocalTime" visibility="private"/>
+        <Field name="oraFine" type="LocalTime" visibility="private"/>
+        <Field name="idSerieRicorrente" type="String" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="id"/>
+          <Argument type="String" name="codiceAula"/>
+          <Argument type="String" name="emailDocente"/>
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Docente" name="docente"/>
+          <Argument type="TipologiaAttivita" name="tipologiaAttivita"/>
+          <Argument type="String" name="nomeAttivita"/>
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+          <Argument type="String" name="idSerieRicorrente"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getId" returnType="String" visibility="public"/>
+        <Method name="getCodiceAula" returnType="String" visibility="public"/>
+        <Method name="getEmailDocente" returnType="String" visibility="public"/>
+        <Method name="getAula" returnType="Aula" visibility="public"/>
+        <Method name="setAula" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="getDocente" returnType="Docente" visibility="public"/>
+        <Method name="setDocente" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="getTipologiaAttivita" returnType="TipologiaAttivita" visibility="public"/>
+        <Method name="setTipologiaAttivita" returnType="void" visibility="public">
+          <Argument type="TipologiaAttivita" name="tipologiaAttivita"/>
+        </Method>
+        <Method name="getNomeAttivita" returnType="String" visibility="public"/>
+        <Method name="setNomeAttivita" returnType="void" visibility="public">
+          <Argument type="String" name="nomeAttivita"/>
+        </Method>
+        <Method name="getData" returnType="LocalDate" visibility="public"/>
+        <Method name="setData" returnType="void" visibility="public">
+          <Argument type="LocalDate" name="data"/>
+        </Method>
+        <Method name="getOraInizio" returnType="LocalTime" visibility="public"/>
+        <Method name="setOraInizio" returnType="void" visibility="public">
+          <Argument type="LocalTime" name="oraInizio"/>
+        </Method>
+        <Method name="getOraFine" returnType="LocalTime" visibility="public"/>
+        <Method name="setOraFine" returnType="void" visibility="public">
+          <Argument type="LocalTime" name="oraFine"/>
+        </Method>
+        <Method name="getIdSerieRicorrente" returnType="String" visibility="public"/>
+        <Method name="isRicorrente" returnType="boolean" visibility="public"/>
+        <Method name="getOraFineEffettiva" returnType="LocalTime" visibility="public"/>
+        <Method name="equals" returnType="boolean" visibility="public">
+          <Argument type="Object" name="o"/>
+        </Method>
+        <Method name="hashCode" returnType="int" visibility="public"/>
+        <Method name="toString" returnType="String" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="AulaService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="2453.0" yPosition="1680.0">
+      <Fields>
+        <Field name="repository" type="Repository&lt;Aula&gt;" visibility="private" isFinal="true"/>
+        <Field name="aule" type="List&lt;Aula&gt;" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Repository&lt;Aula&gt;" name="repository"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="carica" returnType="void" visibility="public"/>
+        <Method name="salva" returnType="void" visibility="public"/>
+        <Method name="getTutte" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="cercaPerCodice" returnType="Optional&lt;Aula&gt;" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="aggiungi" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="modifica" returnType="void" visibility="public">
+          <Argument type="Aula" name="aulaModificata"/>
+        </Method>
+        <Method name="elimina" returnType="void" visibility="public">
+          <Argument type="String" name="codice"/>
+          <Argument type="boolean" name="haPrenotazioniFuture"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="8.0" yPosition="1802.0">
+      <Fields>
+        <Field name="repository" type="Repository&lt;Docente&gt;" visibility="private" isFinal="true"/>
+        <Field name="docenti" type="List&lt;Docente&gt;" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Repository&lt;Docente&gt;" name="repository"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="carica" returnType="void" visibility="public"/>
+        <Method name="salva" returnType="void" visibility="public"/>
+        <Method name="getTutti" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="cercaPerEmail" returnType="Optional&lt;Docente&gt;" visibility="public">
+          <Argument type="String" name="email"/>
+        </Method>
+        <Method name="aggiungi" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="modifica" returnType="void" visibility="public">
+          <Argument type="Docente" name="docenteModificato"/>
+        </Method>
+        <Method name="elimina" returnType="void" visibility="public">
+          <Argument type="String" name="email"/>
+          <Argument type="boolean" name="haPrenotazioniFuture"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="PrenotazioneService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="884.0" yPosition="1597.0">
+      <Fields>
+        <Field name="repository" type="Repository&lt;Prenotazione&gt;" visibility="private" isFinal="true"/>
+        <Field name="conflictChecker" type="ConflictChecker" visibility="private" isFinal="true"/>
+        <Field name="recurrencePolicy" type="RecurrencePolicy" visibility="private" isFinal="true"/>
+        <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Repository&lt;Prenotazione&gt;" name="repository"/>
+          <Argument type="ConflictChecker" name="conflictChecker"/>
+          <Argument type="RecurrencePolicy" name="recurrencePolicy"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="carica" returnType="void" visibility="public"/>
+        <Method name="salva" returnType="void" visibility="public"/>
+        <Method name="getTutte" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="creaSingola" returnType="Prenotazione" visibility="public">
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Docente" name="docente"/>
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+          <Argument type="TipologiaAttivita" name="tipologia"/>
+          <Argument type="String" name="descrizione"/>
+        </Method>
+        <Method name="creaRicorrente" returnType="List&lt;Prenotazione&gt;" visibility="public">
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Docente" name="docente"/>
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFineSerie"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+          <Argument type="TipologiaAttivita" name="tipologia"/>
+          <Argument type="String" name="descrizione"/>
+        </Method>
+        <Method name="modificaSingola" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="aggiornata"/>
+        </Method>
+        <Method name="eliminaSingola" returnType="void" visibility="public">
+          <Argument type="String" name="idPrenotazione"/>
+        </Method>
+        <Method name="eliminaSerie" returnType="void" visibility="public">
+          <Argument type="String" name="idSerie"/>
+        </Method>
+        <Method name="filtraPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public">
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Docente" name="docente"/>
+          <Argument type="TipologiaAttivita" name="tipologia"/>
+          <Argument type="LocalDate" name="dal"/>
+          <Argument type="LocalDate" name="al"/>
+        </Method>
+        <Method name="trovaAuleLibere" returnType="List&lt;Aula&gt;" visibility="public">
+          <Argument type="List&lt;Aula&gt;" name="catalogoAule"/>
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+          <Argument type="int" name="capienzaMinima"/>
+          <Argument type="TipologiaAula" name="tipologia"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioni" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneInModifica" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
