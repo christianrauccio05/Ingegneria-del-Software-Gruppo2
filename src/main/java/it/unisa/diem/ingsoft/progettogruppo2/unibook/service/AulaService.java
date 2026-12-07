@@ -15,6 +15,7 @@ import java.util.Optional;
 /**
  * @brief Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica delle aule.
  * @invariant `repository != null && aule != null`
+ * @author Domenico Roseti
  */
 public class AulaService {
 

@@ -15,6 +15,7 @@ import java.util.Optional;
 /**
  * @brief Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica dei docenti.
  * @invariant `repository != null && docenti != null`
+ * @author Domenico Roseti
  */
 public class DocenteService {
 
