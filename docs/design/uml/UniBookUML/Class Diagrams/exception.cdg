@@ -2,7 +2,7 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.exception">
   <ClassDiagramComponents>
-    <Class name="ConflittoException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="20.0" yPosition="20.0">
+    <Class name="ConflittoException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="357.0" yPosition="405.0">
       <Fields>
         <Field name="dateInConflitto" type="List&lt;LocalDate&gt;" visibility="private" isFinal="true"/>
       </Fields>
@@ -23,7 +23,7 @@
         <Method name="getDateInConflitto" returnType="List&lt;LocalDate&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="DuplicatoException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="320.0" yPosition="20.0">
+    <Class name="DuplicatoException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="105.0" yPosition="180.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -36,7 +36,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="PersistenzaException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Class name="PersistenzaException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="1077.0" yPosition="180.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -49,7 +49,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="ValidazioneException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="920.0" yPosition="20.0">
+    <Class name="ValidazioneException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="868.0" yPosition="405.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -60,8 +60,18 @@
           <Argument type="Throwable" name="cause"/>
         </Constructor>
       </Constructors>
+      <Methods/>
+    </Class>
+    <Class name="Exception" package="java.lang" visibility="public" xPosition="763.0" yPosition="-3.0">
+      <Fields/>
+      <Constructors/>
       <Methods/>
     </Class>
   </ClassDiagramComponents>
-  <ClassDiagramRelations/>
+  <ClassDiagramRelations>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneException" target="java.lang.Exception"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaException" target="java.lang.Exception"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.DuplicatoException" target="java.lang.Exception"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ConflittoException" target="java.lang.Exception"/>
+  </ClassDiagramRelations>
 </ClassDiagram>
