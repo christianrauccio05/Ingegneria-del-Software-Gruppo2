@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_conflict_checker =
+[
+    [ "verificaConflitti", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_conflict_checker.html#a5e710965620f8eb0b983e41e4a4e9101", null ]
+];

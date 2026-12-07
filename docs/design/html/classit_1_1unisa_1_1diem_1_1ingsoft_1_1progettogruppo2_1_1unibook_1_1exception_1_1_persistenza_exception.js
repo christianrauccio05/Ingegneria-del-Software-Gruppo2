@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception =
+[
+    [ "PersistenzaException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html#ae3b08abe2b8858ec2aceba80c33d7710", null ],
+    [ "PersistenzaException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html#a17dd0b8d9a8851f51b337bf49a2322e3", null ]
+];

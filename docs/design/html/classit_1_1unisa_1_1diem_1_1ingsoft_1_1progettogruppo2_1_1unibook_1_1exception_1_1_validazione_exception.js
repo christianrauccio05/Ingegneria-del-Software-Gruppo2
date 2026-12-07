@@ -1,0 +1,5 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception =
+[
+    [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html#ac00500dad37c92adc4ed5646321d1d8e", null ],
+    [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html#accda8f2b18ee64a24d81d2b041baa836", null ]
+];

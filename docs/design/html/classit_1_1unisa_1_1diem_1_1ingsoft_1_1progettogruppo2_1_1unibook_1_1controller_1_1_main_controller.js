@@ -1,0 +1,4 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_main_controller =
+[
+    [ "initServices", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_main_controller.html#ab5473a9ca428b7fa211127093ecc1342", null ]
+];

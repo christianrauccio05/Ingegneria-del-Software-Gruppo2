@@ -1,0 +1,27 @@
+var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione =
+[
+    [ "Prenotazione", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#ac25c9e92a39905b99b7cb3e3f597ddd5", null ],
+    [ "equals", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a7e25bff7c9ed4d2e0b6774f5457015a7", null ],
+    [ "getAula", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#ae880aed6458b417dc19a99ad4587b592", null ],
+    [ "getCodiceAula", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a6b797ba848a5f2b944d3392eae454b0c", null ],
+    [ "getData", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a8afe547d57ee9cc2a9bf4842031c695c", null ],
+    [ "getDocente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#acedec30ba4f96849890251d41af80697", null ],
+    [ "getEmailDocente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a1863605c53757a82788a7d945c891c9f", null ],
+    [ "getId", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#ab2b88f7be1822babc97a827467d488cc", null ],
+    [ "getIdSerieRicorrente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#aa6ad7fb078a8029a0971c46dd7225490", null ],
+    [ "getNomeAttivita", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a79e100a529cfade6217d87b68ca27a7c", null ],
+    [ "getOraFine", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a499581a3ed06a37aa98d77039f7f563a", null ],
+    [ "getOraFineEffettiva", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a781bf3953c4df415cfd3006f670cbbd8", null ],
+    [ "getOraInizio", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#af6d59ef7faaf8413080bf53377d2075e", null ],
+    [ "getTipologiaAttivita", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#af7e192d1273e81058cb11bdc48c6e88f", null ],
+    [ "hashCode", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a5ac52fa5e02233e4467a056b9f6d34be", null ],
+    [ "isRicorrente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#afa293f94a4dcc1624bc0c2bb0c429472", null ],
+    [ "setAula", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#afaa65d443664196d561d3bd3bbc1cda2", null ],
+    [ "setData", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a7c57973764e852b943dfece4528622b2", null ],
+    [ "setDocente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#ae6b968f9d29bee53c666a5afe2265db8", null ],
+    [ "setNomeAttivita", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a78f2790cbe4adf939b95d4ad25e89d27", null ],
+    [ "setOraFine", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a4980f03c92c98470dc1b196d0881e0a5", null ],
+    [ "setOraInizio", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a89e64c1a0b9a43bd6a704145c9621796", null ],
+    [ "setTipologiaAttivita", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#a48440ff5baf140f2f1186789dea8f62d", null ],
+    [ "toString", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html#ab937b2e8ea670d72e18dfb53c6072268", null ]
+];

@@ -1,0 +1,4 @@
+var interfaceit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1recurrence_1_1_recurrence_policy =
+[
+    [ "generaDate", "interfaceit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1recurrence_1_1_recurrence_policy.html#a167886a90a14fd18db6b3eb8266a5a9d", null ]
+];
