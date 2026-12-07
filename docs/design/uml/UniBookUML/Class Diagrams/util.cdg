@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.util">
+  <ClassDiagramComponents>
+    <Class name="CostantiUniBook" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="20.0" yPosition="20.0">
+      <Fields>
+        <Field name="DELIMITATORE_CSV" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FILE_AULE" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FILE_DOCENTI" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FILE_PRENOTAZIONI" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="ORA_APERTURA" type="LocalTime" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="ORA_CHIUSURA" type="LocalTime" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="DURATA_SLOT_MINUTI" type="int" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="MINUTI_BLOCCO_POST_ESAME" type="int" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FORMATO_DATA" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FORMATO_ORA" type="String" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="INIZIO_PRIMO_SEMESTRE" type="MonthDay" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FINE_PRIMO_SEMESTRE" type="MonthDay" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="INIZIO_SECONDO_SEMESTRE" type="MonthDay" visibility="public" isStatic="true" isFinal="true"/>
+        <Field name="FINE_SECONDO_SEMESTRE" type="MonthDay" visibility="public" isStatic="true" isFinal="true"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="private"/>
+      </Constructors>
+      <Methods/>
+    </Class>
+    <Class name="ValidatoriInput" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="320.0" yPosition="20.0">
+      <Fields/>
+      <Constructors>
+        <Constructor visibility="private"/>
+      </Constructors>
+      <Methods>
+        <Method name="validaStringaNonVuota" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="valore"/>
+          <Argument type="String" name="nomeCampo"/>
+        </Method>
+        <Method name="validaAssenzaDelimitatoreCsv" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="valore"/>
+          <Argument type="String" name="nomeCampo"/>
+        </Method>
+        <Method name="validaEmail" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String" name="email"/>
+        </Method>
+        <Method name="validaInteroPositivo" returnType="void" visibility="public" isStatic="true">
+          <Argument type="int" name="valore"/>
+          <Argument type="String" name="nomeCampo"/>
+        </Method>
+        <Method name="validaGiornoLavorativo" returnType="void" visibility="public" isStatic="true">
+          <Argument type="LocalDate" name="data"/>
+        </Method>
+        <Method name="validaSlotOrario" returnType="void" visibility="public" isStatic="true">
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
+        </Method>
+        <Method name="validaIntervalloDate" returnType="void" visibility="public" isStatic="true">
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFine"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations/>
+</ClassDiagram>
