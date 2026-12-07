@@ -9,6 +9,7 @@ import java.util.List;
 
 /**
 * @brief Contratto per la generazione delle occorrenze temporali di una prenotazione ricorrente (pattern Strategy).
+* @author Domenico Roseti
 */
 public interface RecurrencePolicy {
 
