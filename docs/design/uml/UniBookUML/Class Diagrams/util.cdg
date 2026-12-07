@@ -2,7 +2,7 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.util">
   <ClassDiagramComponents>
-    <Class name="CostantiUniBook" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="20.0" yPosition="20.0">
+    <Class name="CostantiUniBook" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="126.0" yPosition="366.0">
       <Fields>
         <Field name="DELIMITATORE_CSV" type="String" visibility="public" isStatic="true" isFinal="true"/>
         <Field name="FILE_AULE" type="String" visibility="public" isStatic="true" isFinal="true"/>
@@ -24,40 +24,54 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="ValidatoriInput" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="320.0" yPosition="20.0">
+    <Class name="ValidatoriInput" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.util" visibility="public" isFinal="true" xPosition="39.0" yPosition="16.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="private"/>
       </Constructors>
       <Methods>
-        <Method name="validaStringaNonVuota" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaStringaNonVuota" returnType="String" visibility="public" isStatic="true">
           <Argument type="String" name="valore"/>
           <Argument type="String" name="nomeCampo"/>
         </Method>
-        <Method name="validaAssenzaDelimitatoreCsv" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaAssenzaDelimitatoreCsv" returnType="String" visibility="public" isStatic="true">
           <Argument type="String" name="valore"/>
           <Argument type="String" name="nomeCampo"/>
         </Method>
-        <Method name="validaEmail" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaEmail" returnType="String" visibility="public" isStatic="true">
           <Argument type="String" name="email"/>
         </Method>
-        <Method name="validaInteroPositivo" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaInteroPositivo" returnType="String" visibility="public" isStatic="true">
           <Argument type="int" name="valore"/>
           <Argument type="String" name="nomeCampo"/>
         </Method>
-        <Method name="validaGiornoLavorativo" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaGiornoLavorativo" returnType="LocalDate" visibility="public" isStatic="true">
           <Argument type="LocalDate" name="data"/>
         </Method>
-        <Method name="validaSlotOrario" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaSlotOrario" returnType="LocalTime" visibility="public" isStatic="true">
           <Argument type="LocalTime" name="oraInizio"/>
           <Argument type="LocalTime" name="oraFine"/>
         </Method>
-        <Method name="validaIntervalloDate" returnType="void" visibility="public" isStatic="true">
+        <Method name="validaIntervalloDate" returnType="LocalDate" visibility="public" isStatic="true">
           <Argument type="LocalDate" name="dataInizio"/>
           <Argument type="LocalDate" name="dataFine"/>
         </Method>
       </Methods>
     </Class>
+    <Class name="ValidazioneException" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception" visibility="public" xPosition="690.0" yPosition="78.0">
+      <Fields/>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="message"/>
+          <Argument type="Throwable" name="cause"/>
+        </Constructor>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods/>
+    </Class>
   </ClassDiagramComponents>
-  <ClassDiagramRelations/>
+  <ClassDiagramRelations>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.util.ValidatoriInput" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="&lt;&lt;throws&gt;&gt;" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.util.ValidatoriInput" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneException" sourceCardinality="1..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
 </ClassDiagram>
