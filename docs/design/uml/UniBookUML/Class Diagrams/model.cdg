@@ -2,7 +2,7 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.model">
   <ClassDiagramComponents>
-    <Class name="Aula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="20.0" yPosition="20.0">
+    <Class name="Aula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="40.0" yPosition="40.0">
       <Fields>
         <Field name="codice" type="String" visibility="private" isFinal="true"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -56,7 +56,7 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Docente" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="320.0" yPosition="20.0">
+    <Class name="Docente" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="960.0" yPosition="40.0">
       <Fields>
         <Field name="email" type="String" visibility="private" isFinal="true"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -87,7 +87,13 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Enum name="TipologiaAula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="140.0" yPosition="620.0">
+      <Literals>
+        <Literal name="AULA"/>
+        <Literal name="LABORATORIO"/>
+      </Literals>
+    </Enum>
+    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="520.0" yPosition="520.0">
       <Fields>
         <Field name="id" type="String" visibility="private" isFinal="true"/>
         <Field name="codiceAula" type="String" visibility="private"/>
@@ -158,7 +164,7 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Enum name="TipologiaAttivita" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="920.0" yPosition="20.0">
+    <Enum name="TipologiaAttivita" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1520.0" yPosition="680.0">
       <Literals>
         <Literal name="LEZIONE"/>
         <Literal name="ESAME"/>
@@ -166,21 +172,11 @@
         <Literal name="ALTRO"/>
       </Literals>
     </Enum>
-    <Enum name="TipologiaAula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1220.0" yPosition="20.0">
-      <Literals>
-        <Literal name="AULA"/>
-        <Literal name="LABORATORIO"/>
-      </Literals>
-    </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <HasRelation name="docente" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aula" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="tipologiaAttivita" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="tipologia" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aula" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" type="Aggregation" sourceCardinality="0..*" targetCardinality="0..1"/>
+    <HasRelation name="docente" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" type="Aggregation" sourceCardinality="0..*" targetCardinality="0..1"/>
+    <HasRelation name="tipologiaAttivita" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita" type="Aggregation" sourceCardinality="0..*" targetCardinality="1..1"/>
+    <HasRelation name="tipologia" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula" type="Aggregation" sourceCardinality="0..*" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>
