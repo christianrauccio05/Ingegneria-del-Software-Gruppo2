@@ -2,7 +2,15 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence">
   <ClassDiagramComponents>
-    <Class name="WeeklyRecurrence" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence" visibility="public" xPosition="273.0" yPosition="97.0">
+    <Interface name="RecurrencePolicy" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence" visibility="public" xPosition="160.0" yPosition="40.0">
+      <Methods>
+        <Method name="generaDate" returnType="List&lt;LocalDate&gt;" visibility="public">
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFine"/>
+        </Method>
+      </Methods>
+    </Interface>
+    <Class name="WeeklyRecurrence" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence" visibility="public" xPosition="160.0" yPosition="260.0">
       <Fields/>
       <Constructors/>
       <Methods>
@@ -12,14 +20,6 @@
         </Method>
       </Methods>
     </Class>
-    <Interface name="RecurrencePolicy" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence" visibility="public" xPosition="273.0" yPosition="389.0">
-      <Methods>
-        <Method name="generaDate" returnType="List&lt;LocalDate&gt;" visibility="package">
-          <Argument type="LocalDate" name="dataInizio"/>
-          <Argument type="LocalDate" name="dataFine"/>
-        </Method>
-      </Methods>
-    </Interface>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
     <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.WeeklyRecurrence" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.RecurrencePolicy"/>
