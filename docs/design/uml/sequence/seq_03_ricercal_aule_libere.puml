@@ -1,0 +1,62 @@
+@startuml
+title UC3.1 - Ricerca Rapida Aule Disponibili
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":RicercaDisponibilita\nController" as Ctrl
+participant ":AulaService" as AS
+participant ":PrenotazioneService" as PS
+participant "ValidatoriInput" as Val
+participant ":ConflictChecker" as CC
+
+Admin -> Ctrl : inserisce data, fascia oraria, capienza\ne tipologia [onCercaAuleLibere()]
+activate Ctrl
+
+Ctrl -> AS : getTutte()
+activate AS
+AS --> Ctrl : catalogoAule : List<Aula>
+deactivate AS
+
+Ctrl -> PS : trovaAuleLibere(catalogoAule, data,\noraInizio, oraFine, capienzaMinima, tipologia)
+activate PS
+
+PS -> Val : validaGiornoLavorativo(data)
+activate Val
+Val --> PS
+deactivate Val
+
+PS -> Val : validaSlotOrario(oraInizio, oraFine)
+activate Val
+Val --> PS
+deactivate Val
+
+alt data o fascia oraria non valida (ValidazioneException)
+    PS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert errore parametri
+else parametri temporali validi
+    loop per ogni aula in catalogoAule conforme a capienza e tipologia
+        PS -> PS : costruisce Prenotazione di test per aula
+        PS -> CC : verificaConflitti(candidata, prenotazioni, null)
+        activate CC
+        CC --> PS : ok / <<throws>> ConflittoException
+        deactivate CC
+
+        opt nessun conflitto rilevato
+            PS -> PS : aggiunge aula ad auleLibere
+        end
+    end
+
+    PS --> Ctrl : auleLibere : List<Aula>
+    Ctrl --> Admin : aggiorna TableView con le aule disponibili
+end
+
+deactivate PS
+deactivate Ctrl
+@enduml

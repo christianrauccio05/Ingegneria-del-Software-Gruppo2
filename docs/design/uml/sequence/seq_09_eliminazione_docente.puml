@@ -1,0 +1,52 @@
+@startuml
+title UC2.3 / UC4.1 - Eliminazione Docente con Verifica Prenotazioni Future
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":DocentiController" as Ctrl
+participant ":PrenotazioneService" as PS
+participant ":DocenteService" as DS
+participant ":Repository<Docente>" as Repo
+
+Admin -> Ctrl : seleziona docente e clicca Elimina\n[onEliminaDocente()]
+activate Ctrl
+
+Ctrl -> PS : filtraPrenotazioni(null, docenteSelezionato,\nnull, LocalDate.now(), null)
+activate PS
+PS --> Ctrl : prenotazioniFuture : List<Prenotazione>
+deactivate PS
+
+Ctrl -> Ctrl : haPrenotazioniFuture =\n!prenotazioniFuture.isEmpty()
+
+Ctrl -> DS : elimina(docenteSelezionato.getEmail(),\nhaPrenotazioniFuture)
+activate DS
+
+alt haPrenotazioniFuture == true oppure docente assente
+    DS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert (rimozione bloccata:\nprenotazioni future a suo carico)
+else nessuna prenotazione futura
+    DS -> DS : rimuove docente dalla lista in memoria
+    DS -> Repo : salvaTutti(docenti)
+    activate Repo
+    Repo --> DS : ok / <<throws>> PersistenzaException
+    deactivate Repo
+
+    alt salvataggio CSV riuscito
+        DS --> Ctrl : ok
+        Ctrl --> Admin : aggiorna tabella docenti e mostra conferma
+    else PersistenzaException (errore I/O)
+        DS --> Ctrl : <<throws>> PersistenzaException
+        Ctrl --> Admin : mostra Alert errore salvataggio su file
+    end
+end
+
+deactivate DS
+deactivate Ctrl
+@enduml

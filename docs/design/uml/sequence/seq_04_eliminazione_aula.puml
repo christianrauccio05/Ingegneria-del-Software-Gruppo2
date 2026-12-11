@@ -1,0 +1,52 @@
+@startuml
+title UC1.3 / UC4.1 - Eliminazione Aula con Verifica Prenotazioni Future
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":AuleController" as Ctrl
+participant ":PrenotazioneService" as PS
+participant ":AulaService" as AS
+participant ":Repository<Aula>" as Repo
+
+Admin -> Ctrl : seleziona aula e clicca Elimina\n[onEliminaAula()]
+activate Ctrl
+
+Ctrl -> PS : filtraPrenotazioni(aulaSelezionata,\nnull, null, LocalDate.now(), null)
+activate PS
+PS --> Ctrl : prenotazioniFuture : List<Prenotazione>
+deactivate PS
+
+Ctrl -> Ctrl : haPrenotazioniFuture =\n!prenotazioniFuture.isEmpty()
+
+Ctrl -> AS : elimina(aulaSelezionata.getCodice(),\nhaPrenotazioniFuture)
+activate AS
+
+alt haPrenotazioniFuture == true oppure aula assente
+    AS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert (rimozione bloccata:\nprenotazioni future presenti)
+else nessuna prenotazione futura
+    AS -> AS : rimuove aula dalla lista in memoria
+    AS -> Repo : salvaTutti(aule)
+    activate Repo
+    Repo --> AS : ok / <<throws>> PersistenzaException
+    deactivate Repo
+
+    alt salvataggio CSV riuscito
+        AS --> Ctrl : ok
+        Ctrl --> Admin : aggiorna tabella aule e mostra conferma
+    else PersistenzaException (errore I/O)
+        AS --> Ctrl : <<throws>> PersistenzaException
+        Ctrl --> Admin : mostra Alert errore salvataggio su file
+    end
+end
+
+deactivate AS
+deactivate Ctrl
+@enduml

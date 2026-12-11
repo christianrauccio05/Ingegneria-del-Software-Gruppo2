@@ -1,0 +1,59 @@
+@startuml
+title UC3.6 / UC3.4 / UC4.1 - Modifica Prenotazione Singola
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":CalendarioController" as CalCtrl
+participant ":PrenotazioneDialog\nController" as DlgCtrl
+participant ":PrenotazioneService" as PS
+participant "ValidatoriInput" as Val
+participant ":ConflictChecker" as CC
+participant ":Repository\n<Prenotazione>" as Repo
+
+Admin -> CalCtrl : seleziona prenotazione e clicca Modifica\n[onModificaPrenotazione()]
+activate CalCtrl
+
+CalCtrl -> DlgCtrl : initDati(aulaService, docenteService,\nprenotazioneService, prenotazioneSelezionata)
+activate DlgCtrl
+DlgCtrl --> Admin : mostra finestra modale precompilata
+
+Admin -> DlgCtrl : aggiorna dati e clicca Conferma\n[onConferma()]
+
+DlgCtrl -> PS : modificaSingola(aggiornata)
+activate PS
+
+PS -> Val : validaGiornoLavorativo(data) &\nvalidaSlotOrario(oraInizio, oraFine)
+activate Val
+Val --> PS
+deactivate Val
+
+PS -> CC : verificaConflitti(aggiornata, prenotazioni,\naggiornata.getId())
+activate CC
+CC --> PS : ok / <<throws>> ConflittoException
+deactivate CC
+
+alt nessun conflitto rilevato
+    PS -> PS : sostituisce prenotazione in memoria
+    PS -> Repo : salvaTutti(prenotazioni)
+    activate Repo
+    Repo --> PS : ok
+    deactivate Repo
+    PS --> DlgCtrl : ok
+    DlgCtrl --> CalCtrl : chiude finestra modale
+    CalCtrl --> Admin : aggiorna griglia calendario
+else ConflittoException o ValidazioneException
+    PS --> DlgCtrl : <<throws>> ConflittoException /\nValidazioneException
+    DlgCtrl --> Admin : mostra Alert con dettaglio errore
+end
+
+deactivate PS
+deactivate DlgCtrl
+deactivate CalCtrl
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+title UC3.8 / UC4.1 - Cancellazione Occorrenze Future di una Serie Ricorrente
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":CalendarioController" as Ctrl
+participant ":PrenotazioneService" as PS
+participant ":Repository\n<Prenotazione>" as Repo
+
+Admin -> Ctrl : seleziona prenotazione ricorrente e\nclicca Elimina Serie [onEliminaPrenotazione()]
+activate Ctrl
+
+Ctrl -> Ctrl : verifica presenza idSerieRicorrente\ne chiede conferma all'utente
+
+opt Amministratore conferma la cancellazione
+    Ctrl -> PS : eliminaSerie(idSerie)
+    activate PS
+
+    PS -> PS : filtra e rimuove dalla lista in memoria\nsolo le occorrenze future della serie
+
+    PS -> Repo : salvaTutti(prenotazioni)
+    activate Repo
+    Repo --> PS : ok / <<throws>> PersistenzaException
+    deactivate Repo
+
+    alt salvataggio CSV riuscito
+        PS --> Ctrl : ok
+        Ctrl --> Admin : aggiorna griglia calendario e mostra conferma
+    else PersistenzaException (errore I/O)
+        PS --> Ctrl : <<throws>> PersistenzaException
+        Ctrl --> Admin : mostra Alert errore salvataggio su file
+    end
+
+    deactivate PS
+end
+
+deactivate Ctrl
+@enduml

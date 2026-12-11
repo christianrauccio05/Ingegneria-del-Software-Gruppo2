@@ -1,0 +1,77 @@
+@startuml
+title UC4.2 - Avvio Applicazione e Caricamento Archivio
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":UniBookApp" as App
+participant ":AulaService" as AS
+participant "repoAule:\nAulaCsvRepository" as RepoA
+participant ":DocenteService" as DS
+participant "repoDocenti:\nDocenteCsvRepository" as RepoD
+participant "repoPren:\nPrenotazioneCsvRepository" as RepoP
+participant ":PrenotazioneService" as PS
+participant ":MainController" as MainCtrl
+
+Admin -> App : avvia applicazione\n[start(primaryStage)]
+activate App
+
+App -> AS : carica()
+activate AS
+AS -> RepoA : caricaTutti()
+activate RepoA
+RepoA --> AS : List<Aula>
+deactivate RepoA
+AS --> App
+deactivate AS
+
+App -> DS : carica()
+activate DS
+DS -> RepoD : caricaTutti()
+activate RepoD
+RepoD --> DS : List<Docente>
+deactivate RepoD
+DS --> App
+deactivate DS
+
+App -> AS : getTutte()
+activate AS
+AS --> App : List<Aula>
+deactivate AS
+
+App -> DS : getTutti()
+activate DS
+DS --> App : List<Docente>
+deactivate DS
+
+App -> App : costruisce mappaAule\ne mappaDocenti
+
+App -> RepoP : <<create>> PrenotazioneCsvRepository(\nfilePath, mappaAule, mappaDocenti)
+
+App -> PS : carica()
+activate PS
+PS -> RepoP : caricaTutti()
+activate RepoP
+RepoP --> PS : List<Prenotazione> /\n<<throws>> PersistenzaException
+deactivate RepoP
+PS --> App : esito caricamento /\n<<throws>> PersistenzaException
+deactivate PS
+
+opt PersistenzaException (file corrotto o errore I/O)
+    App --> Admin : mostra Alert descrittivo e inizializza\narchivio vuoto senza crash
+end
+
+App -> MainCtrl : initServices(aulaService,\ndocenteService, prenotazioneService)
+activate MainCtrl
+MainCtrl --> App
+deactivate MainCtrl
+
+App --> Admin : visualizza finestra principale\n[primaryStage.show()]
+deactivate App
+@enduml

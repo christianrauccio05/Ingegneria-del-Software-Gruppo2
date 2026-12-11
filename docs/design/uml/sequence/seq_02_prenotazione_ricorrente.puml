@@ -1,0 +1,78 @@
+@startuml
+title UC3.3 / UC3.4 / UC4.1 - Creazione Prenotazione Ricorrente e Controllo Conflitti
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":PrenotazioneDialog\nController" as Ctrl
+participant ":PrenotazioneService" as PS
+participant "ValidatoriInput" as Val
+participant ":RecurrencePolicy" as RP
+participant ":ConflictChecker" as CC
+participant ":Repository\n<Prenotazione>" as Repo
+
+Admin -> Ctrl : compila modulo ricorrente\ne conferma [onConferma()]
+activate Ctrl
+
+Ctrl -> PS : creaRicorrente(aula, docente, dataInizio,\ndataFineSerie, oraInizio, oraFine,\ntipologia, descrizione)
+activate PS
+
+PS -> Val : validaIntervalloDate(dataInizio, dataFineSerie)
+activate Val
+Val --> PS
+deactivate Val
+
+PS -> Val : validaSlotOrario(oraInizio, oraFine)
+activate Val
+Val --> PS
+deactivate Val
+
+PS -> Val : validaStringaNonVuota(descrizione, "descrizione")
+activate Val
+Val --> PS
+deactivate Val
+
+alt dati di input non validi (ValidazioneException)
+    PS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert errore validazione
+else dati di input validi
+    PS -> RP : generaDate(dataInizio, dataFineSerie)
+    activate RP
+    RP --> PS : date : List<LocalDate>
+    deactivate RP
+
+    loop per ogni data in date
+        PS -> PS : istanzia candidata : Prenotazione\n(con stesso idSerieRicorrente)
+        PS -> CC : verificaConflitti(candidata, prenotazioni, null)
+        activate CC
+        CC --> PS : ok / <<throws>> ConflittoException
+        deactivate CC
+
+        opt ConflittoException rilevata
+            PS -> PS : aggiunge data a dateInConflitto
+        end
+    end
+
+    alt dateInConflitto non vuota (controllo atomico fallito)
+        PS --> Ctrl : <<throws>> ConflittoException(dateInConflitto)
+        Ctrl --> Admin : blocca inserimento e mostra\nelenco completo date in conflitto
+    else nessun conflitto su tutte le date
+        PS -> PS : aggiunge tutte le occorrenze\na prenotazioni in memoria
+        PS -> Repo : salvaTutti(prenotazioni)
+        activate Repo
+        Repo --> PS : ok
+        deactivate Repo
+        PS --> Ctrl : nuovePrenotazioni : List<Prenotazione>
+        Ctrl --> Admin : chiude dialogo e aggiorna vista
+    end
+end
+
+deactivate PS
+deactivate Ctrl
+@enduml

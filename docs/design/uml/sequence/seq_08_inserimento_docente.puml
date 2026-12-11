@@ -1,0 +1,70 @@
+@startuml
+title UC2.1 / UC4.1 - Inserimento Nuovo Docente e Controllo Univocità E-mail
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":DocentiController" as Ctrl
+participant ":DocenteService" as DS
+participant "ValidatoriInput" as Val
+participant ":Repository<Docente>" as Repo
+
+Admin -> Ctrl : compila campi docente e conferma\n[onAggiungiDocente()]
+activate Ctrl
+
+create "nuovoDocente:Docente" as Doc
+Ctrl -> Doc : <<create>> Docente(email, nome, cognome)
+
+Ctrl -> DS : aggiungi(nuovoDocente)
+activate DS
+
+DS -> Val : validaEmail(email)
+activate Val
+Val --> DS
+deactivate Val
+
+DS -> Val : validaStringaNonVuota(nome/cognome)
+activate Val
+Val --> DS
+deactivate Val
+
+DS -> Val : validaAssenzaDelimitatoreCsv(email/nome/cognome)
+activate Val
+Val --> DS
+deactivate Val
+
+alt dati formali non validi (ValidazioneException)
+    DS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert errore validazione
+else dati formali validi
+    DS -> DS : cercaPerEmail(nuovoDocente.getEmail())
+
+    alt e-mail istituzionale già presente in anagrafica
+        DS --> Ctrl : <<throws>> DuplicatoException
+        Ctrl --> Admin : mostra Alert e-mail docente duplicata
+    else e-mail univoca
+        DS -> DS : aggiunge nuovoDocente alla lista docenti
+        DS -> Repo : salvaTutti(docenti)
+        activate Repo
+        Repo --> DS : ok / <<throws>> PersistenzaException
+        deactivate Repo
+
+        alt salvataggio CSV riuscito
+            DS --> Ctrl : ok
+            Ctrl --> Admin : aggiorna TableView docenti e mostra conferma
+        else PersistenzaException (errore I/O)
+            DS --> Ctrl : <<throws>> PersistenzaException
+            Ctrl --> Admin : mostra Alert errore salvataggio su file
+        end
+    end
+end
+
+deactivate DS
+deactivate Ctrl
+@enduml

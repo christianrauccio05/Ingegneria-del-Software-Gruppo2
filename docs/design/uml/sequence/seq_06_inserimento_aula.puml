@@ -1,0 +1,70 @@
+@startuml
+title UC1.1 / UC4.1 - Inserimento Nuova Aula e Controllo Univocità
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":AuleController" as Ctrl
+participant ":AulaService" as AS
+participant "ValidatoriInput" as Val
+participant ":Repository<Aula>" as Repo
+
+Admin -> Ctrl : compila campi aula e conferma\n[onAggiungiAula()]
+activate Ctrl
+
+create "nuovaAula:Aula" as Aula
+Ctrl -> Aula : <<create>> Aula(codice, nome, edificio,\npiano, capienza, tipologia, elettrificata)
+
+Ctrl -> AS : aggiungi(nuovaAula)
+activate AS
+
+AS -> Val : validaStringaNonVuota(codice/nome/edificio)
+activate Val
+Val --> AS
+deactivate Val
+
+AS -> Val : validaAssenzaDelimitatoreCsv(codice/nome/edificio)
+activate Val
+Val --> AS
+deactivate Val
+
+AS -> Val : validaInteroPositivo(capienza, "capienza")
+activate Val
+Val --> AS
+deactivate Val
+
+alt dati formali non validi (ValidazioneException)
+    AS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert errore validazione
+else dati formali validi
+    AS -> AS : cercaPerCodice(nuovaAula.getCodice())
+
+    alt codice aula già presente in anagrafica
+        AS --> Ctrl : <<throws>> DuplicatoException
+        Ctrl --> Admin : mostra Alert codice aula duplicato
+    else codice univoco
+        AS -> AS : aggiunge nuovaAula alla lista aule
+        AS -> Repo : salvaTutti(aule)
+        activate Repo
+        Repo --> AS : ok / <<throws>> PersistenzaException
+        deactivate Repo
+
+        alt salvataggio CSV riuscito
+            AS --> Ctrl : ok
+            Ctrl --> Admin : aggiorna TableView aule e mostra conferma
+        else PersistenzaException (errore I/O)
+            AS --> Ctrl : <<throws>> PersistenzaException
+            Ctrl --> Admin : mostra Alert errore salvataggio su file
+        end
+    end
+end
+
+deactivate AS
+deactivate Ctrl
+@enduml
