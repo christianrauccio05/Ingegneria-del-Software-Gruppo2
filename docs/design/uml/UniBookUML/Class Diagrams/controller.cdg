@@ -2,7 +2,7 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.controller">
   <ClassDiagramComponents>
-    <Class name="UniBookApp" package="it.unisa.diem.ingsoft.progettogruppo2.unibook" visibility="public" xPosition="1040.0" yPosition="30.0">
+    <Class name="UniBookApp" package="it.unisa.diem.ingsoft.progettogruppo2.unibook" visibility="public" xPosition="1861.0" yPosition="1629.0">
       <Fields/>
       <Constructors/>
       <Methods>
@@ -14,7 +14,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="MainController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="30.0" yPosition="250.0">
+    <Class name="MainController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="2375.0" yPosition="882.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
         <Field name="docenteService" type="DocenteService" visibility="private"/>
@@ -33,7 +33,7 @@
         <Method name="mostraRicercaDisponibilita" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="AuleController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="580.0" yPosition="250.0">
+    <Class name="AuleController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="5095.0" yPosition="1380.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
         <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
@@ -50,7 +50,7 @@
         <Method name="onFiltraAule" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="DocentiController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="1040.0" yPosition="250.0">
+    <Class name="DocentiController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="2893.0" yPosition="2144.0">
       <Fields>
         <Field name="docenteService" type="DocenteService" visibility="private"/>
         <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
@@ -67,7 +67,7 @@
         <Method name="onFiltraDocenti" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="CalendarioController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="1520.0" yPosition="250.0">
+    <Class name="CalendarioController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="3593.0" yPosition="1380.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
         <Field name="docenteService" type="DocenteService" visibility="private"/>
@@ -87,7 +87,7 @@
         <Method name="onResetFiltri" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="RicercaDisponibilitaController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="2080.0" yPosition="250.0">
+    <Class name="RicercaDisponibilitaController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="4440.0" yPosition="1380.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
         <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
@@ -102,7 +102,7 @@
         <Method name="onPrenotaAulaSelezionata" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="PrenotazioneDialogController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="2540.0" yPosition="250.0">
+    <Class name="PrenotazioneDialogController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="687.0" yPosition="1380.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
         <Field name="docenteService" type="DocenteService" visibility="private"/>
@@ -121,7 +121,7 @@
         <Method name="onAnnulla" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="AulaService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="160.0" yPosition="690.0">
+    <Class name="AulaService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="2375.0" yPosition="40.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Aula&gt;" visibility="private" isFinal="true"/>
         <Field name="aule" type="List&lt;Aula&gt;" visibility="private" isFinal="true"/>
@@ -150,7 +150,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="760.0" yPosition="690.0">
+    <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="2974.0" yPosition="1380.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Docente&gt;" visibility="private" isFinal="true"/>
         <Field name="docenti" type="List&lt;Docente&gt;" visibility="private" isFinal="true"/>
@@ -179,7 +179,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioneService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="1320.0" yPosition="690.0">
+    <Class name="PrenotazioneService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="2428.0" yPosition="3166.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Prenotazione&gt;" visibility="private" isFinal="true"/>
         <Field name="conflictChecker" type="ConflictChecker" visibility="private" isFinal="true"/>
@@ -242,7 +242,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="2420.0" yPosition="690.0">
+    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="307.0" yPosition="2492.0">
       <Fields>
         <Field name="id" type="String" visibility="private" isFinal="true"/>
         <Field name="codiceAula" type="String" visibility="private"/>
@@ -315,25 +315,25 @@
     </Class>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioneInModifica" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.DocentiController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>
