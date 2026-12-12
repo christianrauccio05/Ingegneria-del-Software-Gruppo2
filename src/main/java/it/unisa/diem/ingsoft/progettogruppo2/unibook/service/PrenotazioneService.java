@@ -16,6 +16,7 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.RecurrencePolicy;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -142,7 +143,7 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief Elimina tutte le prenotazioni appartenenti alla serie ricorrente specificata (requisito FI3.5).
+     * @brief Elimina tutte le prenotazioni future appartenenti alla serie ricorrente specificata (requisito FI3.5).
      * @param[in] idSerie Identificativo univoco della serie ricorrente da rimuovere.
      * @pre `idSerie != null && !idSerie.trim().isEmpty()`
      * @post Tutte le prenotazioni con `idSerieRicorrente` uguale a `idSerie` sono rimosse dalla memoria e dal file CSV.
@@ -168,22 +169,53 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief Ricerca le aule disponibili nella data e fascia oraria indicate rispettando i requisiti strutturali (requisiti BF04, FI4.1–FI4.3).
+     * @brief Ricerca le aule disponibili su data singola o serie ricorrente settimanale rispettando vincoli strutturali e impegni del docente (requisiti BF04, FI4.1–FI4.3, UC3.1).
      * @param[in] catalogoAule Elenco completo delle aule censite nel sistema.
-     * @param[in] data Giorno lavorativo per cui verificare la disponibilità.
+     * @param[in] dataInizio Data singola oppure data di inizio della serie ricorrente settimanale.
+     * @param[in] dataFineSerie Data di fine serie per ricerca ricorrente (`null` se la ricerca riguarda la sola `dataInizio`).
      * @param[in] oraInizio Orario di inizio richiesto.
      * @param[in] oraFine Orario di fine richiesto.
      * @param[in] capienzaMinima Numero minimo di posti richiesti (`<= 0` se nessun vincolo).
      * @param[in] tipologia Tipologia di spazio richiesta (`null` per qualsiasi tipologia).
-     * @return Lista delle aule libere e conformi ai criteri richiesti.
+     * @param[in] soloElettrificate Se `true`, include esclusivamente le aule dotate di postazioni elettrificate.
+     * @param[in] docenteDaVerificare Docente opzionale (`null` se non selezionato) di cui verificare l'assenza di conflitti nelle fasce richieste.
+     * @return Lista delle aule libere e conformi a tutti i criteri impostati.
      * @pre `catalogoAule != null`
-     * @post Ogni aula restituita appartiene a `catalogoAule`, soddisfa capienza e tipologia, e non presenta conflitti nella fascia richiesta.
-     * @throws ValidazioneException Se la data o la fascia oraria richiesta violano i vincoli di apertura del dipartimento.
+     * @post Ogni aula restituita soddisfa capienza, tipologia ed elettrificazione e non presenta conflitti su alcuna delle date verificate.
+     * @throws ValidazioneException Se le date o la fascia oraria richiesta violano i vincoli di dominio.
      */
-    public List<Aula> trovaAuleLibere(List<Aula> catalogoAule, LocalDate data,
-                                      LocalTime oraInizio, LocalTime oraFine,
-                                      int capienzaMinima, TipologiaAula tipologia)
+    public List<Aula> trovaAuleLibere(List<Aula> catalogoAule,
+                                      LocalDate dataInizio,
+                                      LocalDate dataFineSerie,
+                                      LocalTime oraInizio,
+                                      LocalTime oraFine,
+                                      int capienzaMinima,
+                                      TipologiaAula tipologia,
+                                      boolean soloElettrificate,
+                                      Docente docenteDaVerificare)
             throws ValidazioneException {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Verifica se esistono prenotazioni future associate all'aula specificata (requisito FI1.4, UC1.3).
+     * @param[in] codiceAula Codice identificativo dell'aula da controllare (case-insensitive).
+     * @param[in] adesso Istante temporale di riferimento rispetto al quale valutare le prenotazioni future.
+     * @pre `codiceAula != null && adesso != null`
+     * @return `true` se esiste almeno una prenotazione per l'aula con inizio successivo ad `adesso`, `false` altrimenti.
+     */
+    public boolean haPrenotazioniFuturePerAula(String codiceAula, LocalDateTime adesso) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Verifica se esistono prenotazioni future assegnate al docente specificato (requisito FI2.4, UC2.3).
+     * @param[in] emailDocente Indirizzo e-mail istituzionale del docente da controllare (case-insensitive).
+     * @param[in] adesso Istante temporale di riferimento rispetto al quale valutare le prenotazioni future.
+     * @pre `emailDocente != null && adesso != null`
+     * @return `true` se esiste almeno una prenotazione per il docente con inizio successivo ad `adesso`, `false` altrimenti.
+     */
+    public boolean haPrenotazioniFuturePerDocente(String emailDocente, LocalDateTime adesso) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
