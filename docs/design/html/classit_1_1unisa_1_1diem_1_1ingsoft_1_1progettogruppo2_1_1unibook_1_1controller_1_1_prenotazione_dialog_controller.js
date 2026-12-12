@@ -1,4 +1,5 @@
 var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_prenotazione_dialog_controller =
 [
-    [ "initDati", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_prenotazione_dialog_controller.html#a2b5f2e7a3c31f659706b89317b88707a", null ]
+    [ "initDati", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_prenotazione_dialog_controller.html#a2b5f2e7a3c31f659706b89317b88707a", null ],
+    [ "initPrecompilato", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_prenotazione_dialog_controller.html#ab2b5873ee321efca173ca39ebde327b9", null ]
 ];

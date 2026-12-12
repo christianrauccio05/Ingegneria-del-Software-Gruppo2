@@ -118,15 +118,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a5e6b767fb65c93b99d55484d78b7fb8a" id="r_a5e6b767fb65c93b99d55484d78b7fb8a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5e6b767fb65c93b99d55484d78b7fb8a">initServices</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService)</td></tr>
-<tr class="memdesc:a5e6b767fb65c93b99d55484d78b7fb8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari alla verifica di disponibilità delle aule.  <br /></td></tr>
+<tr class="memitem:a14bab13a0484215f0b46ec44bab7455f" id="r_a14bab13a0484215f0b46ec44bab7455f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14bab13a0484215f0b46ec44bab7455f">initServices</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a> docenteService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService)</td></tr>
+<tr class="memdesc:a14bab13a0484215f0b46ec44bab7455f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari alla ricerca delle aule disponibili e popola i filtri della vista (requisiti FI4.1–FI4.4, UC3.1).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Gestisce il modulo di ricerca rapida delle aule disponibili e l'avvio della prenotazione diretta dall'esito. </p>
 <dl class="section author"><dt>Autore</dt><dd>Andrea </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="a5e6b767fb65c93b99d55484d78b7fb8a" name="a5e6b767fb65c93b99d55484d78b7fb8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e6b767fb65c93b99d55484d78b7fb8a">&#9670;&#160;</a></span>initServices()</h2>
+<a id="a14bab13a0484215f0b46ec44bab7455f" name="a14bab13a0484215f0b46ec44bab7455f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14bab13a0484215f0b46ec44bab7455f">&#9670;&#160;</a></span>initServices()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -139,21 +139,27 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a></td>          <td class="paramname"><span class="paramname"><em>docenteService</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a></td>          <td class="paramname"><span class="paramname"><em>prenotazioneService</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inietta i servizi necessari alla verifica di disponibilità delle aule. </p>
+<p>Inietta i servizi necessari alla ricerca delle aule disponibili e popola i filtri della vista (requisiti FI4.1–FI4.4, UC3.1). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">aulaService</td><td>Servizio per accedere al catalogo completo delle aule. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docenteService</td><td>Servizio per popolare la selezione opzionale del docente nel filtro di disponibilità. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneService</td><td>Servizio per filtrare le aule prive di conflitti nella fascia oraria indicata. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I servizi sono inizializzati e la vista di ricerca è pronta all'uso. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; docenteService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I servizi sono inizializzati e la vista di ricerca è pronta all'uso con i filtri popolati. </dd></dl>
 
 </div>
 </div>

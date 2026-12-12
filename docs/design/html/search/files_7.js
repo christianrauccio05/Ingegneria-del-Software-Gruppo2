@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['validatoriinput_2ejava_0',['ValidatoriInput.java',['../_validatori_input_8java.html',1,'']]],
-  ['validazioneexception_2ejava_1',['ValidazioneException.java',['../_validazione_exception_8java.html',1,'']]]
+  ['unibookapp_2ejava_0',['UniBookApp.java',['../_uni_book_app_8java.html',1,'']]]
 ];

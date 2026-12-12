@@ -134,6 +134,10 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a50d90bf9cfa9c0590b57fefb35e38d8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna nome e/o cognome di un docente esistente mantenendone invariata l'e-mail istituzionale (requisito FI2.3).  <br /></td></tr>
 <tr class="memitem:ae935838db6c176c3d6be49b5eddd56cb" id="r_ae935838db6c176c3d6be49b5eddd56cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae935838db6c176c3d6be49b5eddd56cb">elimina</a> (String email, boolean haPrenotazioniFuture)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
 <tr class="memdesc:ae935838db6c176c3d6be49b5eddd56cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un docente dall'anagrafica solo se non risultano prenotazioni future a suo carico (requisito FI2.4).  <br /></td></tr>
+<tr class="memitem:a51265474ad15c4fc97c991319487d788" id="r_a51265474ad15c4fc97c991319487d788"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a51265474ad15c4fc97c991319487d788">cerca</a> (String queryCognomeOEmail)</td></tr>
+<tr class="memdesc:a51265474ad15c4fc97c991319487d788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra i docenti in anagrafica per cognome o indirizzo e-mail istituzionale (requisito FI2.7, UC2.5).  <br /></td></tr>
+<tr class="memitem:a26519389ee2f80197dfba536d6ca90ff" id="r_a26519389ee2f80197dfba536d6ca90ff"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a26519389ee2f80197dfba536d6ca90ff">calcolaCaricoDidatticoSemestrale</a> (String emailDocente, LocalDate dataRiferimento, List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioni)</td></tr>
+<tr class="memdesc:a26519389ee2f80197dfba536d6ca90ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola il carico didattico semestrale (in ore) di un docente per il semestre accademico della data indicata (requisiti FI2.5, ED2, UC2.4).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica dei docenti. </p>
@@ -203,6 +207,44 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
+<a id="a26519389ee2f80197dfba536d6ca90ff" name="a26519389ee2f80197dfba536d6ca90ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26519389ee2f80197dfba536d6ca90ff">&#9670;&#160;</a></span>calcolaCaricoDidatticoSemestrale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService.calcolaCaricoDidatticoSemestrale </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>emailDocente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataRiferimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>prenotazioni</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcola il carico didattico semestrale (in ore) di un docente per il semestre accademico della data indicata (requisiti FI2.5, ED2, UC2.4). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">emailDocente</td><td>Indirizzo e-mail istituzionale del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataRiferimento</td><td>Data di riferimento utilizzata per determinare il semestre accademico corrente (I Semestre: 1 Set – 31 Gen; II Semestre: 1 Feb – 31 Lug). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioni</td><td>Elenco completo delle prenotazioni su cui aggregare le ore di lezione. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">emailDocente != null &amp;&amp; dataRiferimento != null &amp;&amp; prenotazioni != null</span> </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Numero totale di ore di attività di tipo <span class="tt">LEZIONE</span> assegnate al docente nel semestre di riferimento (<span class="tt">&gt;= 0</span>). </dd></dl>
+
+</div>
+</div>
 <a id="a5d1621db375fe5bd029c7ddb4662a867" name="a5d1621db375fe5bd029c7ddb4662a867"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5d1621db375fe5bd029c7ddb4662a867">&#9670;&#160;</a></span>carica()</h2>
 
@@ -226,6 +268,33 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a51265474ad15c4fc97c991319487d788" name="a51265474ad15c4fc97c991319487d788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51265474ad15c4fc97c991319487d788">&#9670;&#160;</a></span>cerca()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a> &gt; it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService.cerca </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>queryCognomeOEmail</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Filtra i docenti in anagrafica per cognome o indirizzo e-mail istituzionale (requisito FI2.7, UC2.5). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">queryCognomeOEmail</td><td>Testo da ricercare nel cognome o nell'e-mail (case-insensitive; se <span class="tt">null</span> o vuoto restituisce tutti i docenti). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti che soddisfano il criterio di ricerca. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il valore restituito non è mai <span class="tt">null</span>. </dd></dl>
 
 </div>
 </div>

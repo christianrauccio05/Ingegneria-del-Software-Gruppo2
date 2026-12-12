@@ -159,7 +159,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:afa293f94a4dcc1624bc0c2bb0c429472" id="r_afa293f94a4dcc1624bc0c2bb0c429472"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#afa293f94a4dcc1624bc0c2bb0c429472">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:afa293f94a4dcc1624bc0c2bb0c429472"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la prenotazione effettuata appartiene a una serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a781bf3953c4df415cfd3006f670cbbd8" id="r_a781bf3953c4df415cfd3006f670cbbd8"><td class="memItemLeft">LocalTime&#160;</td><td class="memItemRight"><a class="el" href="#a781bf3953c4df415cfd3006f670cbbd8">getOraFineEffettiva</a> ()</td></tr>
-<tr class="memdesc:a781bf3953c4df415cfd3006f670cbbd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'orario di fine effettivo dell'attività.  <br /></td></tr>
+<tr class="memdesc:a781bf3953c4df415cfd3006f670cbbd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola e restituisce l'orario di fine effettivo dell'occupazione dell'aula, includendo l'eventuale margine di blocco post-esame (requisito FI4.7).  <br /></td></tr>
 <tr class="memitem:a7e25bff7c9ed4d2e0b6774f5457015a7" id="r_a7e25bff7c9ed4d2e0b6774f5457015a7"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7e25bff7c9ed4d2e0b6774f5457015a7">equals</a> (Object o)</td></tr>
 <tr class="memdesc:a7e25bff7c9ed4d2e0b6774f5457015a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta due prenotazioni sulla base del codice identificativo (case-insensitive).  <br /></td></tr>
 <tr class="memitem:a5ac52fa5e02233e4467a056b9f6d34be" id="r_a5ac52fa5e02233e4467a056b9f6d34be"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5ac52fa5e02233e4467a056b9f6d34be">hashCode</a> ()</td></tr>
@@ -506,8 +506,9 @@ La data, l'ora di inizio e l'ora di fine non possono essere nulle, e l'ora di fi
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'orario di fine effettivo dell'attività. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Orario di fine effettivo della prenotazione. </dd></dl>
+<p>Calcola e restituisce l'orario di fine effettivo dell'occupazione dell'aula, includendo l'eventuale margine di blocco post-esame (requisito FI4.7). </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Orario di fine effettivo dell'occupazione dell'aula. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se <span class="tt">tipologiaAttivita == <a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_attivita.html#a3aa0af4af58bbea36659fe3a64e588b5" title="Prova d&#39;esame (comporta il blocco automatico dell&#39;ora successiva).">TipologiaAttivita.ESAME</a></span>, restituisce <span class="tt">oraFine.plusMinutes(<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1util_1_1_costanti_uni_book.html#af987e2054559268326131b5ad77ffea8" title="Margine di blocco automatico in minuti successivo a una prenotazione di tipo ESAME.">CostantiUniBook.MINUTI_BLOCCO_POST_ESAME</a>)</span> (60 minuti aggiuntivi); altrimenti restituisce <span class="tt">oraFine</span>. </dd></dl>
 
 </div>
 </div>

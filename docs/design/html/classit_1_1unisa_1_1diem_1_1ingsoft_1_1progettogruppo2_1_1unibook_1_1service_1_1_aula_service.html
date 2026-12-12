@@ -134,6 +134,8 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a0a6f535ab6fa971852a2cc066b6cb27d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati modificabili di un'aula esistente mantenendone invariato il codice identificativo (requisito FI1.3).  <br /></td></tr>
 <tr class="memitem:a743c4c8431748060dbdcb415dbbf63d7" id="r_a743c4c8431748060dbdcb415dbbf63d7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a743c4c8431748060dbdcb415dbbf63d7">elimina</a> (String codice, boolean haPrenotazioniFuture)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
 <tr class="memdesc:a743c4c8431748060dbdcb415dbbf63d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un'aula dall'anagrafica solo se non risultano prenotazioni future a suo carico (requisito FI1.4).  <br /></td></tr>
+<tr class="memitem:a00976eab92db0ac3fb3a53f9df71b6f4" id="r_a00976eab92db0ac3fb3a53f9df71b6f4"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a00976eab92db0ac3fb3a53f9df71b6f4">cerca</a> (String filtroTesto, <a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a> tipologia, Integer capienzaMinima, boolean soloElettrificate)</td></tr>
+<tr class="memdesc:a00976eab92db0ac3fb3a53f9df71b6f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le aule in anagrafica secondo criteri combinabili di testo, tipologia, capienza ed elettrificazione (requisito FI1.7, UC1.5).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica delle aule. </p>
@@ -226,6 +228,50 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a00976eab92db0ac3fb3a53f9df71b6f4" name="a00976eab92db0ac3fb3a53f9df71b6f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00976eab92db0ac3fb3a53f9df71b6f4">&#9670;&#160;</a></span>cerca()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService.cerca </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>filtroTesto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a></td>          <td class="paramname"><span class="paramname"><em>tipologia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>capienzaMinima</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>soloElettrificate</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Filtra le aule in anagrafica secondo criteri combinabili di testo, tipologia, capienza ed elettrificazione (requisito FI1.7, UC1.5). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filtroTesto</td><td>Testo da ricercare nel codice o nel nome dell'aula (case-insensitive; ignorato se <span class="tt">null</span> o vuoto). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipologia</td><td>Tipologia di spazio didattico richiesta (<span class="tt">null</span> per includere tutte le tipologie). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienzaMinima</td><td>Numero minimo di posti richiesto (<span class="tt">null</span> per nessun vincolo di capienza). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">soloElettrificate</td><td>Se <span class="tt">true</span>, restituisce esclusivamente le aule dotate di postazioni elettrificate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule che soddisfano tutti i criteri impostati. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il valore restituito non è mai <span class="tt">null</span>. </dd></dl>
 
 </div>
 </div>

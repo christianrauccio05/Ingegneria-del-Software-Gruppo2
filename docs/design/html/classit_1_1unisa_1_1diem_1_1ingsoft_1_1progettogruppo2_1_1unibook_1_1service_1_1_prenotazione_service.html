@@ -135,11 +135,15 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:ab6405ed072c337ce2cbed9cfd177812c" id="r_ab6405ed072c337ce2cbed9cfd177812c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6405ed072c337ce2cbed9cfd177812c">eliminaSingola</a> (String idPrenotazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
 <tr class="memdesc:ab6405ed072c337ce2cbed9cfd177812c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una singola occorrenza di prenotazione dall'archivio (requisito FI3.5).  <br /></td></tr>
 <tr class="memitem:a5d6663891328e73d5b568e0b780eb4d3" id="r_a5d6663891328e73d5b568e0b780eb4d3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d6663891328e73d5b568e0b780eb4d3">eliminaSerie</a> (String idSerie)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a> </td></tr>
-<tr class="memdesc:a5d6663891328e73d5b568e0b780eb4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni appartenenti alla serie ricorrente specificata (requisito FI3.5).  <br /></td></tr>
+<tr class="memdesc:a5d6663891328e73d5b568e0b780eb4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni future appartenenti alla serie ricorrente specificata (requisito FI3.5).  <br /></td></tr>
 <tr class="memitem:a82ecc9776a5b9047cdb7dec59626d686" id="r_a82ecc9776a5b9047cdb7dec59626d686"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a82ecc9776a5b9047cdb7dec59626d686">filtraPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_attivita.html">TipologiaAttivita</a> tipologia, LocalDate dal, LocalDate al)</td></tr>
 <tr class="memdesc:a82ecc9776a5b9047cdb7dec59626d686"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra l'elenco delle prenotazioni in base ai criteri opzionali specificati (requisito FI3.7).  <br /></td></tr>
-<tr class="memitem:a8dc481e4c362d835cb7147428073f896" id="r_a8dc481e4c362d835cb7147428073f896"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8dc481e4c362d835cb7147428073f896">trovaAuleLibere</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt; catalogoAule, LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima, <a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a> tipologia)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a8dc481e4c362d835cb7147428073f896"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricerca le aule disponibili nella data e fascia oraria indicate rispettando i requisiti strutturali (requisiti BF04, FI4.1–FI4.3).  <br /></td></tr>
+<tr class="memitem:a20207921b4e919a5d1eac3670f412ab3" id="r_a20207921b4e919a5d1eac3670f412ab3"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a20207921b4e919a5d1eac3670f412ab3">trovaAuleLibere</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> &gt; catalogoAule, LocalDate dataInizio, LocalDate dataFineSerie, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima, <a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a> tipologia, boolean soloElettrificate, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a> docenteDaVerificare)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
+<tr class="memdesc:a20207921b4e919a5d1eac3670f412ab3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricerca le aule disponibili su data singola o serie ricorrente settimanale rispettando vincoli strutturali e impegni del docente (requisiti BF04, FI4.1–FI4.3, UC3.1).  <br /></td></tr>
+<tr class="memitem:a366145100b5dabb30b607812ee9b16b5" id="r_a366145100b5dabb30b607812ee9b16b5"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a366145100b5dabb30b607812ee9b16b5">haPrenotazioniFuturePerAula</a> (String codiceAula, LocalDateTime adesso)</td></tr>
+<tr class="memdesc:a366145100b5dabb30b607812ee9b16b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esistono prenotazioni future associate all'aula specificata (requisito FI1.4, UC1.3).  <br /></td></tr>
+<tr class="memitem:afac2e251fd9467090ba1d08bfb7cab49" id="r_afac2e251fd9467090ba1d08bfb7cab49"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#afac2e251fd9467090ba1d08bfb7cab49">haPrenotazioniFuturePerDocente</a> (String emailDocente, LocalDateTime adesso)</td></tr>
+<tr class="memdesc:afac2e251fd9467090ba1d08bfb7cab49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esistono prenotazioni future assegnate al docente specificato (requisito FI2.4, UC2.3).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Coordina la logica applicativa delle prenotazioni singole e ricorrenti e la ricerca delle aule libere. </p>
@@ -372,7 +376,7 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina tutte le prenotazioni appartenenti alla serie ricorrente specificata (requisito FI3.5). </p>
+<p>Elimina tutte le prenotazioni future appartenenti alla serie ricorrente specificata (requisito FI3.5). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">idSerie</td><td>Identificativo univoco della serie ricorrente da rimuovere. </td></tr>
@@ -494,6 +498,70 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
+<a id="a366145100b5dabb30b607812ee9b16b5" name="a366145100b5dabb30b607812ee9b16b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a366145100b5dabb30b607812ee9b16b5">&#9670;&#160;</a></span>haPrenotazioniFuturePerAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService.haPrenotazioniFuturePerAula </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceAula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se esistono prenotazioni future associate all'aula specificata (requisito FI1.4, UC1.3). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codiceAula</td><td>Codice identificativo dell'aula da controllare (case-insensitive). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento rispetto al quale valutare le prenotazioni future. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">codiceAula != null &amp;&amp; adesso != null</span> </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><span class="tt">true</span> se esiste almeno una prenotazione per l'aula con inizio successivo ad <span class="tt">adesso</span>, <span class="tt">false</span> altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="afac2e251fd9467090ba1d08bfb7cab49" name="afac2e251fd9467090ba1d08bfb7cab49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afac2e251fd9467090ba1d08bfb7cab49">&#9670;&#160;</a></span>haPrenotazioniFuturePerDocente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService.haPrenotazioniFuturePerDocente </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>emailDocente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>adesso</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se esistono prenotazioni future assegnate al docente specificato (requisito FI2.4, UC2.3). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">emailDocente</td><td>Indirizzo e-mail istituzionale del docente da controllare (case-insensitive). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">adesso</td><td>Istante temporale di riferimento rispetto al quale valutare le prenotazioni future. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">emailDocente != null &amp;&amp; adesso != null</span> </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><span class="tt">true</span> se esiste almeno una prenotazione per il docente con inizio successivo ad <span class="tt">adesso</span>, <span class="tt">false</span> altrimenti. </dd></dl>
+
+</div>
+</div>
 <a id="a9a51ee93ca45365683323faebd6f9480" name="a9a51ee93ca45365683323faebd6f9480"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a51ee93ca45365683323faebd6f9480">&#9670;&#160;</a></span>modificaSingola()</h2>
 
@@ -555,8 +623,8 @@ Membri pubblici</h2></td></tr>
 
 </div>
 </div>
-<a id="a8dc481e4c362d835cb7147428073f896" name="a8dc481e4c362d835cb7147428073f896"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8dc481e4c362d835cb7147428073f896">&#9670;&#160;</a></span>trovaAuleLibere()</h2>
+<a id="a20207921b4e919a5d1eac3670f412ab3" name="a20207921b4e919a5d1eac3670f412ab3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20207921b4e919a5d1eac3670f412ab3">&#9670;&#160;</a></span>trovaAuleLibere()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -569,7 +637,12 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataFineSerie</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -589,29 +662,42 @@ Membri pubblici</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a></td>          <td class="paramname"><span class="paramname"><em>tipologia</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_tipologia_aula.html">TipologiaAula</a></td>          <td class="paramname"><span class="paramname"><em>tipologia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>soloElettrificate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docenteDaVerificare</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ricerca le aule disponibili nella data e fascia oraria indicate rispettando i requisiti strutturali (requisiti BF04, FI4.1–FI4.3). </p>
+<p>Ricerca le aule disponibili su data singola o serie ricorrente settimanale rispettando vincoli strutturali e impegni del docente (requisiti BF04, FI4.1–FI4.3, UC3.1). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">catalogoAule</td><td>Elenco completo delle aule censite nel sistema. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Giorno lavorativo per cui verificare la disponibilità. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataInizio</td><td>Data singola oppure data di inizio della serie ricorrente settimanale. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataFineSerie</td><td>Data di fine serie per ricerca ricorrente (<span class="tt">null</span> se la ricerca riguarda la sola <span class="tt">dataInizio</span>). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio richiesto. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine richiesto. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">capienzaMinima</td><td>Numero minimo di posti richiesti (<span class="tt">&lt;= 0</span> se nessun vincolo). </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">tipologia</td><td>Tipologia di spazio richiesta (<span class="tt">null</span> per qualsiasi tipologia). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">soloElettrificate</td><td>Se <span class="tt">true</span>, include esclusivamente le aule dotate di postazioni elettrificate. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docenteDaVerificare</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html" title="Docente universitario abilitato a richiedere la prenotazione di aule e laboratori.">Docente</a> opzionale (<span class="tt">null</span> se non selezionato) di cui verificare l'assenza di conflitti nelle fasce richieste. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule libere e conformi ai criteri richiesti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule libere e conformi a tutti i criteri impostati. </dd></dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">catalogoAule != null</span> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Ogni aula restituita appartiene a <span class="tt">catalogoAule</span>, soddisfa capienza e tipologia, e non presenta conflitti nella fascia richiesta. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Ogni aula restituita soddisfa capienza, tipologia ed elettrificazione e non presenta conflitti su alcuna delle date verificate. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html" title="Eccezione checked che segnala il fallimento della validazione di dati o regole di business.">ValidazioneException</a></td><td>Se la data o la fascia oraria richiesta violano i vincoli di apertura del dipartimento. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_validazione_exception.html" title="Eccezione checked che segnala il fallimento della validazione di dati o regole di business.">ValidazioneException</a></td><td>Se le date o la fascia oraria richiesta violano i vincoli di dominio. </td></tr>
   </table>
   </dd>
 </dl>

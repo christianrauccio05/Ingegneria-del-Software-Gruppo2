@@ -6,5 +6,6 @@ var dir_0c379cc4d3110c668f2e0a8a5ce3bc9e =
     [ "persistence", "dir_664448f9a04efbbf1800fff319822b12.html", "dir_664448f9a04efbbf1800fff319822b12" ],
     [ "recurrence", "dir_727a2fd8f091bfcb98fd1aaf770f2e9a.html", "dir_727a2fd8f091bfcb98fd1aaf770f2e9a" ],
     [ "service", "dir_7888c38abff9210b537772066beae1a9.html", "dir_7888c38abff9210b537772066beae1a9" ],
-    [ "util", "dir_5233613a97af9c0d81c5691a88fe470d.html", "dir_5233613a97af9c0d81c5691a88fe470d" ]
+    [ "util", "dir_5233613a97af9c0d81c5691a88fe470d.html", "dir_5233613a97af9c0d81c5691a88fe470d" ],
+    [ "UniBookApp.java", "_uni_book_app_8java.html", "_uni_book_app_8java" ]
 ];

@@ -8,7 +8,9 @@ var classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service
     [ "eliminaSingola", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#ab6405ed072c337ce2cbed9cfd177812c", null ],
     [ "filtraPrenotazioni", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#a82ecc9776a5b9047cdb7dec59626d686", null ],
     [ "getTutte", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#ab236ff76148b02ac600e79ab7e77743c", null ],
+    [ "haPrenotazioniFuturePerAula", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#a366145100b5dabb30b607812ee9b16b5", null ],
+    [ "haPrenotazioniFuturePerDocente", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#afac2e251fd9467090ba1d08bfb7cab49", null ],
     [ "modificaSingola", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#a9a51ee93ca45365683323faebd6f9480", null ],
     [ "salva", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#ac5fd0e4fa1a12a182b828ed8b41b9ca0", null ],
-    [ "trovaAuleLibere", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#a8dc481e4c362d835cb7147428073f896", null ]
+    [ "trovaAuleLibere", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html#a20207921b4e919a5d1eac3670f412ab3", null ]
 ];

@@ -120,6 +120,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 Membri pubblici</h2></td></tr>
 <tr class="memitem:a2b5f2e7a3c31f659706b89317b88707a" id="r_a2b5f2e7a3c31f659706b89317b88707a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2b5f2e7a3c31f659706b89317b88707a">initDati</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a> docenteService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazioneInModifica)</td></tr>
 <tr class="memdesc:a2b5f2e7a3c31f659706b89317b88707a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza i servizi e i dati del modulo in modalità creazione (<span class="tt">prenotazioneInModifica == null</span>) o modifica.  <br /></td></tr>
+<tr class="memitem:ab2b5873ee321efca173ca39ebde327b9" id="r_ab2b5873ee321efca173ca39ebde327b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab2b5873ee321efca173ca39ebde327b9">initPrecompilato</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a> docenteService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a> aulaPreselezionata, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a> docentePreselezionato, LocalDate dataInizio, LocalDate dataFineSerie, LocalTime oraInizio, LocalTime oraFine)</td></tr>
+<tr class="memdesc:ab2b5873ee321efca173ca39ebde327b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il modulo in modalità inserimento precompilando i parametri provenienti dalla ricerca disponibilità (requisiti FI4.4, UC3.1).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Gestisce il modulo modale per inserire una nuova prenotazione (singola o ricorrente) o modificarne una esistente. </p>
@@ -166,6 +168,80 @@ Membri pubblici</h2></td></tr>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; docenteService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I controlli del dialogo sono inizializzati e precompilati se <span class="tt">prenotazioneInModifica != null</span>. </dd></dl>
+
+</div>
+</div>
+<a id="ab2b5873ee321efca173ca39ebde327b9" name="ab2b5873ee321efca173ca39ebde327b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2b5873ee321efca173ca39ebde327b9">&#9670;&#160;</a></span>initPrecompilato()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController.initPrecompilato </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a></td>          <td class="paramname"><span class="paramname"><em>aulaService</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a></td>          <td class="paramname"><span class="paramname"><em>docenteService</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a></td>          <td class="paramname"><span class="paramname"><em>prenotazioneService</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aulaPreselezionata</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docentePreselezionato</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataFineSerie</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inizializza il modulo in modalità inserimento precompilando i parametri provenienti dalla ricerca disponibilità (requisiti FI4.4, UC3.1). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aulaService</td><td>Servizio per la gestione delle aule. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docenteService</td><td>Servizio per la gestione dei docenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneService</td><td>Servizio per il salvataggio della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aulaPreselezionata</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_aula.html" title="Aula o Laboratorio universitario che può essere prenotato.">Aula</a> selezionata dai risultati della ricerca. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docentePreselezionato</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1model_1_1_docente.html" title="Docente universitario abilitato a richiedere la prenotazione di aule e laboratori.">Docente</a> opzionale selezionato nella ricerca (<span class="tt">null</span> se non specificato). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataInizio</td><td>Data singola o data iniziale della serie ricorrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataFineSerie</td><td>Data finale della serie ricorrente (<span class="tt">null</span> se prenotazione singola). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio preselezionato. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine preselezionato. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; docenteService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il modulo è pronto per una nuova creazione (<span class="tt">prenotazioneInModifica == null</span>) con i campi preimpostati. </dd></dl>
 
 </div>
 </div>
