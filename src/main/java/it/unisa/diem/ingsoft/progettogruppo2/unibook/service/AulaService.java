@@ -1,6 +1,6 @@
 /**
  * @file AulaService.java
- * @brief Servizio di business logic per la gestione dell'anagrafica delle aule (requisiti BF01, FI1.1–FI1.5, UC1).
+ * @brief Servizio di business logic per la gestione dell'anagrafica delle aule (requisiti BF01, FI1.1–FI1.7, UC1).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.service;
 
@@ -8,6 +8,7 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.DuplicatoExceptio
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaException;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneException;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
 import java.util.List;
 import java.util.Optional;
@@ -103,6 +104,19 @@ public class AulaService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void elimina(String codice, boolean haPrenotazioniFuture) throws ValidazioneException, PersistenzaException {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+    
+    /**
+     * @brief Filtra le aule in anagrafica secondo criteri combinabili di testo, tipologia, capienza ed elettrificazione (requisito FI1.7, UC1.5).
+     * @param[in] filtroTesto Testo da ricercare nel codice o nel nome dell'aula (case-insensitive; ignorato se `null` o vuoto).
+     * @param[in] tipologia Tipologia di spazio didattico richiesta (`null` per includere tutte le tipologie).
+     * @param[in] capienzaMinima Numero minimo di posti richiesto (`null` per nessun vincolo di capienza).
+     * @param[in] soloElettrificate Se `true`, restituisce esclusivamente le aule dotate di postazioni elettrificate.
+     * @return Lista delle aule che soddisfano tutti i criteri impostati.
+     * @post Il valore restituito non è mai `null`.
+     */
+    public List<Aula> cerca(String filtroTesto, TipologiaAula tipologia, Integer capienzaMinima, boolean soloElettrificate) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
