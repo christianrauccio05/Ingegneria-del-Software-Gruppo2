@@ -4,16 +4,23 @@
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.controller;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Objects;
 import javafx.fxml.FXML;
-
+import javafx.scene.control.Alert;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * @brief Gestisce il modulo modale per inserire una nuova prenotazione (singola o ricorrente) o modificarne una esistente.
@@ -26,6 +33,33 @@ public class PrenotazioneDialogController {
     private PrenotazioneService prenotazioneService;
     private Prenotazione prenotazioneInModifica;
 
+    @FXML
+    private ComboBox<Aula> cmbAula;
+
+    @FXML
+    private ComboBox<Docente> cmbDocente;
+
+    @FXML
+    private ComboBox<TipologiaAttivita> cmbTipologiaAttivita;
+
+    @FXML
+    private TextField txtNomeAttivita;
+
+    @FXML
+    private DatePicker dpDataInizio;
+
+    @FXML
+    private DatePicker dpDataFineSerie;
+
+    @FXML
+    private CheckBox chkRicorrente;
+
+    @FXML
+    private ComboBox<LocalTime> cmbOraInizio;
+
+    @FXML
+    private ComboBox<LocalTime> cmbOraFine;
+
     /**
      * @brief Inizializza i servizi e i dati del modulo in modalità creazione (`prenotazioneInModifica == null`) o modifica.
      * @param[in] aulaService Servizio per popolare la selezione delle aule.
@@ -37,43 +71,32 @@ public class PrenotazioneDialogController {
      */
     public void initDati(AulaService aulaService, DocenteService docenteService,
                          PrenotazioneService prenotazioneService, Prenotazione prenotazioneInModifica) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.aulaService = Objects.requireNonNull(aulaService, "aulaService non può essere null");
+        this.docenteService = Objects.requireNonNull(docenteService, "docenteService non può essere null");
+        this.prenotazioneService = Objects.requireNonNull(prenotazioneService, "prenotazioneService non può essere null");
+        this.prenotazioneInModifica = prenotazioneInModifica;
+
+        popolaComboBase();
+
+        if (prenotazioneInModifica != null) {
+            if (cmbAula != null) cmbAula.setValue(prenotazioneInModifica.getAula());
+            if (cmbDocente != null) cmbDocente.setValue(prenotazioneInModifica.getDocente());
+            if (cmbTipologiaAttivita != null) cmbTipologiaAttivita.setValue(prenotazioneInModifica.getTipologiaAttivita());
+            if (txtNomeAttivita != null) txtNomeAttivita.setText(prenotazioneInModifica.getNomeAttivita());
+            if (dpDataInizio != null) dpDataInizio.setValue(prenotazioneInModifica.getData());
+            if (cmbOraInizio != null) cmbOraInizio.setValue(prenotazioneInModifica.getOraInizio());
+            if (cmbOraFine != null) cmbOraFine.setValue(prenotazioneInModifica.getOraFine());
+
+            if (chkRicorrente != null) {
+                chkRicorrente.setSelected(prenotazioneInModifica.isRicorrente());
+                chkRicorrente.setDisable(true);
+            }
+            if (dpDataFineSerie != null) {
+                dpDataFineSerie.setDisable(true);
+            }
+        }
     }
-    
+
     /**
      * @brief Inizializza il modulo in modalità inserimento precompilando i parametri provenienti dalla ricerca disponibilità (requisiti FI4.4, UC3.1).
-     * @param[in] aulaService Servizio per la gestione delle aule.
-     * @param[in] docenteService Servizio per la gestione dei docenti.
-     * @param[in] prenotazioneService Servizio per il salvataggio della prenotazione.
-     * @param[in] aulaPreselezionata Aula selezionata dai risultati della ricerca.
-     * @param[in] docentePreselezionato Docente opzionale selezionato nella ricerca (`null` se non specificato).
-     * @param[in] dataInizio Data singola o data iniziale della serie ricorrente.
-     * @param[in] dataFineSerie Data finale della serie ricorrente (`null` se prenotazione singola).
-     * @param[in] oraInizio Orario di inizio preselezionato.
-     * @param[in] oraFine Orario di fine preselezionato.
-     * @pre `aulaService != null && docenteService != null && prenotazioneService != null`
-     * @post Il modulo è pronto per una nuova creazione (`prenotazioneInModifica == null`) con i campi preimpostati.
-     */
-    public void initPrecompilato(AulaService aulaService, DocenteService docenteService,
-                                 PrenotazioneService prenotazioneService, Aula aulaPreselezionata,
-                                 Docente docentePreselezionato, LocalDate dataInizio,
-                                 LocalDate dataFineSerie, LocalTime oraInizio, LocalTime oraFine) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /**
-     * @brief Valida i dati inseriti nel modulo, invoca il servizio prenotazioni e chiude la finestra in caso di successo.
-     */
-    @FXML
-    private void onConferma() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    /**
-     * @brief Chiude la finestra modale senza salvare alcuna modifica.
-     */
-    @FXML
-    private void onAnnulla() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-}
+     * @param[in] aulaService Servizio per la gestione delle a

@@ -7,7 +7,13 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.controller;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;
+import java.io.IOException;
+import java.util.Objects;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.layout.BorderPane;
 
 /**
  * @brief Gestisce la finestra principale e il cambio dinamico delle sezioni funzionali (Calendario, Aule, Docenti, Ricerca).
@@ -19,6 +25,9 @@ public class MainController {
     private DocenteService docenteService;
     private PrenotazioneService prenotazioneService;
 
+    @FXML
+    private BorderPane rootPane;
+
     /**
      * @brief Inietta i servizi di business logic nel controller principale e inizializza la vista predefinita.
      * @param[in] aulaService Servizio per la gestione dell'anagrafica aule.
@@ -28,7 +37,10 @@ public class MainController {
      * @post I riferimenti ai servizi sono inizializzati e viene caricata la vista iniziale del calendario.
      */
     public void initServices(AulaService aulaService, DocenteService docenteService, PrenotazioneService prenotazioneService) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.aulaService = Objects.requireNonNull(aulaService, "aulaService non può essere null");
+        this.docenteService = Objects.requireNonNull(docenteService, "docenteService non può essere null");
+        this.prenotazioneService = Objects.requireNonNull(prenotazioneService, "prenotazioneService non può essere null");
+        mostraCalendario();
     }
 
     /**
@@ -36,7 +48,15 @@ public class MainController {
      */
     @FXML
     private void mostraCalendario() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CalendarioView.fxml"));
+            Parent view = loader.load();
+            CalendarioController controller = loader.getController();
+            controller.initServices(aulaService, docenteService, prenotazioneService);
+            impostaVistaCentrale(view);
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile caricare la vista Calendario: " + e.getMessage());
+        }
     }
 
     /**
@@ -44,7 +64,15 @@ public class MainController {
      */
     @FXML
     private void mostraAule() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AuleView.fxml"));
+            Parent view = loader.load();
+            AuleController controller = loader.getController();
+            controller.initServices(aulaService, prenotazioneService);
+            impostaVistaCentrale(view);
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile caricare la vista Aule: " + e.getMessage());
+        }
     }
 
     /**
@@ -52,14 +80,53 @@ public class MainController {
      */
     @FXML
     private void mostraDocenti() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/DocentiView.fxml"));
+            Parent view = loader.load();
+            DocentiController controller = loader.getController();
+            controller.initServices(docenteService, prenotazioneService);
+            impostaVistaCentrale(view);
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile caricare la vista Docenti: " + e.getMessage());
+        }
     }
 
     /**
-     * @brief Carica e visualizza nell'area centrale la vista dedicata alla ricerca rapida delle aule libere (UC3.6).
+     * @brief Carica e visualizza nell'area centrale la vista dedicata alla ricerca rapida delle aule libere (UC3.1).
      */
     @FXML
     private void mostraRicercaDisponibilita() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RicercaDisponibilitaView.fxml"));
+            Parent view = loader.load();
+            RicercaDisponibilitaController controller = loader.getController();
+            controller.initServices(aulaService, docenteService, prenotazioneService);
+            impostaVistaCentrale(view);
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile caricare la vista Ricerca Disponibilità: " + e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Sostituisce il nodo centrale del layout principale con la vista caricata.
+     * @param[in] view Nodo radice della sotto-vista FXML da mostrare.
+     */
+    private void impostaVistaCentrale(Parent view) {
+        if (rootPane != null) {
+            rootPane.setCenter(view);
+        }
+    }
+
+    /**
+     * @brief Mostra una finestra modale di errore in caso di fallimento nel caricamento FXML.
+     * @param[in] titolo Titolo della finestra di avviso.
+     * @param[in] messaggio Descrizione dell'errore.
+     */
+    private void mostraErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 }

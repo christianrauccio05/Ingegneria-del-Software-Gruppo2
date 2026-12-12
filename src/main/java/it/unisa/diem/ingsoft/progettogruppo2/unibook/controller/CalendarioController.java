@@ -4,10 +4,32 @@
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.controller;
 
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableView;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * @brief Gestisce la griglia/lista delle prenotazioni, i filtri di visualizzazione e l'apertura dei dialoghi di creazione/modifica.
@@ -19,6 +41,26 @@ public class CalendarioController {
     private DocenteService docenteService;
     private PrenotazioneService prenotazioneService;
 
+    @FXML
+    private TableView<Prenotazione> tablePrenotazioni;
+
+    @FXML
+    private ComboBox<Aula> cmbFiltroAula;
+
+    @FXML
+    private ComboBox<Docente> cmbFiltroDocente;
+
+    @FXML
+    private ComboBox<TipologiaAttivita> cmbFiltroTipologia;
+
+    @FXML
+    private DatePicker dpDal;
+
+    @FXML
+    private DatePicker dpAl;
+
+    private final ObservableList<Prenotazione> listaPrenotazioni = FXCollections.observableArrayList();
+
     /**
      * @brief Inietta i servizi necessari al controller del calendario e carica le prenotazioni attive.
      * @param[in] aulaService Servizio per il recupero delle aule nei filtri e nei dialoghi.
@@ -28,7 +70,21 @@ public class CalendarioController {
      * @post I servizi sono inizializzati e la vista del calendario è popolata.
      */
     public void initServices(AulaService aulaService, DocenteService docenteService, PrenotazioneService prenotazioneService) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.aulaService = Objects.requireNonNull(aulaService, "aulaService non può essere null");
+        this.docenteService = Objects.requireNonNull(docenteService, "docenteService non può essere null");
+        this.prenotazioneService = Objects.requireNonNull(prenotazioneService, "prenotazioneService non può essere null");
+
+        if (cmbFiltroAula != null) {
+            cmbFiltroAula.getItems().setAll(aulaService.getTutte());
+        }
+        if (cmbFiltroDocente != null) {
+            cmbFiltroDocente.getItems().setAll(docenteService.getTutti());
+        }
+        if (cmbFiltroTipologia != null) {
+            cmbFiltroTipologia.getItems().setAll(TipologiaAttivita.values());
+        }
+
+        aggiornaVista(prenotazioneService.getTutte());
     }
 
     /**
@@ -36,7 +92,7 @@ public class CalendarioController {
      */
     @FXML
     private void onNuovaPrenotazione() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        apriDialogPrenotazione(null);
     }
 
     /**
@@ -44,7 +100,12 @@ public class CalendarioController {
      */
     @FXML
     private void onModificaPrenotazione() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        Prenotazione selezionata = getPrenotazioneSelezionata();
+        if (selezionata == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona una prenotazione dall'elenco per modificarla.");
+            return;
+        }
+        apriDialogPrenotazione(selezionata);
     }
 
     /**
@@ -52,22 +113,32 @@ public class CalendarioController {
      */
     @FXML
     private void onEliminaPrenotazione() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+        Prenotazione selezionata = getPrenotazioneSelezionata();
+        if (selezionata == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona una prenotazione dall'elenco da eliminare.");
+            return;
+        }
 
-    /**
-     * @brief Applica i filtri selezionati (aula, docente, tipologia attività, intervallo di date) all'elenco prenotazioni (UC3.5).
-     */
-    @FXML
-    private void onApplicaFiltri() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+        try {
+            if (selezionata.isRicorrente()) {
+                ButtonType btnSingola = new ButtonType("Solo questa occorrenza");
+                ButtonType btnSerie = new ButtonType("Tutta la serie futura");
+                ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
 
-    /**
-     * @brief Azzera tutti i filtri di ricerca ripristinando la visualizzazione completa delle prenotazioni (UC3.5).
-     */
-    @FXML
-    private void onResetFiltri() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-}
+                Alert scelta = new Alert(Alert.AlertType.CONFIRMATION,
+                        "La prenotazione selezionata appartiene a una serie ricorrente. Come vuoi procedere?",
+                        btnSingola, btnSerie, btnAnnulla);
+                scelta.setTitle("Eliminazione prenotazione ricorrente");
+                scelta.setHeaderText(null);
+
+                Optional<ButtonType> risultato = scelta.showAndWait();
+                if (risultato.isPresent() && risultato.get() == btnSingola) {
+                    prenotazioneService.eliminaSingola(selezionata.getId());
+                } else if (risultato.isPresent() && risultato.get() == btnSerie) {
+                    prenotazioneService.eliminaSerie(selezionata.getIdSerieRicorrente());
+                } else {
+                    return;
+                }
+            } else {
+                Alert conferma = new Alert(Alert.AlertType.CONFIRMATION,
+                        "Confermi l'eliminazione definitiva della prenot
