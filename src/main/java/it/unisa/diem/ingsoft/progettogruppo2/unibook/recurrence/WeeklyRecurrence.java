@@ -6,6 +6,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
 * @brief Strategia concreta che genera una serie di date a cadenza settimanale (intervalli di 7 giorni).
@@ -23,6 +24,15 @@ public class WeeklyRecurrence implements RecurrencePolicy {
     */
     @Override
     public List<LocalDate> generaDate(LocalDate dataInizio, LocalDate dataFine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        assert dataInizio != null && dataFine != null && !dataInizio.isAfter(dataFine);
+
+        List<LocalDate> date = new ArrayList<>();
+        LocalDate corrente = dataInizio;
+
+        while (!corrente.isAfter(dataFine)) {
+            date.add(corrente);
+            corrente = corrente.plusWeeks(1);
+        }
+        return date;
     }
 }
