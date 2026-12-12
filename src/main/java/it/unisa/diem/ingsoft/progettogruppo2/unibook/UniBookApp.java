@@ -1,5 +1,5 @@
 /**
- * @file App.java
+ * @file UniBookApp.java
  * @brief Classe principale di avvio dell'applicazione JavaFX UniBook (requisiti FI5.2, IU1).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook;
