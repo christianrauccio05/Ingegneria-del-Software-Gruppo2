@@ -1,6 +1,6 @@
 /**
  * @file RicercaDisponibilitaController.java
- * @brief Controller JavaFX per la ricerca delle aule libere in base a fascia oraria e requisiti strutturali (requisiti BF04, UC3.6).
+ * @brief Controller JavaFX per la ricerca delle aule libere in base a fascia oraria e requisiti strutturali (requisiti BF04, UC3.1).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.controller;
 
@@ -40,7 +40,7 @@ public class RicercaDisponibilitaController {
     }
 
     /**
-     * @brief Apre il dialogo di prenotazione precompilato con l'aula disponibile selezionata e i parametri di ricerca (FI4.2).
+     * @brief Apre il dialogo di prenotazione precompilato con l'aula disponibile selezionata e i parametri di ricerca (FI4.4).
      */
     @FXML
     private void onPrenotaAulaSelezionata() {
