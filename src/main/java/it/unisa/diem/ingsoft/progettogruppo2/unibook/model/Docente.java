@@ -75,7 +75,7 @@ public class Docente {
             throw new IllegalArgumentException("Il nome del docente non può essere nullo o vuoto.");
         }
         
-        this.nome = nome;
+        this.nome = nome.trim();
     }
 
     /**
@@ -97,7 +97,7 @@ public class Docente {
             throw new IllegalArgumentException("Il cognome del docente non può essere nullo o vuoto.");
         }
         
-        this.cognome = cognome;
+        this.cognome = cognome.trim();
     }
 
     /**
