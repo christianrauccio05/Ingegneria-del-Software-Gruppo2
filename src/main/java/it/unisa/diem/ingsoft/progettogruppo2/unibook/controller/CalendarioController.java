@@ -32,7 +32,7 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Apre la finestra di dialogo per l'inserimento di una nuova prenotazione singola o ricorrente (UC3.1).
+     * @brief Apre la finestra di dialogo per l'inserimento di una nuova prenotazione singola (UC3.2) o ricorrente (UC3.3).
      */
     @FXML
     private void onNuovaPrenotazione() {
@@ -40,7 +40,7 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Apre la finestra di dialogo precompilata per modificare la prenotazione selezionata (UC3.2).
+     * @brief Apre la finestra di dialogo precompilata per modificare la prenotazione selezionata (UC3.6).
      */
     @FXML
     private void onModificaPrenotazione() {
@@ -48,7 +48,7 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Gestisce la cancellazione della prenotazione selezionata (singola occorrenza o intera serie ricorrente) (UC3.3).
+     * @brief Gestisce la cancellazione della prenotazione selezionata (singola occorrenza o intera serie ricorrente) (UC3.7 / UC3.8).
      */
     @FXML
     private void onEliminaPrenotazione() {
