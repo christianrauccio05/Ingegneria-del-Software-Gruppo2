@@ -29,10 +29,23 @@ public class Docente {
      * @pre `nome != null && !nome.trim().isEmpty()`
      * @pre `cognome != null && !cognome.trim().isEmpty()`
      * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
-     * @throws IllegalArgumentException
      */
     public Docente(String email, String nome, String cognome) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'indirizzo e-mail istituzionale del docente non può essere nullo o vuoto.");
+        }
+        
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome del docente non può essere nullo o vuoto.");
+        }
+        
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il cognome del docente non può essere nullo o vuoto.");
+        }
+        
+        this.email = email.trim();
+        this.nome = nome.trim();
+        this.cognome = cognome.trim();
     }
 
     /**
@@ -40,7 +53,7 @@ public class Docente {
      * @return Email istituzionale univoca del docente.
      */
     public String getEmail() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return email;
     }
 
     /**
@@ -48,7 +61,7 @@ public class Docente {
      * @return Nome del docente.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nome;
     }
 
     /**
@@ -58,7 +71,11 @@ public class Docente {
      * @post `getNome().equals(nome)`
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome del docente non può essere nullo o vuoto.");
+        }
+        
+        this.nome = nome;
     }
 
     /**
@@ -66,7 +83,7 @@ public class Docente {
      * @return Cognome del docente.
      */
     public String getCognome() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return cognome;
     }
 
     /**
@@ -76,7 +93,11 @@ public class Docente {
      * @post `getCognome().equals(cognome)`
      */
     public void setCognome(String cognome) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il cognome del docente non può essere nullo o vuoto.");
+        }
+        
+        this.cognome = cognome;
     }
 
     /**
@@ -85,7 +106,7 @@ public class Docente {
      * @post Il valore restituito corrisponde a `getNome() + " " + getCognome()`.
      */
     public String getNomeCompleto() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return getNome() + " " + getCognome();
     }
 
     /**
@@ -95,7 +116,17 @@ public class Docente {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (this == o) {
+            return true;
+        }
+        
+        if (o == null || this.getClass() != o.getClass()) {
+            return false;
+        }
+        
+        Docente other = (Docente) o;
+        
+        return this.getEmail().equalsIgnoreCase(other.getEmail());
     }
 
     /**
@@ -104,7 +135,7 @@ public class Docente {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.getEmail().toLowerCase().hashCode();
     }
 
     /**
@@ -113,6 +144,6 @@ public class Docente {
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return getNomeCompleto() + " (" + email + ")";
     }
 }
