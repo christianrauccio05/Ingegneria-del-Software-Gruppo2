@@ -76,7 +76,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="AulaService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="67.0" yPosition="903.0">
+    <Class name="AulaService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="-171.0" yPosition="922.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Aula&gt;" visibility="private" isFinal="true"/>
         <Field name="aule" type="List&lt;Aula&gt;" visibility="private" isFinal="true"/>
@@ -102,6 +102,12 @@
         <Method name="elimina" returnType="void" visibility="public">
           <Argument type="String" name="codice"/>
           <Argument type="boolean" name="haPrenotazioniFuture"/>
+        </Method>
+        <Method name="cerca" returnType="List&lt;Aula&gt;" visibility="public">
+          <Argument type="String" name="filtroTesto"/>
+          <Argument type="TipologiaAula" name="tipologia"/>
+          <Argument type="Integer" name="capienzaMinima"/>
+          <Argument type="boolean" name="soloElettrificate"/>
         </Method>
       </Methods>
     </Class>
@@ -322,18 +328,18 @@
     </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
+    <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="recurrencePolicy" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.RecurrencePolicy" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenti" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
     <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="conflictChecker" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.ConflictChecker" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aule" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
-    <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.ConflictChecker" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioni" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <HasRelation name="docenti" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aule" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
+    <HasRelation name="repository" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="recurrencePolicy" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.RecurrencePolicy" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioni" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>
