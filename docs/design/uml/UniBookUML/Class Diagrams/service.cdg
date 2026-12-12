@@ -13,7 +13,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioneService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="968.0" yPosition="351.0">
+    <Class name="PrenotazioneService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="966.0" yPosition="351.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Prenotazione&gt;" visibility="private" isFinal="true"/>
         <Field name="conflictChecker" type="ConflictChecker" visibility="private" isFinal="true"/>
@@ -68,11 +68,22 @@
         </Method>
         <Method name="trovaAuleLibere" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="List&lt;Aula&gt;" name="catalogoAule"/>
-          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFineSerie"/>
           <Argument type="LocalTime" name="oraInizio"/>
           <Argument type="LocalTime" name="oraFine"/>
           <Argument type="int" name="capienzaMinima"/>
           <Argument type="TipologiaAula" name="tipologia"/>
+          <Argument type="boolean" name="soloElettrificate"/>
+          <Argument type="Docente" name="docenteDaVerificare"/>
+        </Method>
+        <Method name="haPrenotazioniFuturePerAula" returnType="boolean" visibility="public">
+          <Argument type="String" name="codiceAula"/>
+          <Argument type="LocalDateTime" name="adesso"/>
+        </Method>
+        <Method name="haPrenotazioniFuturePerDocente" returnType="void" visibility="public">
+          <Argument type="String" name="emailDocente"/>
+          <Argument type="LocalDateTime" name="adesso"/>
         </Method>
       </Methods>
     </Class>
@@ -111,7 +122,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="502.0" yPosition="598.0">
+    <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="201.0" yPosition="554.0">
       <Fields>
         <Field name="repository" type="Repository&lt;Docente&gt;" visibility="private" isFinal="true"/>
         <Field name="docenti" type="List&lt;Docente&gt;" visibility="private" isFinal="true"/>
@@ -137,6 +148,14 @@
         <Method name="elimina" returnType="void" visibility="public">
           <Argument type="String" name="email"/>
           <Argument type="boolean" name="haPrenotazioniFuture"/>
+        </Method>
+        <Method name="cerca" returnType="List&lt;Docente&gt;" visibility="public">
+          <Argument type="String" name="queryCognomeOEmail"/>
+        </Method>
+        <Method name="calcolaCaricoDidatticoSemestrale" returnType="int" visibility="public">
+          <Argument type="String" name="emailDocente"/>
+          <Argument type="LocalDate" name="dataRiferimento"/>
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
         </Method>
       </Methods>
     </Class>
