@@ -15,6 +15,9 @@ import java.nio.file.Path;
  */
 public class DocenteCsvRepository extends CsvRepository<Docente> {
 
+    private static final String HEADER = "email;nome;cognome";
+    private static final int NUMERO_COLONNE = 3;
+
     /**
      * @brief Costruisce un repository CSV per la gestione dell'anagrafica docenti.
      * @param[in] filePath Percorso del file CSV dei docenti.
@@ -31,7 +34,7 @@ public class DocenteCsvRepository extends CsvRepository<Docente> {
      */
     @Override
     protected String getHeaderCsv() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return HEADER;
     }
 
     /**
@@ -42,7 +45,14 @@ public class DocenteCsvRepository extends CsvRepository<Docente> {
      */
     @Override
     protected String toCsvRow(Docente elemento) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (elemento == null) {
+            throw new IllegalArgumentException("Il docente da serializzare non può essere null.");
+        }
+        return String.join(";",
+                elemento.getEmail(),
+                elemento.getNome(),
+                elemento.getCognome()
+        );
     }
 
     /**
@@ -54,6 +64,28 @@ public class DocenteCsvRepository extends CsvRepository<Docente> {
      */
     @Override
     protected Docente fromCsvRow(String riga) throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (riga == null || riga.trim().isEmpty()) {
+            throw new PersistenzaException("Riga CSV docente vuota o nulla.");
+        }
+
+        String[] colonne = riga.split(";", -1);
+        if (colonne.length != NUMERO_COLONNE) {
+            throw new PersistenzaException("Formato riga docente non valido (attese "
+                    + NUMERO_COLONNE + " colonne, trovate " + colonne.length + "): " + riga);
+        }
+
+        String email = colonne[0].trim();
+        String nome = colonne[1].trim();
+        String cognome = colonne[2].trim();
+
+        if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new PersistenzaException("Indirizzo e-mail malformato nella riga docente: " + riga);
+        }
+
+        try {
+            return new Docente(email, nome, cognome);
+        } catch (IllegalArgumentException e) {
+            throw new PersistenzaException("Dati malformati nella riga docente: " + riga, e);
+        }
     }
 }

@@ -8,8 +8,13 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaExcept
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @brief Repository concreto per la serializzazione e deserializzazione delle prenotazioni su file `prenotazioni.csv`.
@@ -17,6 +22,9 @@ import java.util.Map;
  * @invariant `filePath != null && mappaAule != null && mappaDocenti != null`
  */
 public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
+
+    private static final String HEADER = "id;codiceAula;emailDocente;tipologiaAttivita;nomeAttivita;data;oraInizio;oraFine;idSerieRicorrente";
+    private static final int NUMERO_COLONNE = 9;
 
     private final Map<String, Aula> mappaAule;
     private final Map<String, Docente> mappaDocenti;
@@ -31,8 +39,8 @@ public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
      */
     public PrenotazioneCsvRepository(Path filePath, Map<String, Aula> mappaAule, Map<String, Docente> mappaDocenti) {
         super(filePath);
-        this.mappaAule = mappaAule;
-        this.mappaDocenti = mappaDocenti;
+        this.mappaAule = Objects.requireNonNull(mappaAule, "mappaAule non può essere null.");
+        this.mappaDocenti = Objects.requireNonNull(mappaDocenti, "mappaDocenti non può essere null.");
     }
 
     /**
@@ -41,7 +49,7 @@ public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
      */
     @Override
     protected String getHeaderCsv() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return HEADER;
     }
 
     /**
@@ -52,7 +60,23 @@ public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
      */
     @Override
     protected String toCsvRow(Prenotazione elemento) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (elemento == null) {
+            throw new IllegalArgumentException("La prenotazione da serializzare non può essere null.");
+        }
+
+        String idSerie = (elemento.getIdSerieRicorrente() != null) ? elemento.getIdSerieRicorrente() : "";
+
+        return String.join(";",
+                elemento.getId(),
+                elemento.getCodiceAula(),
+                elemento.getEmailDocente(),
+                elemento.getTipologiaAttivita().name(),
+                elemento.getNomeAttivita(),
+                elemento.getData().toString(),
+                elemento.getOraInizio().toString(),
+                elemento.getOraFine().toString(),
+                idSerie
+        );
     }
 
     /**
@@ -64,6 +88,34 @@ public class PrenotazioneCsvRepository extends CsvRepository<Prenotazione> {
      */
     @Override
     protected Prenotazione fromCsvRow(String riga) throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (riga == null || riga.trim().isEmpty()) {
+            throw new PersistenzaException("Riga CSV prenotazione vuota o nulla.");
+        }
+
+        String[] colonne = riga.split(";", -1);
+        if (colonne.length != NUMERO_COLONNE) {
+            throw new PersistenzaException("Formato riga prenotazione non valido (attese "
+                    + NUMERO_COLONNE + " colonne, trovate " + colonne.length + "): " + riga);
+        }
+
+        try {
+            String id = colonne[0].trim();
+            String codiceAula = colonne[1].trim();
+            String emailDocente = colonne[2].trim();
+            TipologiaAttivita tipologia = TipologiaAttivita.valueOf(colonne[3].trim().toUpperCase());
+            String nomeAttivita = colonne[4].trim();
+            LocalDate data = LocalDate.parse(colonne[5].trim());
+            LocalTime oraInizio = LocalTime.parse(colonne[6].trim());
+            LocalTime oraFine = LocalTime.parse(colonne[7].trim());
+            String idSerie = colonne[8].trim().isEmpty() ? null : colonne[8].trim();
+
+            Aula aula = mappaAule.get(codiceAula);
+            Docente docente = mappaDocenti.get(emailDocente);
+
+            return new Prenotazione(id, codiceAula, emailDocente, aula, docente,
+                    tipologia, nomeAttivita, data, oraInizio, oraFine, idSerie);
+        } catch (DateTimeParseException | IllegalArgumentException e) {
+            throw new PersistenzaException("Dati malformati nella riga prenotazione: " + riga, e);
+        }
     }
 }
