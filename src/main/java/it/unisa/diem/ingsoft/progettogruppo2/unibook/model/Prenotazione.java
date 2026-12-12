@@ -4,19 +4,25 @@
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.model;
 
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
 
 /**
  * @brief Prenotazione singola o ricorrente di un'aula o laboratorio universitario.
  * @author Christian Rauccio
- * @invariant Il campo relativo all'identificativo della prenotazione non può essere vuoto.
- * @invariant Il campo relativo al codice dell'aula prenotata non può essere vuoto.
- * @invariant Il campo relativo all'indirizzo email istituzionale del docente non può essere vuoto.
- * @invariant Il campo relativo alla tipologia di attività non può essere vuoto.
- * @invariant Il campo relativo al nome dell'attività non può essere vuoto.
- * @invariant La data, l'ora di inizio e l'ora di fine non possono essere nulle, e l'ora di fine deve essere successiva all'ora di inizio.
+ * @invariant
+ * Il campo relativo all'identificativo della prenotazione non può essere vuoto.
+ * @invariant
+ * Il campo relativo al codice dell'aula prenotata non può essere vuoto.
+ * @invariant
+ * Il campo relativo all'indirizzo email istituzionale del docente non può essere vuoto.
+ * @invariant
+ * Il campo relativo alla tipologia di attività non può essere vuoto.
+ * @invariant
+ * Il campo relativo al nome dell'attività non può essere vuoto.
+ * @invariant
+ * La data, l'ora di inizio e l'ora di fine non possono essere nulle, e l'ora di fine deve essere successiva all'ora di inizio.
  */
 public class Prenotazione {
 
@@ -35,27 +41,68 @@ public class Prenotazione {
     /**
      * @brief Costruisce una nuova istanza di Prenotazione.
      * @param[in] id Identificativo univoco della prenotazione.
-     * @param[in] codiceAula Codice dell'aula prenotata.
-     * @param[in] emailDocente Indirizzo email istituzionale del docente che ha richiesto la prenotazione.
-     * @param[in] aula Riferimento all'aula prenotata (può essere null se l'aula è stata rimossa).
-     * @param[in] docente Riferimento al docente che ha richiesto la prenotazione (può essere null se il docente è stato rimosso).
+     * @param[in] codiceAula Codice dell'aula prenotata (preservato anche in caso di successiva rimozione dall'anagrafica).
+     * @param[in] emailDocente Indirizzo e-mail istituzionale del docente (preservato anche in caso di successiva rimozione dall'anagrafica).
+     * @param[in] aula Riferimento all'aula prenotata (`null` se record storico di aula rimossa).
+     * @param[in] docente Riferimento al docente richiedente (`null` se record storico di docente rimosso).
      * @param[in] tipologiaAttivita Tipologia dell'attività da svolgere.
      * @param[in] nomeAttivita Nome dell'attività da svolgere.
      * @param[in] data Giorno della prenotazione.
      * @param[in] oraInizio Orario di inizio dell'attività.
      * @param[in] oraFine Orario di fine dell'attività.
-     * @param[in] idSerieRicorrente Identificativo univoco della serie ricorrente (null se prenotazione singola).
+     * @param[in] idSerieRicorrente Identificativo univoco della serie ricorrente (`null` se prenotazione singola).
      * @pre `id != null && !id.trim().isEmpty()`
      * @pre `codiceAula != null && !codiceAula.trim().isEmpty()`
      * @pre `emailDocente != null && !emailDocente.trim().isEmpty()`
      * @pre `tipologiaAttivita != null`
      * @pre `nomeAttivita != null && !nomeAttivita.trim().isEmpty()`
-     * @pre `data != null && oraInizio != null && oraFine != null && oraFine.isAfter(oraInizio)`
+     * @pre `data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)`
      * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
-     * @throws IllegalArgumentException
      */
     public Prenotazione(String id, String codiceAula, String emailDocente, Aula aula, Docente docente, TipologiaAttivita tipologiaAttivita, String nomeAttivita, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idSerieRicorrente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'identificativo della prenotazione non può essere nullo o vuoto.");
+        }
+
+        if (codiceAula == null || codiceAula.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula prenotata non può essere nullo o vuoto.");
+        }
+
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'indirizzo e-mail istituzionale del docente non può essere nullo o vuoto.");
+        }
+
+        if (tipologiaAttivita == null) {
+            throw new IllegalArgumentException("La tipologia di attività non può essere nulla.");
+        }
+
+        if (nomeAttivita == null || nomeAttivita.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'attività non può essere nullo o vuoto.");
+        }
+
+        if (data == null) {
+            throw new IllegalArgumentException("La data della prenotazione non può essere nulla.");
+        }
+
+        if (oraInizio == null || oraFine == null) {
+            throw new IllegalArgumentException("L'orario di inizio e l'orario di fine non possono essere nulli.");
+        }
+
+        if (!oraInizio.isBefore(oraFine)) {
+            throw new IllegalArgumentException("L'orario di inizio deve essere precedente all'orario di fine.");
+        }
+
+        this.id = id.trim();
+        this.codiceAula = codiceAula.trim();
+        this.emailDocente = emailDocente.trim();
+        this.aula = aula;
+        this.docente = docente;
+        this.tipologiaAttivita = tipologiaAttivita;
+        this.nomeAttivita = nomeAttivita.trim();
+        this.data = data;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
+        this.idSerieRicorrente = (idSerieRicorrente == null || idSerieRicorrente.trim().isEmpty()) ? null : idSerieRicorrente.trim();
     }
 
     /**
@@ -63,7 +110,7 @@ public class Prenotazione {
      * @return Identificativo univoco della prenotazione.
      */
     public String getId() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return id;
     }
 
     /**
@@ -71,51 +118,53 @@ public class Prenotazione {
      * @return Codice univoco dell'aula prenotata.
      */
     public String getCodiceAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return codiceAula;
     }
 
     /**
-     * @brief Restituisce l'indirizzo email istituzionale del docente che ha richiesto la prenotazione.
-     * @return Indirizzo email istituzionale univoco del docente.
+     * @brief Restituisce l'indirizzo e-mail istituzionale del docente che ha richiesto la prenotazione.
+     * @return Indirizzo e-mail istituzionale univoco del docente.
      */
     public String getEmailDocente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return emailDocente;
     }
 
     /**
      * @brief Restituisce il riferimento all'aula prenotata.
-     * @return Riferimento all'aula prenotata, oppure null se l'aula non è più in anagrafica.
+     * @return Riferimento all'aula prenotata (`null` se rimossa dall'anagrafica).
      */
     public Aula getAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return aula;
     }
 
     /**
-     * @brief Imposta il riferimento all'aula prenotata aggiornandone il codice.
+     * @brief Imposta il riferimento all'aula prenotata, aggiornando il codice aula se non nullo.
      * @param[in] aula Nuova aula prenotata.
-     * @pre `aula != null`
-     * @post `getAula().equals(aula) && getCodiceAula().equals(aula.getCodice())`
      */
     public void setAula(Aula aula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.aula = aula;
+        if (aula != null) {
+            this.codiceAula = aula.getCodice();
+        }
     }
 
     /**
      * @brief Restituisce il riferimento al docente che ha richiesto la prenotazione.
-     * @return Riferimento al docente, oppure null se il docente non è più in anagrafica.
+     * @return Riferimento al docente (`null` se rimosso dall'anagrafica).
      */
     public Docente getDocente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return docente;
     }
 
     /**
-     * @brief Imposta il docente che ha richiesto la prenotazione aggiornandone email e nominativo storico.
+     * @brief Imposta il docente che ha richiesto la prenotazione, aggiornando l'e-mail docente se non nulla.
      * @param[in] docente Nuovo docente che ha richiesto la prenotazione.
-     * @pre `docente != null`
-     * @post `getDocente().equals(docente) && getEmailDocente().equals(docente.getEmail())`
      */
     public void setDocente(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.docente = docente;
+        if (docente != null) {
+            this.emailDocente = docente.getEmail();
+        }
     }
 
     /**
@@ -123,7 +172,7 @@ public class Prenotazione {
      * @return Tipologia di attività da svolgere.
      */
     public TipologiaAttivita getTipologiaAttivita() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return tipologiaAttivita;
     }
 
     /**
@@ -133,33 +182,41 @@ public class Prenotazione {
      * @post `getTipologiaAttivita() == tipologiaAttivita`
      */
     public void setTipologiaAttivita(TipologiaAttivita tipologiaAttivita) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (tipologiaAttivita == null) {
+            throw new IllegalArgumentException("La tipologia di attività non può essere nulla.");
+        }
+
+        this.tipologiaAttivita = tipologiaAttivita;
     }
 
     /**
      * @brief Restituisce il nome dell'attività per cui è stata prenotata l'aula.
-     * @return Nome dell'attività.
+     * @return Denominazione dell'attività.
      */
     public String getNomeAttivita() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nomeAttivita;
     }
 
     /**
-     * @brief Imposta il nome dell'attività per cui è stata prenotata l'aula.
-     * @param[in] nomeAttivita Nuovo nome dell'attività.
+     * @brief Imposta il nome dell'attività da svolgere.
+     * @param[in] nomeAttivita Nuova denominazione dell'attività.
      * @pre `nomeAttivita != null && !nomeAttivita.trim().isEmpty()`
      * @post `getNomeAttivita().equals(nomeAttivita.trim())`
      */
     public void setNomeAttivita(String nomeAttivita) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (nomeAttivita == null || nomeAttivita.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'attività non può essere nullo o vuoto.");
+        }
+
+        this.nomeAttivita = nomeAttivita.trim();
     }
 
     /**
      * @brief Restituisce la data della prenotazione.
-     * @return Data della prenotazione.
+     * @return Giorno della prenotazione.
      */
     public LocalDate getData() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return data;
     }
 
     /**
@@ -169,60 +226,71 @@ public class Prenotazione {
      * @post `getData().equals(data)`
      */
     public void setData(LocalDate data) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (data == null) {
+            throw new IllegalArgumentException("La data della prenotazione non può essere nulla.");
+        }
+
+        this.data = data;
     }
 
     /**
-     * @brief Restituisce l'ora di inizio della prenotazione.
-     * @return Ora di inizio della prenotazione.
+     * @brief Restituisce l'orario di inizio dell'attività.
+     * @return Orario di inizio.
      */
     public LocalTime getOraInizio() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return oraInizio;
     }
 
     /**
-     * @brief Imposta l'ora di inizio della prenotazione.
-     * @param[in] oraInizio Nuovo orario di inizio della prenotazione.
-     * @pre `oraInizio != null && oraInizio.isBefore(getOraFine())`
+     * @brief Imposta l'orario di inizio dell'attività.
+     * @param[in] oraInizio Nuovo orario di inizio.
+     * @pre `oraInizio != null`
      * @post `getOraInizio().equals(oraInizio)`
      */
     public void setOraInizio(LocalTime oraInizio) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (oraInizio == null) {
+            throw new IllegalArgumentException("L'orario di inizio della prenotazione non può essere nullo.");
+        }
+
+        this.oraInizio = oraInizio;
     }
 
     /**
-     * @brief Restituisce l'ora di fine della prenotazione.
-     * @return Ora di fine della prenotazione.
+     * @brief Restituisce l'orario di fine dell'attività.
+     * @return Orario di fine.
      */
     public LocalTime getOraFine() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return oraFine;
     }
 
     /**
-     * @brief Imposta l'ora di fine della prenotazione.
-     * @param[in] oraFine Nuovo orario di fine della prenotazione.
-     * @pre `oraFine != null && oraFine.isAfter(getOraInizio())`
+     * @brief Imposta l'orario di fine dell'attività.
+     * @param[in] oraFine Nuovo orario di fine.
+     * @pre `oraFine != null`
      * @post `getOraFine().equals(oraFine)`
      */
     public void setOraFine(LocalTime oraFine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (oraFine == null) {
+            throw new IllegalArgumentException("L'orario di fine della prenotazione non può essere nullo.");
+        }
+
+        this.oraFine = oraFine;
     }
 
     /**
-     * @brief Restituisce l'identificativo univoco della serie ricorrente.
-     * @return Identificativo univoco della serie ricorrente (null se prenotazione singola).
+     * @brief Restituisce l'identificativo della serie ricorrente a cui appartiene la prenotazione.
+     * @return Identificativo della serie ricorrente, oppure `null` se prenotazione singola.
      */
     public String getIdSerieRicorrente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return idSerieRicorrente;
     }
 
     /**
-     * @brief Verifica se la prenotazione effettuata appartiene a una serie ricorrente.
-     * @return true se la prenotazione è ricorrente, false altrimenti.
-     * @post Il valore restituito corrisponde a `getIdSerieRicorrente() != null && !getIdSerieRicorrente().trim().isEmpty()`.
+     * @brief Indica se la prenotazione fa parte di una serie ricorrente.
+     * @return `true` se `idSerieRicorrente != null`, `false` altrimenti.
      */
     public boolean isRicorrente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return idSerieRicorrente != null && !idSerieRicorrente.trim().isEmpty();
     }
 
     /**
@@ -231,17 +299,30 @@ public class Prenotazione {
      * @post Se `tipologiaAttivita == TipologiaAttivita.ESAME`, restituisce `oraFine.plusMinutes(CostantiUniBook.MINUTI_BLOCCO_POST_ESAME)` (60 minuti aggiuntivi); altrimenti restituisce `oraFine`.
      */
     public LocalTime getOraFineEffettiva() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (tipologiaAttivita == TipologiaAttivita.ESAME) {
+            return oraFine.plusMinutes(CostantiUniBook.MINUTI_BLOCCO_POST_ESAME);
+        }
+        return oraFine;
     }
 
     /**
      * @brief Confronta due prenotazioni sulla base del codice identificativo (case-insensitive).
      * @param[in] o Oggetto da confrontare con la prenotazione corrente.
-     * @return true se i due oggetti rappresentano la stessa prenotazione, false altrimenti.
+     * @return `true` se gli oggetti rappresentano la stessa prenotazione, `false` altrimenti.
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (this == o) {
+            return true;
+        }
+
+        if (o == null || this.getClass() != o.getClass()) {
+            return false;
+        }
+
+        Prenotazione other = (Prenotazione) o;
+
+        return this.getId().equalsIgnoreCase(other.getId());
     }
 
     /**
@@ -250,15 +331,15 @@ public class Prenotazione {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.getId().toLowerCase().hashCode();
     }
 
     /**
      * @brief Restituisce una rappresentazione testuale sintetica della prenotazione.
-     * @return Stringa descrittiva della prenotazione.
+     * @return Stringa descrittiva della prenotazione (tipologia, denominazione, data, fascia oraria e aula).
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return "[" + tipologiaAttivita + "] " + nomeAttivita + " - " + data + " (" + oraInizio + "-" + oraFine + ") - Aula " + codiceAula;
     }
 }
