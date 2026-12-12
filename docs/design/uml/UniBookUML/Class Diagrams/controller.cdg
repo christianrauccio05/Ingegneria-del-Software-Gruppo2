@@ -90,12 +90,14 @@
     <Class name="RicercaDisponibilitaController" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller" visibility="public" xPosition="4440.0" yPosition="1380.0">
       <Fields>
         <Field name="aulaService" type="AulaService" visibility="private"/>
+        <Field name="docenteService" type="DocenteService" visibility="private"/>
         <Field name="prenotazioneService" type="PrenotazioneService" visibility="private"/>
       </Fields>
       <Constructors/>
       <Methods>
         <Method name="initServices" returnType="void" visibility="public">
           <Argument type="AulaService" name="aulaService"/>
+          <Argument type="DocenteService" name="docenteService"/>
           <Argument type="PrenotazioneService" name="prenotazioneService"/>
         </Method>
         <Method name="onCercaAuleLibere" returnType="void" visibility="private"/>
@@ -116,6 +118,17 @@
           <Argument type="DocenteService" name="docenteService"/>
           <Argument type="PrenotazioneService" name="prenotazioneService"/>
           <Argument type="Prenotazione" name="prenotazioneInModifica"/>
+        </Method>
+        <Method name="initPrecompilato" returnType="void" visibility="public">
+          <Argument type="AulaService" name="aulaService"/>
+          <Argument type="DocenteService" name="docenteService"/>
+          <Argument type="PrenotazioneService" name="prenotazioneService"/>
+          <Argument type="Aula" name="aulaPreselezionata"/>
+          <Argument type="Docente" name="docentePreselezionato"/>
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFineSerie"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="LocalTime" name="oraFine"/>
         </Method>
         <Method name="onConferma" returnType="void" visibility="private"/>
         <Method name="onAnnulla" returnType="void" visibility="private"/>
@@ -148,6 +161,12 @@
           <Argument type="String" name="codice"/>
           <Argument type="boolean" name="haPrenotazioniFuture"/>
         </Method>
+        <Method name="cerca" returnType="List&lt;Aula&gt;" visibility="public">
+          <Argument type="String" name="filtroTesto"/>
+          <Argument type="TipologiaAula" name="tipologia"/>
+          <Argument type="Integer" name="capienzaMinima"/>
+          <Argument type="boolean" name="soloElettrificate"/>
+        </Method>
       </Methods>
     </Class>
     <Class name="DocenteService" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.service" visibility="public" xPosition="2974.0" yPosition="1380.0">
@@ -176,6 +195,14 @@
         <Method name="elimina" returnType="void" visibility="public">
           <Argument type="String" name="email"/>
           <Argument type="boolean" name="haPrenotazioniFuture"/>
+        </Method>
+        <Method name="cerca" returnType="List&lt;Docente&gt;" visibility="public">
+          <Argument type="String" name="queryCognomeOEmail"/>
+        </Method>
+        <Method name="calcolaCaricoDidatticoSemestrale" returnType="int" visibility="public">
+          <Argument type="String" name="emailDocente"/>
+          <Argument type="LocalDate" name="dataRiferimento"/>
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
         </Method>
       </Methods>
     </Class>
@@ -225,6 +252,14 @@
         <Method name="eliminaSerie" returnType="void" visibility="public">
           <Argument type="String" name="idSerie"/>
         </Method>
+        <Method name="haPrenotazioniFuturePerAula" returnType="boolean" visibility="public">
+          <Argument type="String" name="codiceAula"/>
+          <Argument type="LocalDateTime" name="adesso"/>
+        </Method>
+        <Method name="haPrenotazioniFuturePerDocente" returnType="boolean" visibility="public">
+          <Argument type="String" name="emailDocente"/>
+          <Argument type="LocalDateTime" name="adesso"/>
+        </Method>
         <Method name="filtraPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public">
           <Argument type="Aula" name="aula"/>
           <Argument type="Docente" name="docente"/>
@@ -234,11 +269,14 @@
         </Method>
         <Method name="trovaAuleLibere" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="List&lt;Aula&gt;" name="catalogoAule"/>
-          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalDate" name="dataInizio"/>
+          <Argument type="LocalDate" name="dataFineSerie"/>
           <Argument type="LocalTime" name="oraInizio"/>
           <Argument type="LocalTime" name="oraFine"/>
           <Argument type="int" name="capienzaMinima"/>
           <Argument type="TipologiaAula" name="tipologia"/>
+          <Argument type="boolean" name="soloElettrificate"/>
+          <Argument type="Docente" name="docenteDaVerificare"/>
         </Method>
       </Methods>
     </Class>
@@ -319,6 +357,7 @@
     <HasRelation name="prenotazioneInModifica" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..1"/>
     <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="aulaService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioneService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.RicercaDisponibilitaController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="docenteService" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService" sourceCardinality="1..1" targetCardinality="1..1"/>
