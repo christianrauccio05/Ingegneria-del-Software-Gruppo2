@@ -1,6 +1,6 @@
 /**
  * @file ValidatoriInput.java
- * @brief Metodi statici di supporto per la validazione sintattica e semantica dei dati in ingresso (requisiti ED1, ED2, ED3, FI5.1).
+ * @brief Metodi statici di supporto per la validazione sintattica e semantica dei dati in ingresso (requisiti ED1-ED3, FI1.1, FI2.1, FI5.1).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.util;
 
