@@ -42,10 +42,35 @@ public class Aula {
      * @pre `capienza > 0`
      * @pre `tipologia != null`
      * @post L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe.
-     * @throws IllegalArgumentException
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza, TipologiaAula tipologia, boolean elettrificata) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula non può essere nullo o vuoto.");
+        }
+        
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere nullo o vuoto.");
+        }
+        
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere un numero positivo.");
+        }
+        
+        if (tipologia == null) {
+            throw new IllegalArgumentException("La tipologia dell'aula non può essere nulla.");
+        }
+        
+        this.codice = codice.trim();
+        this.nome = nome.trim();
+        this.edificio = edificio.trim();
+        this.piano = piano;
+        this.capienza = capienza;
+        this.tipologia = tipologia;
+        this.elettrificata = elettrificata;
     }
 
     /**
@@ -53,7 +78,7 @@ public class Aula {
      * @return Codice univoco dell'aula.
      */
     public String getCodice() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return codice;
     }
 
     /**
@@ -61,17 +86,21 @@ public class Aula {
      * @return Nome dell'aula.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nome;
     }
 
     /**
      * @brief Imposta il nome descrittivo dell'aula.
      * @param[in] nome Nuovo nome dell'aula.
-     * @pre `nome != null && !nome.isBlank()`
+     * @pre `nome != null && !nome.trim().isEmpty()`
      * @post `getNome().equals(nome)`
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        
+        this.nome = nome;
     }
 
     /**
@@ -79,17 +108,21 @@ public class Aula {
      * @return Nome o sigla dell'edificio.
      */
     public String getEdificio() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return edificio;
     }
 
     /**
      * @brief Imposta l'edificio in cui si trova l'aula.
      * @param[in] edificio Nuovo edificio dell'aula.
-     * @pre `edificio != null && !edificio.isBlank()`
+     * @pre `edificio != null && !edificio.trim().isEmpty()`
      * @post `getEdificio().equals(edificio)`
      */
     public void setEdificio(String edificio) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere nullo o vuoto.");
+        }
+        
+        this.edificio = edificio;
     }
 
     /**
@@ -97,7 +130,7 @@ public class Aula {
      * @return Numero del piano.
      */
     public int getPiano() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return piano;
     }
 
     /**
@@ -106,7 +139,7 @@ public class Aula {
      * @post `getPiano() == piano`
      */
     public void setPiano(int piano) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.piano = piano;
     }
 
     /**
@@ -114,7 +147,7 @@ public class Aula {
      * @return Numero massimo di posti.
      */
     public int getCapienza() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return capienza;
     }
 
     /**
@@ -124,7 +157,11 @@ public class Aula {
      * @post `getCapienza() == capienza`
      */
     public void setCapienza(int capienza) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere un numero positivo.");
+        }
+        
+        this.capienza = capienza;
     }
 
     /**
@@ -132,7 +169,7 @@ public class Aula {
      * @return Tipologia dell'aula (AULA o LABORATORIO).
      */
     public TipologiaAula getTipologia() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return tipologia;
     }
 
     /**
@@ -142,7 +179,11 @@ public class Aula {
      * @post `getTipologia() == tipologia`
      */
     public void setTipologia(TipologiaAula tipologia) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (tipologia == null) {
+            throw new IllegalArgumentException("La tipologia dell'aula non può essere nulla.");
+        }
+        
+        this.tipologia = tipologia;
     }
 
     /**
@@ -150,7 +191,7 @@ public class Aula {
      * @return true se l'aula è elettrificata, false altrimenti.
      */
     public boolean isElettrificata() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return elettrificata;
     }
 
     /**
@@ -159,7 +200,7 @@ public class Aula {
      * @post `isElettrificata() == elettrificata`
      */
     public void setElettrificata(boolean elettrificata) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.elettrificata = elettrificata;
     }
 
     /**
@@ -169,7 +210,17 @@ public class Aula {
      */
     @Override
     public boolean equals(Object o) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (this == o) {
+            return true;
+        }
+        
+        if (o == null || this.getClass() != o.getClass()) {
+            return false;
+        }
+        
+        Aula other = (Aula) o;
+        
+        return this.getCodice().equalsIgnoreCase(other.getCodice());
     }
 
     /**
@@ -178,15 +229,15 @@ public class Aula {
      */
     @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.getCodice().toLowerCase().hashCode();
     }
 
     /**
      * @brief Restituisce una rappresentazione testuale sintetica dell'aula.
-     * @return Stringa descrittiva dell'aula (codice, nome ed edificio).
+     * @return Stringa descrittiva dell'aula (codice, nome, edificio e piano).
      */
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return codice + " - " + nome + " (" + edificio + ", piano " + piano + ")";
     }
 }
