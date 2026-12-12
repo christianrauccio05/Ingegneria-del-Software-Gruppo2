@@ -100,7 +100,7 @@ public class Aula {
             throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
         }
         
-        this.nome = nome;
+        this.nome = nome.trim();
     }
 
     /**
@@ -122,7 +122,7 @@ public class Aula {
             throw new IllegalArgumentException("L'edificio dell'aula non può essere nullo o vuoto.");
         }
         
-        this.edificio = edificio;
+        this.edificio = edificio.trim();
     }
 
     /**
