@@ -9,6 +9,8 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaExcept
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneException;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -103,6 +105,28 @@ public class DocenteService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void elimina(String email, boolean haPrenotazioniFuture) throws ValidazioneException, PersistenzaException {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Filtra i docenti in anagrafica per cognome o indirizzo e-mail istituzionale (requisito FI2.7, UC2.5).
+     * @param[in] queryCognomeOEmail Testo da ricercare nel cognome o nell'e-mail (case-insensitive; se `null` o vuoto restituisce tutti i docenti).
+     * @return Lista dei docenti che soddisfano il criterio di ricerca.
+     * @post Il valore restituito non è mai `null`.
+     */
+    public List<Docente> cerca(String queryCognomeOEmail) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    /**
+     * @brief Calcola il carico didattico semestrale (in ore) di un docente per il semestre accademico della data indicata (requisiti FI2.5, ED2, UC2.4).
+     * @param[in] emailDocente Indirizzo e-mail istituzionale del docente.
+     * @param[in] dataRiferimento Data di riferimento utilizzata per determinare il semestre accademico corrente (I Semestre: 1 Set – 31 Gen; II Semestre: 1 Feb – 31 Lug).
+     * @param[in] prenotazioni Elenco completo delle prenotazioni su cui aggregare le ore di lezione.
+     * @pre `emailDocente != null && dataRiferimento != null && prenotazioni != null`
+     * @return Numero totale di ore di attività di tipo `LEZIONE` assegnate al docente nel semestre di riferimento (`>= 0`).
+     */
+    public int calcolaCaricoDidatticoSemestrale(String emailDocente, LocalDate dataRiferimento, List<Prenotazione> prenotazioni) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
