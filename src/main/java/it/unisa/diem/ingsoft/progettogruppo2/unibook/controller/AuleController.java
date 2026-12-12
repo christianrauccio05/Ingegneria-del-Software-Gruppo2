@@ -1,15 +1,28 @@
 /**
  * @file AuleController.java
- * @brief Controller JavaFX per la gestione grafica dell'anagrafica delle aule (requisiti BF01, UC1, IU2).
+ * @brief Controller per la gestione dell'anagrafica delle aule didattiche (requisiti BF01, FI1.1 - FI1.7).
  */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.controller;
 
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 /**
- * @brief Gestisce la tabella delle aule, i filtri di ricerca e le azioni di inserimento, modifica ed eliminazione.
+ * @brief Gestisce la vista anagrafica aule, consentendo inserimento, modifica, eliminazione e filtraggio (UC1).
  * @author Andrea
  */
 public class AuleController {
@@ -17,46 +30,182 @@ public class AuleController {
     private AulaService aulaService;
     private PrenotazioneService prenotazioneService;
 
+    @FXML
+    private TableView<Aula> tableAule;
+
+    @FXML
+    private TextField txtFiltroTesto;
+
+    @FXML
+    private ComboBox<TipologiaAula> cmbFiltroTipologia;
+
+    @FXML
+    private TextField txtFiltroCapienza;
+
+    @FXML
+    private CheckBox chkSoloElettrificate;
+
+    @FXML
+    private TextField txtCodice;
+
+    @FXML
+    private TextField txtNome;
+
+    @FXML
+    private TextField txtEdificio;
+
+    @FXML
+    private TextField txtPiano;
+
+    @FXML
+    private TextField txtCapienza;
+
+    @FXML
+    private ComboBox<TipologiaAula> cmbTipologia;
+
+    @FXML
+    private CheckBox chkElettrificata;
+
+    private final ObservableList<Aula> listaAule = FXCollections.observableArrayList();
+
     /**
-     * @brief Inietta i servizi necessari al controller e popola la tabella delle aule.
+     * @brief Inietta i servizi necessari e popola la tabella iniziale delle aule (UC1.4).
      * @param[in] aulaService Servizio per la gestione dell'anagrafica aule.
-     * @param[in] prenotazioneService Servizio prenotazioni utilizzato per verificare eventuali prenotazioni future prima dell'eliminazione.
+     * @param[in] prenotazioneService Servizio per verificare la presenza di prenotazioni future.
      * @pre `aulaService != null && prenotazioneService != null`
-     * @post I servizi sono inizializzati e l'elenco delle aule è caricato nella vista.
+     * @post I riferimenti ai servizi sono inizializzati e l'elenco completo delle aule è caricato nella vista.
      */
     public void initServices(AulaService aulaService, PrenotazioneService prenotazioneService) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.aulaService = Objects.requireNonNull(aulaService, "aulaService non può essere null");
+        this.prenotazioneService = Objects.requireNonNull(prenotazioneService, "prenotazioneService non può essere null");
+
+        if (cmbTipologia != null) {
+            cmbTipologia.getItems().setAll(TipologiaAula.values());
+        }
+        if (cmbFiltroTipologia != null) {
+            cmbFiltroTipologia.getItems().setAll(TipologiaAula.values());
+        }
+
+        aggiornaTabella(aulaService.getTutte());
     }
 
     /**
-     * @brief Gestisce l'inserimento di una nuova aula previa validazione dei campi del modulo (UC1.1).
+     * @brief Gestisce l'inserimento di una nuova aula nell'archivio e il salvataggio persistente (UC1.1, UC4.1).
      */
     @FXML
     private void onAggiungiAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try {
+            String codice = txtCodice.getText().trim();
+            String nome = txtNome.getText().trim();
+            String edificio = txtEdificio.getText().trim();
+            int piano = Integer.parseInt(txtPiano.getText().trim());
+            int capienza = Integer.parseInt(txtCapienza.getText().trim());
+            TipologiaAula tipologia = cmbTipologia.getValue();
+            boolean elettrificata = chkElettrificata.isSelected();
+
+            Aula nuovaAula = new Aula(codice, nome, edificio, piano, capienza, tipologia, elettrificata);
+            aulaService.aggiungi(nuovaAula);
+            aulaService.salva();
+
+            pulisciCampiForm();
+            aggiornaTabella(aulaService.getTutte());
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Aula inserita con successo.");
+        } catch (NumberFormatException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Formato non valido", "Piano e capienza devono essere valori numerici interi.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore inserimento aula", e.getMessage());
+        }
     }
 
     /**
-     * @brief Gestisce la modifica dei dati dell'aula selezionata nella tabella (UC1.2).
+     * @brief Gestisce l'aggiornamento dei dati dell'aula selezionata mantenendo invariato il codice univoco (UC1.2, UC4.1).
      */
     @FXML
     private void onModificaAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        Aula selezionata = (tableAule != null) ? tableAule.getSelectionModel().getSelectedItem() : null;
+        if (selezionata == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona un'aula dall'elenco per modificarla.");
+            return;
+        }
+
+        try {
+            String nome = txtNome.getText().trim();
+            String edificio = txtEdificio.getText().trim();
+            int piano = Integer.parseInt(txtPiano.getText().trim());
+            int capienza = Integer.parseInt(txtCapienza.getText().trim());
+            TipologiaAula tipologia = cmbTipologia.getValue();
+            boolean elettrificata = chkElettrificata.isSelected();
+
+            Aula aulaModificata = new Aula(selezionata.getCodice(), nome, edificio, piano, capienza, tipologia, elettrificata);
+            aulaService.modifica(aulaModificata);
+            aulaService.salva();
+
+            aggiornaTabella(aulaService.getTutte());
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Dati dell'aula aggiornati con successo.");
+        } catch (NumberFormatException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Formato non valido", "Piano e capienza devono essere valori numerici interi.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore modifica aula", e.getMessage());
+        }
     }
 
     /**
-     * @brief Gestisce l'eliminazione dell'aula selezionata verificando l'assenza di prenotazioni future (UC1.3).
+     * @brief Rimuove l'aula selezionata previa conferma e verifica dell'assenza di prenotazioni future (UC1.3, UC4.1).
      */
     @FXML
     private void onEliminaAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        Aula selezionata = (tableAule != null) ? tableAule.getSelectionModel().getSelectedItem() : null;
+        if (selezionata == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona un'aula dall'elenco da eliminare.");
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION,
+                "Confermi l'eliminazione definitiva dell'aula " + selezionata.getCodice() + "?",
+                ButtonType.YES, ButtonType.NO);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+
+        if (conferma.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            boolean haPrenotazioniFuture = prenotazioneService.haPrenotazioniFuturePerAula(
+                    selezionata.getCodice(), LocalDateTime.now());
+            aulaService.elimina(selezionata.getCodice(), haPrenotazioniFuture);
+            aulaService.salva();
+
+            aggiornaTabella(aulaService.getTutte());
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Aula eliminata con successo.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Eliminazione non consentita", e.getMessage());
+        }
     }
 
     /**
-     * @brief Filtra dinamicamente l'elenco delle aule visualizzate in base ai criteri inseriti dall'utente (UC1.5).
+     * @brief Filtra dinamicamente l'elenco delle aule per testo, tipologia, capienza minima ed elettrificazione (UC1.5).
      */
     @FXML
     private void onFiltraAule() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String filtroTesto = (txtFiltroTesto != null) ? txtFiltroTesto.getText().trim() : null;
+        TipologiaAula tipologia = (cmbFiltroTipologia != null) ? cmbFiltroTipologia.getValue() : null;
+        boolean soloElettrificate = (chkSoloElettrificate != null) && chkSoloElettrificate.isSelected();
+
+        Integer capienzaMinima = null;
+        if (txtFiltroCapienza != null && !txtFiltroCapienza.getText().trim().isEmpty()) {
+            try {
+                capienzaMinima = Integer.parseInt(txtFiltroCapienza.getText().trim());
+            } catch (NumberFormatException e) {
+                mostraAlert(Alert.AlertType.ERROR, "Filtro non valido", "La capienza minima deve essere un numero intero.");
+                return;
+            }
+        }
+
+        List<Aula> auleFiltrate = aulaService.cerca(filtroTesto, tipologia, capienzaMinima, soloElettrificate);
+        aggiornaTabella(auleFiltrate);
     }
-}
+
+    /**
+     * @brief Aggiorna i dati visualizzati nella tabella delle aule.
+     * @
