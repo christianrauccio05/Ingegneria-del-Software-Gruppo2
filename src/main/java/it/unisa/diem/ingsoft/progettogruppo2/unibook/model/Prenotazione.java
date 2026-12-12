@@ -6,6 +6,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
 
 /**
  * @brief Prenotazione singola o ricorrente di un'aula o laboratorio universitario.
@@ -225,8 +226,9 @@ public class Prenotazione {
     }
 
     /**
-     * @brief Restituisce l'orario di fine effettivo dell'attività.
-     * @return Orario di fine effettivo della prenotazione.
+     * @brief Calcola e restituisce l'orario di fine effettivo dell'occupazione dell'aula, includendo l'eventuale margine di blocco post-esame (requisito FI4.7).
+     * @return Orario di fine effettivo dell'occupazione dell'aula.
+     * @post Se `tipologiaAttivita == TipologiaAttivita.ESAME`, restituisce `oraFine.plusMinutes(CostantiUniBook.MINUTI_BLOCCO_POST_ESAME)` (60 minuti aggiuntivi); altrimenti restituisce `oraFine`.
      */
     public LocalTime getOraFineEffettiva() {
         throw new UnsupportedOperationException("Not supported yet.");
