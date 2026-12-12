@@ -1,6 +1,6 @@
 /**
 * @file ConflictChecker.java
-* @brief Componente dedicato al rilevamento di conflitti temporali su aule, docenti e blocchi post-esame (requisiti FI3.2, FI3.3).
+* @brief Componente dedicato al rilevamento di conflitti temporali su aule, docenti e blocchi post-esame (requisiti FI4.5, FI4.6, FI4.7, UC3.4).
 */
 package it.unisa.diem.ingsoft.progettogruppo2.unibook.service;
 
