@@ -115,6 +115,7 @@ public class MainController {
             controller.initServices(aulaService, docenteService, prenotazioneService);
 
             Stage dialog = new Stage();
+            dialog.initOwner(rootPane.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Ricerca Disponibilità Aule");
             dialog.setScene(new Scene(root));
