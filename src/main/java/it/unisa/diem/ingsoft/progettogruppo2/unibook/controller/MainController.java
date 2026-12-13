@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -32,6 +33,9 @@ public class MainController {
 
     @FXML
     private BorderPane rootPane;
+    
+    @FXML
+    private Label lblStato;
 
     /**
      * @brief Inietta i servizi di business logic nel controller principale e inizializza la vista predefinita.
@@ -54,7 +58,11 @@ public class MainController {
     @FXML
     private void mostraCalendario() {
         try {
+<<<<<<< HEAD
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "CalendarioView.fxml"));
+=======
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/CalendarioView.fxml"));
+>>>>>>> main
             Parent view = loader.load();
             CalendarioController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
@@ -70,11 +78,16 @@ public class MainController {
     @FXML
     private void mostraAule() {
         try {
+<<<<<<< HEAD
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "AuleView.fxml"));
+=======
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/AuleView.fxml"));
+>>>>>>> main
             Parent view = loader.load();
             AuleController controller = loader.getController();
             controller.initServices(aulaService, prenotazioneService);
             impostaVistaCentrale(view);
+            aggiornaBarraStato();
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile caricare la vista Aule: " + e.getMessage());
         }
@@ -86,11 +99,16 @@ public class MainController {
     @FXML
     private void mostraDocenti() {
         try {
+<<<<<<< HEAD
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "DocentiView.fxml"));
+=======
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/DocentiView.fxml"));
+>>>>>>> main
             Parent view = loader.load();
             DocentiController controller = loader.getController();
             controller.initServices(docenteService, prenotazioneService);
             impostaVistaCentrale(view);
+            aggiornaBarraStato();
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile caricare la vista Docenti: " + e.getMessage());
         }
@@ -102,6 +120,7 @@ public class MainController {
     @FXML
     private void mostraRicercaDisponibilita() {
         try {
+<<<<<<< HEAD
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "RicercaDisponibilitaDialog.fxml"));
             Parent root = loader.load();
             RicercaDisponibilitaController controller = loader.getController();
@@ -114,6 +133,14 @@ public class MainController {
             dialog.showAndWait();
 
             mostraCalendario();
+=======
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/RicercaDisponibilitaView.fxml"));
+            Parent view = loader.load();
+            RicercaDisponibilitaController controller = loader.getController();
+            controller.initServices(aulaService, docenteService, prenotazioneService);
+            impostaVistaCentrale(view);
+            aggiornaBarraStato();
+>>>>>>> main
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile aprire la finestra Ricerca Disponibilità: " + e.getMessage());
         }
@@ -126,6 +153,19 @@ public class MainController {
     private void impostaVistaCentrale(Parent view) {
         if (rootPane != null) {
             rootPane.setCenter(view);
+        }
+    }
+    
+    /**
+     * @brief Aggiorna il riepilogo numerico nella barra di stato inferiore.
+     */
+    private void aggiornaBarraStato() {
+        if (lblStato != null) {
+            lblStato.setText(String.format(
+                    "Archivio attivo — Aule: %d | Docenti: %d | Prenotazioni: %d",
+                    aulaService.getTutte().size(),
+                    docenteService.getTutti().size(),
+                    prenotazioneService.getTutte().size()));
         }
     }
 

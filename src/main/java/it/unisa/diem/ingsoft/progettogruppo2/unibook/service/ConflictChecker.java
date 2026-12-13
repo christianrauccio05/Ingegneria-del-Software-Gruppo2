@@ -6,6 +6,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.service;
 
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ConflittoException;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
 import java.util.List;
 
 /**
@@ -25,6 +26,51 @@ public class ConflictChecker {
     */
     public void verificaConflitti(Prenotazione candidata, List<Prenotazione> esistenti, String idDaIgnorare)
             throws ConflittoException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        for (Prenotazione esistente : esistenti) {
+            if (idDaIgnorare != null && idDaIgnorare.equalsIgnoreCase(esistente.getId())) {
+                continue;
+            }
+            if (!candidata.getData().equals(esistente.getData())) {
+                continue;
+            }
+
+            boolean stessaAula = candidata.getCodiceAula().equalsIgnoreCase(esistente.getCodiceAula());
+            boolean stessoDocente = candidata.getEmailDocente().equalsIgnoreCase(esistente.getEmailDocente());
+            if (!stessaAula && !stessoDocente) {
+                continue;
+            }
+
+            // Le fasce sono semiaperte [inizio, fine): due prenotazioni consecutive non si sovrappongono.
+            // Per le fasce "effettive" si include il blocco post-esame di entrambe le prenotazioni.
+            boolean sovrapposizioneEffettiva =
+                    candidata.getOraInizio().isBefore(esistente.getOraFineEffettiva())
+                    && esistente.getOraInizio().isBefore(candidata.getOraFineEffettiva());
+            if (!sovrapposizioneEffettiva) {
+                continue;
+            }
+
+            boolean sovrapposizioneReale =
+                    candidata.getOraInizio().isBefore(esistente.getOraFine())
+                    && esistente.getOraInizio().isBefore(candidata.getOraFine());
+
+            if (sovrapposizioneReale && stessaAula) {
+                throw new ConflittoException("L'aula " + esistente.getCodiceAula() + " è già occupata il "
+                        + esistente.getData() + " dalle " + esistente.getOraInizio()
+                        + " alle " + esistente.getOraFine() + ".");
+            }
+            if (sovrapposizioneReale) {
+                throw new ConflittoException("Il docente " + esistente.getEmailDocente() + " è già impegnato il "
+                        + esistente.getData() + " dalle " + esistente.getOraInizio()
+                        + " alle " + esistente.getOraFine() + ".");
+            }
+
+            String risorsa = stessaAula
+                    ? "l'aula " + esistente.getCodiceAula()
+                    : "il docente " + esistente.getEmailDocente();
+            throw new ConflittoException("Violazione del blocco post-esame di "
+                    + CostantiUniBook.MINUTI_BLOCCO_POST_ESAME + " minuti: " + risorsa
+                    + " non è disponibile il " + candidata.getData() + " dalle " + candidata.getOraInizio()
+                    + " alle " + candidata.getOraFine() + ".");
+        }
     }
 }

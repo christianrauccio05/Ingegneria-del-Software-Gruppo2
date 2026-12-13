@@ -203,7 +203,11 @@ public class CalendarioController {
      */
     private void apriDialogPrenotazione(Prenotazione daModificare) {
         try {
+<<<<<<< HEAD
             FXMLLoader loader = new FXMLLoader(getClass().getResource(DIALOG_PRENOTAZIONE_PATH));
+=======
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/PrenotazioneDialogView.fxml"));
+>>>>>>> main
             Parent root = loader.load();
 
             PrenotazioneDialogController controller = loader.getController();
