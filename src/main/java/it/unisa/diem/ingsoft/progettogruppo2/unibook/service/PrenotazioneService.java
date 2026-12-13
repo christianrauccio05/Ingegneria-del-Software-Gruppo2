@@ -14,10 +14,15 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.RecurrencePolicy;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.ValidatoriInput;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * @brief Coordina la logica applicativa delle prenotazioni singole e ricorrenti e la ricerca delle aule libere.
@@ -42,7 +47,13 @@ public class PrenotazioneService {
     public PrenotazioneService(Repository<Prenotazione> repository,
                                ConflictChecker conflictChecker,
                                RecurrencePolicy recurrencePolicy) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (repository == null || conflictChecker == null || recurrencePolicy == null) {
+            throw new IllegalArgumentException("Repository, ConflictChecker e RecurrencePolicy non possono essere nulli.");
+        }
+        this.repository = repository;
+        this.conflictChecker = conflictChecker;
+        this.recurrencePolicy = recurrencePolicy;
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -51,7 +62,9 @@ public class PrenotazioneService {
      * @throws PersistenzaException Se si verifica un errore di lettura o parsing dal file CSV.
      */
     public void carica() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Prenotazione> caricate = repository.caricaTutti();
+        prenotazioni.clear();
+        prenotazioni.addAll(caricate);
     }
 
     /**
@@ -60,7 +73,7 @@ public class PrenotazioneService {
      * @throws PersistenzaException Se si verifica un errore di scrittura su file CSV.
      */
     public void salva() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        repository.salvaTutti(prenotazioni);
     }
 
     /**
@@ -69,7 +82,7 @@ public class PrenotazioneService {
      * @post Il valore restituito non è mai `null`.
      */
     public List<Prenotazione> getTutte() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return new ArrayList<>(prenotazioni);
     }
 
     /**
@@ -91,7 +104,31 @@ public class PrenotazioneService {
                                     LocalTime oraInizio, LocalTime oraFine,
                                     TipologiaAttivita tipologia, String descrizione)
             throws ValidazioneException, ConflittoException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (aula == null) {
+            throw new ValidazioneException("L'aula è obbligatoria.");
+        }
+        if (docente == null) {
+            throw new ValidazioneException("Il docente è obbligatorio.");
+        }
+        if (tipologia == null) {
+            throw new ValidazioneException("La tipologia di attività è obbligatoria.");
+        }
+        ValidatoriInput.validaGiornoLavorativo(data);
+        ValidatoriInput.validaSlotOrario(oraInizio, oraFine);
+        ValidatoriInput.validaStringaNonVuota(descrizione, "descrizione");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(descrizione, "descrizione");
+        if (data.isBefore(LocalDate.now())) {
+            throw new ValidazioneException("Non è possibile effettuare prenotazioni in date passate.");
+        }
+
+        Prenotazione candidata = new Prenotazione(UUID.randomUUID().toString(), aula.getCodice(),
+                docente.getEmail(), aula, docente, tipologia, descrizione, data, oraInizio, oraFine, null);
+
+        conflictChecker.verificaConflitti(candidata, prenotazioni, null);
+
+        prenotazioni.add(candidata);
+        salva();
+        return candidata;
     }
 
     /**
@@ -114,7 +151,48 @@ public class PrenotazioneService {
                                              LocalDate dataFineSerie, LocalTime oraInizio, LocalTime oraFine,
                                              TipologiaAttivita tipologia, String descrizione)
             throws ValidazioneException, ConflittoException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (aula == null) {
+            throw new ValidazioneException("L'aula è obbligatoria.");
+        }
+        if (docente == null) {
+            throw new ValidazioneException("Il docente è obbligatorio.");
+        }
+        if (tipologia == null) {
+            throw new ValidazioneException("La tipologia di attività è obbligatoria.");
+        }
+        ValidatoriInput.validaIntervalloDate(dataInizio, dataFineSerie);
+        ValidatoriInput.validaGiornoLavorativo(dataInizio);
+        ValidatoriInput.validaSlotOrario(oraInizio, oraFine);
+        ValidatoriInput.validaStringaNonVuota(descrizione, "descrizione");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(descrizione, "descrizione");
+        if (dataInizio.isBefore(LocalDate.now())) {
+            throw new ValidazioneException("Non è possibile effettuare prenotazioni in date passate.");
+        }
+
+        String idSerie = UUID.randomUUID().toString();
+        List<LocalDate> date = recurrencePolicy.generaDate(dataInizio, dataFineSerie);
+        List<Prenotazione> nuove = new ArrayList<>();
+        List<LocalDate> dateInConflitto = new ArrayList<>();
+
+        for (LocalDate d : date) {
+            Prenotazione candidata = new Prenotazione(UUID.randomUUID().toString(), aula.getCodice(),
+                    docente.getEmail(), aula, docente, tipologia, descrizione, d, oraInizio, oraFine, idSerie);
+            try {
+                conflictChecker.verificaConflitti(candidata, prenotazioni, null);
+                nuove.add(candidata);
+            } catch (ConflittoException e) {
+                dateInConflitto.add(d);
+            }
+        }
+
+        if (!dateInConflitto.isEmpty()) {
+            throw new ConflittoException("La serie ricorrente presenta conflitti in " + dateInConflitto.size()
+                    + " date: nessuna prenotazione è stata salvata.", dateInConflitto);
+        }
+
+        prenotazioni.addAll(nuove);
+        salva();
+        return nuove;
     }
 
     /**
@@ -128,7 +206,33 @@ public class PrenotazioneService {
      */
     public void modificaSingola(Prenotazione aggiornata)
             throws ValidazioneException, ConflittoException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (aggiornata == null) {
+            throw new ValidazioneException("I dati della prenotazione non possono essere nulli.");
+        }
+
+        int indice = -1;
+        for (int i = 0; i < prenotazioni.size(); i++) {
+            if (prenotazioni.get(i).getId().equalsIgnoreCase(aggiornata.getId())) {
+                indice = i;
+                break;
+            }
+        }
+        if (indice < 0) {
+            throw new ValidazioneException("La prenotazione da modificare non esiste.");
+        }
+
+        ValidatoriInput.validaGiornoLavorativo(aggiornata.getData());
+        ValidatoriInput.validaSlotOrario(aggiornata.getOraInizio(), aggiornata.getOraFine());
+        ValidatoriInput.validaStringaNonVuota(aggiornata.getNomeAttivita(), "descrizione");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aggiornata.getNomeAttivita(), "descrizione");
+        if (aggiornata.getData().isBefore(LocalDate.now())) {
+            throw new ValidazioneException("Non è possibile effettuare prenotazioni in date passate.");
+        }
+
+        conflictChecker.verificaConflitti(aggiornata, prenotazioni, aggiornata.getId());
+
+        prenotazioni.set(indice, aggiornata);
+        salva();
     }
 
     /**
@@ -139,18 +243,24 @@ public class PrenotazioneService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void eliminaSingola(String idPrenotazione) throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        final String id = idPrenotazione.trim();
+        prenotazioni.removeIf(p -> p.getId().equalsIgnoreCase(id));
+        salva();
     }
 
     /**
      * @brief Elimina tutte le prenotazioni future appartenenti alla serie ricorrente specificata (requisito FI3.5).
      * @param[in] idSerie Identificativo univoco della serie ricorrente da rimuovere.
      * @pre `idSerie != null && !idSerie.trim().isEmpty()`
-     * @post Tutte le prenotazioni con `idSerieRicorrente` uguale a `idSerie` sono rimosse dalla memoria e dal file CSV.
+     * @post Tutte le prenotazioni future con `idSerieRicorrente` uguale a `idSerie` sono rimosse dalla memoria e dal file CSV, preservando lo storico passato.
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void eliminaSerie(String idSerie) throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        final String id = idSerie.trim();
+        final LocalDateTime adesso = LocalDateTime.now();
+        prenotazioni.removeIf(p -> id.equalsIgnoreCase(p.getIdSerieRicorrente())
+                && LocalDateTime.of(p.getData(), p.getOraInizio()).isAfter(adesso));
+        salva();
     }
 
     /**
@@ -165,7 +275,13 @@ public class PrenotazioneService {
      */
     public List<Prenotazione> filtraPrenotazioni(Aula aula, Docente docente, TipologiaAttivita tipologia,
                                                  LocalDate dal, LocalDate al) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return prenotazioni.stream()
+                .filter(p -> aula == null || p.getCodiceAula().equalsIgnoreCase(aula.getCodice().trim()))
+                .filter(p -> docente == null || p.getEmailDocente().equalsIgnoreCase(docente.getEmail().trim()))
+                .filter(p -> tipologia == null || p.getTipologiaAttivita() == tipologia)
+                .filter(p -> dal == null || !p.getData().isBefore(dal))
+                .filter(p -> al == null || !p.getData().isAfter(al))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -194,7 +310,54 @@ public class PrenotazioneService {
                                       boolean soloElettrificate,
                                       Docente docenteDaVerificare)
             throws ValidazioneException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        ValidatoriInput.validaGiornoLavorativo(dataInizio);
+        ValidatoriInput.validaSlotOrario(oraInizio, oraFine);
+        if (dataInizio.isBefore(LocalDate.now())) {
+            throw new ValidazioneException("Non è possibile effettuare ricerche in date passate.");
+        }
+
+        List<LocalDate> date;
+        if (dataFineSerie == null) {
+            date = Collections.singletonList(dataInizio);
+        } else {
+            ValidatoriInput.validaIntervalloDate(dataInizio, dataFineSerie);
+            date = recurrencePolicy.generaDate(dataInizio, dataFineSerie);
+        }
+
+        // Se nessun docente è selezionato si usa un valore che non può coincidere con alcuna e-mail valida.
+        String emailVerifica = (docenteDaVerificare != null)
+                ? docenteDaVerificare.getEmail()
+                : "nessun-docente-selezionato";
+
+        List<Aula> auleLibere = new ArrayList<>();
+        for (Aula aula : catalogoAule) {
+            if (capienzaMinima > 0 && aula.getCapienza() < capienzaMinima) {
+                continue;
+            }
+            if (tipologia != null && aula.getTipologia() != tipologia) {
+                continue;
+            }
+            if (soloElettrificate && !aula.isElettrificata()) {
+                continue;
+            }
+
+            boolean libera = true;
+            for (LocalDate d : date) {
+                Prenotazione prova = new Prenotazione("prova", aula.getCodice(), emailVerifica, aula,
+                        docenteDaVerificare, TipologiaAttivita.LEZIONE, "Verifica disponibilità",
+                        d, oraInizio, oraFine, null);
+                try {
+                    conflictChecker.verificaConflitti(prova, prenotazioni, null);
+                } catch (ConflittoException e) {
+                    libera = false;
+                    break;
+                }
+            }
+            if (libera) {
+                auleLibere.add(aula);
+            }
+        }
+        return auleLibere;
     }
 
     /**
@@ -205,7 +368,10 @@ public class PrenotazioneService {
      * @return `true` se esiste almeno una prenotazione per l'aula con inizio successivo ad `adesso`, `false` altrimenti.
      */
     public boolean haPrenotazioniFuturePerAula(String codiceAula, LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        final String codice = codiceAula.trim();
+        return prenotazioni.stream()
+                .anyMatch(p -> p.getCodiceAula().equalsIgnoreCase(codice)
+                        && LocalDateTime.of(p.getData(), p.getOraInizio()).isAfter(adesso));
     }
 
     /**
@@ -216,6 +382,9 @@ public class PrenotazioneService {
      * @return `true` se esiste almeno una prenotazione per il docente con inizio successivo ad `adesso`, `false` altrimenti.
      */
     public boolean haPrenotazioniFuturePerDocente(String emailDocente, LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        final String email = emailDocente.trim();
+        return prenotazioni.stream()
+                .anyMatch(p -> p.getEmailDocente().equalsIgnoreCase(email)
+                        && LocalDateTime.of(p.getData(), p.getOraInizio()).isAfter(adesso));
     }
 }

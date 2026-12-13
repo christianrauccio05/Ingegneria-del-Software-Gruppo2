@@ -10,9 +10,16 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneExcept
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.ValidatoriInput;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.MonthDay;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * @brief Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica dei docenti.
@@ -31,7 +38,11 @@ public class DocenteService {
      * @post L'istanza è inizializzata con una lista in memoria vuota e pronta al caricamento.
      */
     public DocenteService(Repository<Docente> repository) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (repository == null) {
+            throw new IllegalArgumentException("Il repository dei docenti non può essere nullo.");
+        }
+        this.repository = repository;
+        this.docenti = new ArrayList<>();
     }
 
     /**
@@ -40,7 +51,9 @@ public class DocenteService {
      * @throws PersistenzaException Se si verifica un errore di lettura o parsing dal file CSV.
      */
     public void carica() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Docente> caricati = repository.caricaTutti();
+        docenti.clear();
+        docenti.addAll(caricati);
     }
 
     /**
@@ -49,7 +62,7 @@ public class DocenteService {
      * @throws PersistenzaException Se si verifica un errore di scrittura su file CSV.
      */
     public void salva() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        repository.salvaTutti(docenti);
     }
 
     /**
@@ -58,7 +71,7 @@ public class DocenteService {
      * @post Il valore restituito non è mai `null`.
      */
     public List<Docente> getTutti() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return new ArrayList<>(docenti);
     }
 
     /**
@@ -67,7 +80,13 @@ public class DocenteService {
      * @return `Optional` contenente il docente trovato, oppure `Optional.empty()` se assente o e-mail non valida.
      */
     public Optional<Docente> cercaPerEmail(String email) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (email == null || email.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        String emailCercata = email.trim();
+        return docenti.stream()
+                .filter(d -> d.getEmail().trim().equalsIgnoreCase(emailCercata))
+                .findFirst();
     }
 
     /**
@@ -80,7 +99,23 @@ public class DocenteService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void aggiungi(Docente docente) throws ValidazioneException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (docente == null) {
+            throw new ValidazioneException("I dati del docente non possono essere nulli.");
+        }
+
+        ValidatoriInput.validaEmail(docente.getEmail());
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(docente.getEmail(), "e-mail");
+        ValidatoriInput.validaStringaNonVuota(docente.getNome(), "nome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(docente.getNome(), "nome");
+        ValidatoriInput.validaStringaNonVuota(docente.getCognome(), "cognome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(docente.getCognome(), "cognome");
+
+        if (cercaPerEmail(docente.getEmail()).isPresent()) {
+            throw new DuplicatoException("Esiste già un docente con e-mail '" + docente.getEmail().trim() + "'.");
+        }
+
+        docenti.add(docente);
+        salva();
     }
 
     /**
@@ -92,7 +127,25 @@ public class DocenteService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void modifica(Docente docenteModificato) throws ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (docenteModificato == null) {
+            throw new ValidazioneException("I dati del docente non possono essere nulli.");
+        }
+
+        ValidatoriInput.validaStringaNonVuota(docenteModificato.getNome(), "nome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(docenteModificato.getNome(), "nome");
+        ValidatoriInput.validaStringaNonVuota(docenteModificato.getCognome(), "cognome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(docenteModificato.getCognome(), "cognome");
+
+        Optional<Docente> esistente = cercaPerEmail(docenteModificato.getEmail());
+        if (!esistente.isPresent()) {
+            throw new ValidazioneException("Non esiste alcun docente con e-mail '" + docenteModificato.getEmail() + "'.");
+        }
+
+        // Si aggiorna l'istanza già presente in anagrafica, così i riferimenti delle prenotazioni restano validi.
+        Docente docente = esistente.get();
+        docente.setNome(docenteModificato.getNome());
+        docente.setCognome(docenteModificato.getCognome());
+        salva();
     }
 
     /**
@@ -105,7 +158,18 @@ public class DocenteService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void elimina(String email, boolean haPrenotazioniFuture) throws ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        ValidatoriInput.validaStringaNonVuota(email, "e-mail");
+
+        Optional<Docente> esistente = cercaPerEmail(email);
+        if (!esistente.isPresent()) {
+            throw new ValidazioneException("Non esiste alcun docente con e-mail '" + email.trim() + "'.");
+        }
+        if (haPrenotazioniFuture) {
+            throw new ValidazioneException("Il docente '" + email.trim() + "' non può essere eliminato perché ha prenotazioni future.");
+        }
+
+        docenti.remove(esistente.get());
+        salva();
     }
 
     /**
@@ -115,7 +179,15 @@ public class DocenteService {
      * @post Il valore restituito non è mai `null`.
      */
     public List<Docente> cerca(String queryCognomeOEmail) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (queryCognomeOEmail == null || queryCognomeOEmail.trim().isEmpty()) {
+            return new ArrayList<>(docenti);
+        }
+
+        final String testo = queryCognomeOEmail.trim().toLowerCase();
+        return docenti.stream()
+                .filter(d -> d.getCognome().toLowerCase().contains(testo)
+                        || d.getEmail().toLowerCase().contains(testo))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -127,6 +199,38 @@ public class DocenteService {
      * @return Numero totale di ore di attività di tipo `LEZIONE` assegnate al docente nel semestre di riferimento (`>= 0`).
      */
     public int calcolaCaricoDidatticoSemestrale(String emailDocente, LocalDate dataRiferimento, List<Prenotazione> prenotazioni) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        MonthDay giornoRiferimento = MonthDay.from(dataRiferimento);
+        int anno = dataRiferimento.getYear();
+        LocalDate inizioSemestre;
+        LocalDate fineSemestre;
+
+        if (!giornoRiferimento.isBefore(CostantiUniBook.INIZIO_PRIMO_SEMESTRE)) {
+            // Da settembre a dicembre: il I semestre termina a gennaio dell'anno successivo.
+            inizioSemestre = CostantiUniBook.INIZIO_PRIMO_SEMESTRE.atYear(anno);
+            fineSemestre = CostantiUniBook.FINE_PRIMO_SEMESTRE.atYear(anno + 1);
+        } else if (!giornoRiferimento.isAfter(CostantiUniBook.FINE_PRIMO_SEMESTRE)) {
+            // A gennaio: il I semestre è iniziato a settembre dell'anno precedente.
+            inizioSemestre = CostantiUniBook.INIZIO_PRIMO_SEMESTRE.atYear(anno - 1);
+            fineSemestre = CostantiUniBook.FINE_PRIMO_SEMESTRE.atYear(anno);
+        } else if (!giornoRiferimento.isBefore(CostantiUniBook.INIZIO_SECONDO_SEMESTRE)
+                && !giornoRiferimento.isAfter(CostantiUniBook.FINE_SECONDO_SEMESTRE)) {
+            inizioSemestre = CostantiUniBook.INIZIO_SECONDO_SEMESTRE.atYear(anno);
+            fineSemestre = CostantiUniBook.FINE_SECONDO_SEMESTRE.atYear(anno);
+        } else {
+            // Agosto: nessun semestre attivo, non sono ammesse prenotazioni.
+            return 0;
+        }
+
+        final String email = emailDocente.trim();
+        long minutiTotali = 0;
+        for (Prenotazione p : prenotazioni) {
+            if (p.getTipologiaAttivita() == TipologiaAttivita.LEZIONE
+                    && p.getEmailDocente().equalsIgnoreCase(email)
+                    && !p.getData().isBefore(inizioSemestre)
+                    && !p.getData().isAfter(fineSemestre)) {
+                minutiTotali += Duration.between(p.getOraInizio(), p.getOraFine()).toMinutes();
+            }
+        }
+        return (int) (minutiTotali / 60);
     }
 }

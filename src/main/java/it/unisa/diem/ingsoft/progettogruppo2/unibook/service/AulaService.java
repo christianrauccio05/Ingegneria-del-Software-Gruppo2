@@ -10,8 +10,11 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.ValidazioneExcept
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.ValidatoriInput;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * @brief Gestisce le operazioni CRUD, la ricerca e la persistenza dell'anagrafica delle aule.
@@ -30,7 +33,11 @@ public class AulaService {
      * @post L'istanza è inizializzata con una lista in memoria vuota e pronta al caricamento.
      */
     public AulaService(Repository<Aula> repository) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (repository == null) {
+            throw new IllegalArgumentException("Il repository delle aule non può essere nullo.");
+        }
+        this.repository = repository;
+        this.aule = new ArrayList<>();
     }
 
     /**
@@ -39,7 +46,9 @@ public class AulaService {
      * @throws PersistenzaException Se si verifica un errore di lettura o parsing dal file CSV.
      */
     public void carica() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Aula> caricate = repository.caricaTutti();
+        aule.clear();
+        aule.addAll(caricate);
     }
 
     /**
@@ -48,7 +57,7 @@ public class AulaService {
      * @throws PersistenzaException Se si verifica un errore di scrittura su file CSV.
      */
     public void salva() throws PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        repository.salvaTutti(aule);
     }
 
     /**
@@ -57,7 +66,7 @@ public class AulaService {
      * @post Il valore restituito non è mai `null`.
      */
     public List<Aula> getTutte() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return new ArrayList<>(aule);
     }
 
     /**
@@ -66,7 +75,13 @@ public class AulaService {
      * @return `Optional` contenente l'aula trovata, oppure `Optional.empty()` se assente o codice non valido.
      */
     public Optional<Aula> cercaPerCodice(String codice) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (codice == null || codice.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        String codiceCercato = codice.trim();
+        return aule.stream()
+                .filter(a -> a.getCodice().trim().equalsIgnoreCase(codiceCercato))
+                .findFirst();
     }
 
     /**
@@ -79,7 +94,27 @@ public class AulaService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void aggiungi(Aula aula) throws ValidazioneException, DuplicatoException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (aula == null) {
+            throw new ValidazioneException("I dati dell'aula non possono essere nulli.");
+        }
+
+        ValidatoriInput.validaStringaNonVuota(aula.getCodice(), "codice");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aula.getCodice(), "codice");
+        ValidatoriInput.validaStringaNonVuota(aula.getNome(), "nome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aula.getNome(), "nome");
+        ValidatoriInput.validaStringaNonVuota(aula.getEdificio(), "edificio");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aula.getEdificio(), "edificio");
+        ValidatoriInput.validaInteroPositivo(aula.getCapienza(), "capienza");
+        if (aula.getTipologia() == null) {
+            throw new ValidazioneException("La tipologia dell'aula è obbligatoria.");
+        }
+
+        if (cercaPerCodice(aula.getCodice()).isPresent()) {
+            throw new DuplicatoException("Esiste già un'aula con codice '" + aula.getCodice().trim() + "'.");
+        }
+
+        aule.add(aula);
+        salva();
     }
 
     /**
@@ -91,7 +126,33 @@ public class AulaService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void modifica(Aula aulaModificata) throws ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (aulaModificata == null) {
+            throw new ValidazioneException("I dati dell'aula non possono essere nulli.");
+        }
+
+        ValidatoriInput.validaStringaNonVuota(aulaModificata.getNome(), "nome");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aulaModificata.getNome(), "nome");
+        ValidatoriInput.validaStringaNonVuota(aulaModificata.getEdificio(), "edificio");
+        ValidatoriInput.validaAssenzaDelimitatoreCsv(aulaModificata.getEdificio(), "edificio");
+        ValidatoriInput.validaInteroPositivo(aulaModificata.getCapienza(), "capienza");
+        if (aulaModificata.getTipologia() == null) {
+            throw new ValidazioneException("La tipologia dell'aula è obbligatoria.");
+        }
+
+        Optional<Aula> esistente = cercaPerCodice(aulaModificata.getCodice());
+        if (!esistente.isPresent()) {
+            throw new ValidazioneException("Non esiste alcuna aula con codice '" + aulaModificata.getCodice() + "'.");
+        }
+
+        // Si aggiorna l'istanza già presente in anagrafica, così i riferimenti delle prenotazioni restano validi.
+        Aula aula = esistente.get();
+        aula.setNome(aulaModificata.getNome());
+        aula.setEdificio(aulaModificata.getEdificio());
+        aula.setPiano(aulaModificata.getPiano());
+        aula.setCapienza(aulaModificata.getCapienza());
+        aula.setTipologia(aulaModificata.getTipologia());
+        aula.setElettrificata(aulaModificata.isElettrificata());
+        salva();
     }
 
     /**
@@ -104,7 +165,18 @@ public class AulaService {
      * @throws PersistenzaException Se fallisce il salvataggio automatico su file CSV.
      */
     public void elimina(String codice, boolean haPrenotazioniFuture) throws ValidazioneException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        ValidatoriInput.validaStringaNonVuota(codice, "codice");
+
+        Optional<Aula> esistente = cercaPerCodice(codice);
+        if (!esistente.isPresent()) {
+            throw new ValidazioneException("Non esiste alcuna aula con codice '" + codice.trim() + "'.");
+        }
+        if (haPrenotazioniFuture) {
+            throw new ValidazioneException("L'aula '" + codice.trim() + "' non può essere eliminata perché ha prenotazioni future.");
+        }
+
+        aule.remove(esistente.get());
+        salva();
     }
     
     /**
@@ -117,6 +189,16 @@ public class AulaService {
      * @post Il valore restituito non è mai `null`.
      */
     public List<Aula> cerca(String filtroTesto, TipologiaAula tipologia, Integer capienzaMinima, boolean soloElettrificate) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        final boolean filtraTesto = filtroTesto != null && !filtroTesto.trim().isEmpty();
+        final String testo = filtraTesto ? filtroTesto.trim().toLowerCase() : "";
+
+        return aule.stream()
+                .filter(a -> !filtraTesto
+                        || a.getCodice().toLowerCase().contains(testo)
+                        || a.getNome().toLowerCase().contains(testo))
+                .filter(a -> tipologia == null || a.getTipologia() == tipologia)
+                .filter(a -> capienzaMinima == null || a.getCapienza() >= capienzaMinima)
+                .filter(a -> !soloElettrificate || a.isElettrificata())
+                .collect(Collectors.toList());
     }
 }

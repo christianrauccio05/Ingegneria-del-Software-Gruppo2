@@ -208,4 +208,39 @@ public class AuleController {
 
     /**
      * @brief Aggiorna i dati visualizzati nella tabella delle aule.
-     * @
+     * @param[in] aule Lista delle aule da mostrare.
+     */
+    private void aggiornaTabella(List<Aula> aule) {
+        listaAule.setAll(aule);
+        if (tableAule != null) {
+            tableAule.setItems(listaAule);
+        }
+    }
+
+    /**
+     * @brief Ripristina i campi del modulo di inserimento/modifica.
+     */
+    private void pulisciCampiForm() {
+        if (txtCodice != null) txtCodice.clear();
+        if (txtNome != null) txtNome.clear();
+        if (txtEdificio != null) txtEdificio.clear();
+        if (txtPiano != null) txtPiano.clear();
+        if (txtCapienza != null) txtCapienza.clear();
+        if (cmbTipologia != null) cmbTipologia.setValue(null);
+        if (chkElettrificata != null) chkElettrificata.setSelected(false);
+    }
+
+    /**
+     * @brief Visualizza una finestra modale di notifica all'operatore (requisito IU3).
+     * @param[in] tipo Tipologia di alert (INFO, WARNING, ERROR).
+     * @param[in] titolo Titolo della finestra.
+     * @param[in] messaggio Testo descrittivo da mostrare.
+     */
+    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+}
