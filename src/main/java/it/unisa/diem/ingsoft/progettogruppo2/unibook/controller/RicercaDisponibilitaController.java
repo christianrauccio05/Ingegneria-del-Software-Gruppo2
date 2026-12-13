@@ -29,6 +29,9 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.TableColumn;
 
 /**
  * @brief Gestisce il modulo di ricerca rapida delle aule disponibili e l'avvio della prenotazione diretta dall'esito.
@@ -69,6 +72,27 @@ public class RicercaDisponibilitaController {
 
     @FXML
     private TableView<Aula> tableAuleLibere;
+    
+    @FXML
+    private TableColumn<Aula, String> colCodice;
+
+    @FXML
+    private TableColumn<Aula, String> colNome;
+
+    @FXML
+    private TableColumn<Aula, String> colEdificio;
+
+    @FXML
+    private TableColumn<Aula, Integer> colPiano;
+
+    @FXML
+    private TableColumn<Aula, Integer> colCapienza;
+
+    @FXML
+    private TableColumn<Aula, TipologiaAula> colTipologia;
+
+    @FXML
+    private TableColumn<Aula, String> colElettrificata;
 
     private final ObservableList<Aula> listaAuleLibere = FXCollections.observableArrayList();
 
@@ -102,6 +126,39 @@ public class RicercaDisponibilitaController {
             for (int ora = 9; ora <= 18; ora++) {
                 cmbOraFine.getItems().add(LocalTime.of(ora, 30));
             }
+        }
+        
+        inizializzaTabella();
+    }
+
+    /**
+     * @brief Configura le colonne e il ridimensionamento della tabella delle aule libere.
+     */
+    private void inizializzaTabella() {
+        if (colCodice != null) {
+            colCodice.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCodice()));
+        }
+        if (colNome != null) {
+            colNome.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNome()));
+        }
+        if (colEdificio != null) {
+            colEdificio.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEdificio()));
+        }
+        if (colPiano != null) {
+            colPiano.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getPiano()));
+        }
+        if (colCapienza != null) {
+            colCapienza.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getCapienza()));
+        }
+        if (colTipologia != null) {
+            colTipologia.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getTipologia()));
+        }
+        if (colElettrificata != null) {
+            colElettrificata.setCellValueFactory(cellData ->
+                    new SimpleStringProperty(cellData.getValue().isElettrificata() ? "Sì" : "No"));
+        }
+        if (tableAuleLibere != null) {
+            tableAuleLibere.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         }
     }
 
