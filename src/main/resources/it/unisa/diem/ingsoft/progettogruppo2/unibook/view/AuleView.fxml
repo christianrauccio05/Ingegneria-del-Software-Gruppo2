@@ -34,7 +34,7 @@
                </children>
             </HBox>
 
-            <!-- BARRA FILTRI DI RICERCA (UC1.5) -->
+            <!-- BARRA FILTRI DI RICERCA -->
             <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;">
                <padding>
                   <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
@@ -64,7 +64,7 @@
       </VBox>
    </top>
    <center>
-      <!-- TABELLA ELENCO AULE (UC1.4) -->
+      <!-- TABELLA ELENCO AULE -->
       <VBox style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
@@ -80,9 +80,6 @@
                   <TableColumn fx:id="colTipologia" prefWidth="145.0" text="Tipologia" />
                   <TableColumn fx:id="colElettrificata" prefWidth="115.0" text="Elettrificata" />
                </columns>
-               <columnResizePolicy>
-                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-               </columnResizePolicy>
                <placeholder>
                   <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Nessuna aula trovata in archivio." />
                </placeholder>
@@ -91,7 +88,7 @@
       </VBox>
    </center>
    <bottom>
-      <!-- MODULO INSERIMENTO / MODIFICA E PULSANTI AZIONE (UC1.1, UC1.2, UC1.3) -->
+      <!-- MODULO INSERIMENTO / MODIFICA E PULSANTI AZIONE) -->
       <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets top="12.0" />
@@ -132,17 +129,17 @@
 
                   <Button mnemonicParsing="false" onAction="#onAggiungiAula" style="-fx-background-color: #248a6b; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="+ Aggiungi Aula">
                      <tooltip>
-                        <Tooltip text="Registra una nuova aula nell'anagrafica (UC1.1)" />
+                        <Tooltip text="Registra una nuova aula nell'anagrafica" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#onModificaAula" style="-fx-background-color: #1e3a5f; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="Modifica Selezionata">
                      <tooltip>
-                        <Tooltip text="Salva le modifiche apportate all'aula selezionata (UC1.2)" />
+                        <Tooltip text="Salva le modifiche apportate all'aula selezionata" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#onEliminaAula" style="-fx-background-color: #b83232; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="Elimina Selezionata">
                      <tooltip>
-                        <Tooltip text="Rimuove l'aula selezionata se priva di prenotazioni future (UC1.3)" />
+                        <Tooltip text="Rimuove l'aula selezionata se priva di prenotazioni future" />
                      </tooltip>
                   </Button>
                </children>
