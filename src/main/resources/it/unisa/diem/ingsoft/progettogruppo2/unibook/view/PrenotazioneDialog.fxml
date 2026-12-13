@@ -26,7 +26,7 @@
          </padding>
          <children>
             <Label style="-fx-text-fill: #ffffff; -fx-font-size: 17px; -fx-font-weight: bold;" text="Modulo Prenotazione Aula" />
-            <Label style="-fx-text-fill: #bcccdc; -fx-font-size: 12px;" text="Inserisci o aggiorna i dati della prenotazione singola o ricorrente (UC3.2, UC3.3, UC3.6)" />
+            <Label style="-fx-text-fill: #bcccdc; -fx-font-size: 12px;" text="Inserisci o aggiorna i dati della prenotazione singola o ricorrente." />
          </children>
       </VBox>
    </top>
