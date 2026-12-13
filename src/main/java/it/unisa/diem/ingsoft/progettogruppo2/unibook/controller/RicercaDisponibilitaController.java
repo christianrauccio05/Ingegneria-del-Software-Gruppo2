@@ -36,6 +36,9 @@ import javafx.stage.Stage;
  */
 public class RicercaDisponibilitaController {
 
+    private static final String DIALOG_PRENOTAZIONE_PATH =
+            "/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/PrenotazioneDialog.fxml";
+
     private AulaService aulaService;
     private DocenteService docenteService;
     private PrenotazioneService prenotazioneService;
@@ -182,7 +185,7 @@ public class RicercaDisponibilitaController {
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/PrenotazioneDialogView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(DIALOG_PRENOTAZIONE_PATH));
             Parent root = loader.load();
 
             PrenotazioneDialogController controller = loader.getController();
