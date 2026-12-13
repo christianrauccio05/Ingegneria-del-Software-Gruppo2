@@ -94,4 +94,111 @@ public class DocentiController {
             aggiornaTabella(docenteService.getTutti());
             mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Docente inserito con successo.");
         } catch (Exception e) {
-            mostraAlert(Alert.AlertType.ERROR, "
+            mostraAlert(Alert.AlertType.ERROR, "Errore inserimento docente", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Gestisce la modifica di nome e/o cognome del docente selezionato nella tabella (UC2.2).
+     */
+    @FXML
+    private void onModificaDocente() {
+        Docente selezionato = (tableDocenti != null) ? tableDocenti.getSelectionModel().getSelectedItem() : null;
+        if (selezionato == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona un docente dall'elenco per modificarlo.");
+            return;
+        }
+
+        try {
+            String nome = txtNome.getText().trim();
+            String cognome = txtCognome.getText().trim();
+
+            Docente docenteModificato = new Docente(selezionato.getEmail(), nome, cognome);
+            docenteService.modifica(docenteModificato);
+            docenteService.salva();
+
+            aggiornaTabella(docenteService.getTutti());
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Dati del docente aggiornati con successo.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore modifica docente", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Gestisce l'eliminazione del docente selezionato verificando l'assenza di prenotazioni future (UC2.3).
+     */
+    @FXML
+    private void onEliminaDocente() {
+        Docente selezionato = (tableDocenti != null) ? tableDocenti.getSelectionModel().getSelectedItem() : null;
+        if (selezionato == null) {
+            mostraAlert(Alert.AlertType.WARNING, "Nessuna selezione", "Seleziona un docente dall'elenco da eliminare.");
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION,
+                "Confermi l'eliminazione definitiva del docente " + selezionato.getCognome() + " " + selezionato.getNome() + "?",
+                ButtonType.YES, ButtonType.NO);
+        conferma.setTitle("Conferma eliminazione");
+        conferma.setHeaderText(null);
+
+        if (conferma.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            boolean haPrenotazioniFuture = prenotazioneService.haPrenotazioniFuturePerDocente(
+                    selezionato.getEmail(), LocalDateTime.now());
+            docenteService.elimina(selezionato.getEmail(), haPrenotazioniFuture);
+            docenteService.salva();
+
+            aggiornaTabella(docenteService.getTutti());
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Docente eliminato con successo.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Eliminazione non consentita", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Filtra dinamicamente l'elenco dei docenti per cognome o indirizzo e-mail istituzionale (UC2.5).
+     */
+    @FXML
+    private void onFiltraDocenti() {
+        String query = (txtFiltroRicerca != null) ? txtFiltroRicerca.getText().trim() : "";
+        List<Docente> risultati = docenteService.cerca(query);
+        aggiornaTabella(risultati);
+    }
+
+    /**
+     * @brief Aggiorna i record visualizzati nella tabella dei docenti.
+     * @param[in] docenti Lista di docenti da mostrare.
+     */
+    private void aggiornaTabella(List<Docente> docenti) {
+        listaDocenti.setAll(docenti);
+        if (tableDocenti != null) {
+            tableDocenti.setItems(listaDocenti);
+        }
+    }
+
+    /**
+     * @brief Ripristina i campi del modulo di inserimento/modifica.
+     */
+    private void pulisciCampiForm() {
+        if (txtNome != null) txtNome.clear();
+        if (txtCognome != null) txtCognome.clear();
+        if (txtEmail != null) txtEmail.clear();
+    }
+
+    /**
+     * @brief Visualizza una finestra modale di notifica all'operatore (requisito IU3).
+     * @param[in] tipo Tipologia di alert (INFO, WARNING, ERROR).
+     * @param[in] titolo Titolo della finestra.
+     * @param[in] messaggio Testo descrittivo da mostrare.
+     */
+    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+}
