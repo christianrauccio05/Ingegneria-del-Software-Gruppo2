@@ -182,7 +182,7 @@ public class RicercaDisponibilitaController {
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/PrenotazioneDialogView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/PrenotazioneDialogView.fxml"));
             Parent root = loader.load();
 
             PrenotazioneDialogController controller = loader.getController();
