@@ -17,25 +17,26 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="565.0" prefWidth="560.0" style="-fx-background-color: #f1f4f7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController">
+<BorderPane prefHeight="555.0" prefWidth="640.0" style="-fx-background-color: #f1f4f7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.PrenotazioneDialogController">
+   <padding>
+      <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+   </padding>
    <top>
       <!-- INTESTAZIONE FINESTRA MODALE -->
-      <VBox spacing="3.0" style="-fx-background-color: #1e3a5f; -fx-border-color: #172e4d; -fx-border-width: 0 0 2 0;" BorderPane.alignment="CENTER">
-         <padding>
-            <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
-         </padding>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="12.0" />
+         </BorderPane.margin>
          <children>
-            <Label style="-fx-text-fill: #ffffff; -fx-font-size: 17px; -fx-font-weight: bold;" text="Modulo Prenotazione Aula" />
-            <Label style="-fx-text-fill: #bcccdc; -fx-font-size: 12px;" text="Inserisci o aggiorna i dati della prenotazione singola o ricorrente." />
+            <Label minWidth="-Infinity" style="-fx-text-fill: #1e3a5f; -fx-font-size: 18px; -fx-font-weight: bold;" text="Modulo Prenotazione Aula" />
+            <Separator orientation="VERTICAL" />
+            <Label style="-fx-text-fill: #486581; -fx-font-size: 12.5px;" text="Inserisci o aggiorna i dati della prenotazione singola o ricorrente." wrapText="true" />
          </children>
-      </VBox>
+      </HBox>
    </top>
    <center>
       <!-- CARD CENTRALE CON I CAMPI DEL MODULO -->
       <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
-         <BorderPane.margin>
-            <Insets bottom="12.0" left="18.0" right="18.0" top="14.0" />
-         </BorderPane.margin>
          <padding>
             <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
          </padding>
@@ -43,7 +44,7 @@
             <GridPane hgap="12.0" vgap="11.0">
                <columnConstraints>
                   <ColumnConstraints hgrow="NEVER" minWidth="145.0" prefWidth="145.0" />
-                  <ColumnConstraints hgrow="ALWAYS" minWidth="260.0" prefWidth="330.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="260.0" prefWidth="400.0" />
                </columnConstraints>
                <rowConstraints>
                   <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
@@ -96,9 +97,12 @@
    </center>
    <bottom>
       <!-- BARRA PULSANTI AZIONE -->
-      <HBox alignment="CENTER_RIGHT" spacing="12.0" style="-fx-background-color: #d5dbe0; -fx-border-color: #bcccdc; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="12.0" />
+         </BorderPane.margin>
          <padding>
-            <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
+            <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
          </padding>
          <children>
             <Region HBox.hgrow="ALWAYS" />
