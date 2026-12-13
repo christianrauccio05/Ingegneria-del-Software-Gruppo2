@@ -11,8 +11,10 @@ import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;
 import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;
+import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;
 import java.io.IOException;
 import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -47,9 +49,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-
 /**
- * @brief Gestisce la griglia oraria 08:30–18:30 (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni.
+ * @brief Gestisce la griglia oraria del dipartimento (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni.
  * @author Andrea
  */
 public class CalendarioController {
@@ -57,10 +58,12 @@ public class CalendarioController {
     private static final String DIALOG_PRENOTAZIONE_PATH =
             "/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/PrenotazioneDialog.fxml";
 
-    private static final int NUMERO_FASCE_ORARIE = 10;
-    private static final LocalTime ORA_APERTURA = LocalTime.of(8, 30);
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final int NUMERO_FASCE_ORARIE = (int) (Duration.between(
+            CostantiUniBook.ORA_APERTURA, CostantiUniBook.ORA_CHIUSURA).toMinutes()
+            / CostantiUniBook.DURATA_SLOT_MINUTI);
+
+    private static final DateTimeFormatter FORMATO_DATA_UI = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern(CostantiUniBook.FORMATO_ORA);
 
     private AulaService aulaService;
     private DocenteService docenteService;
@@ -301,7 +304,7 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Ricostruisce completamente la griglia oraria 08:30–18:30 per la modalità selezionata (UC3.9 / UC3.10).
+     * @brief Ricostruisce completamente la griglia oraria per la modalità selezionata (UC3.9 / UC3.10).
      */
     private void aggiornaGriglia() {
         if (gridCalendario == null) {
@@ -322,14 +325,14 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Costruisce la griglia giornaliera con le aule filtrate sulle colonne e le 10 fasce orarie sulle righe (UC3.9).
+     * @brief Costruisce la griglia giornaliera con le aule filtrate sulle colonne e le fasce orarie sulle righe (UC3.9).
      */
     private void costruisciGrigliaGiornaliera() {
         LocalDate data = getDataSelezionata();
         if (lblPeriodoCorrente != null) {
             String giornoSettimana = data.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ITALIAN);
             String giornoCapitalizzato = giornoSettimana.substring(0, 1).toUpperCase(Locale.ITALIAN) + giornoSettimana.substring(1);
-            lblPeriodoCorrente.setText(giornoCapitalizzato + " " + data.format(FORMATO_DATA));
+            lblPeriodoCorrente.setText(giornoCapitalizzato + " " + data.format(FORMATO_DATA_UI));
         }
 
         List<Aula> auleVisibili = getAuleFiltrateGiornaliera();
@@ -355,16 +358,15 @@ public class CalendarioController {
         }
 
         for (int riga = 0; riga < NUMERO_FASCE_ORARIE; riga++) {
-            LocalTime slotInizio = ORA_APERTURA.plusHours(riga);
-            LocalTime slotFine = slotInizio.plusHours(1);
+            LocalTime slotInizio = CostantiUniBook.ORA_APERTURA.plusMinutes((long) riga * CostantiUniBook.DURATA_SLOT_MINUTI);
+            LocalTime slotFine = slotInizio.plusMinutes(CostantiUniBook.DURATA_SLOT_MINUTI);
 
             gridCalendario.add(creaCellaFasciaOraria(slotInizio, slotFine), 0, riga + 1);
 
             for (int col = 0; col < auleVisibili.size(); col++) {
                 Aula aula = auleVisibili.get(col);
                 Prenotazione occupante = trovaPrenotazionePerAulaESlot(prenotazioniGiorno, aula, slotInizio, slotFine);
-                VBox cella = creaCellaSlot(aula, data, slotInizio, slotFine, occupante);
-                gridCalendario.add(cella, col + 1, riga + 1);
+                aggiungiCellaAllaGriglia(aula, data, col + 1, riga + 1, slotInizio, slotFine, occupante);
             }
         }
     }
@@ -378,7 +380,7 @@ public class CalendarioController {
         LocalDate venerdi = lunedi.plusDays(4);
 
         if (lblPeriodoCorrente != null) {
-            lblPeriodoCorrente.setText("Settimana " + lunedi.format(FORMATO_DATA) + " – " + venerdi.format(FORMATO_DATA));
+            lblPeriodoCorrente.setText("Settimana " + lunedi.format(FORMATO_DATA_UI) + " – " + venerdi.format(FORMATO_DATA_UI));
         }
 
         Aula aulaSelezionata = (cmbFiltroAula != null) ? cmbFiltroAula.getValue() : null;
@@ -400,35 +402,82 @@ public class CalendarioController {
             LocalDate giorno = lunedi.plusDays(giornoIdx);
             String nomeGiorno = giorno.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ITALIAN);
             String titolo = nomeGiorno.substring(0, 1).toUpperCase(Locale.ITALIAN) + nomeGiorno.substring(1);
-            String sottotitolo = giorno.format(FORMATO_DATA);
+            String sottotitolo = giorno.format(FORMATO_DATA_UI);
             gridCalendario.add(creaCellaIntestazione(titolo, sottotitolo), giornoIdx + 1, 0);
         }
 
         for (int riga = 0; riga < NUMERO_FASCE_ORARIE; riga++) {
-            LocalTime slotInizio = ORA_APERTURA.plusHours(riga);
-            LocalTime slotFine = slotInizio.plusHours(1);
+            LocalTime slotInizio = CostantiUniBook.ORA_APERTURA.plusMinutes((long) riga * CostantiUniBook.DURATA_SLOT_MINUTI);
+            LocalTime slotFine = slotInizio.plusMinutes(CostantiUniBook.DURATA_SLOT_MINUTI);
 
             gridCalendario.add(creaCellaFasciaOraria(slotInizio, slotFine), 0, riga + 1);
 
             for (int giornoIdx = 0; giornoIdx < 5; giornoIdx++) {
                 LocalDate giorno = lunedi.plusDays(giornoIdx);
                 Prenotazione occupante = trovaPrenotazionePerGiornoESlot(prenotazioniSettimana, giorno, slotInizio, slotFine);
-                VBox cella = creaCellaSlot(aulaSelezionata, giorno, slotInizio, slotFine, occupante);
-                gridCalendario.add(cella, giornoIdx + 1, riga + 1);
+                aggiungiCellaAllaGriglia(aulaSelezionata, giorno, giornoIdx + 1, riga + 1, slotInizio, slotFine, occupante);
             }
         }
     }
 
     /**
-     * @brief Crea il nodo grafico per una singola cella oraria (libera, occupata o blocco post-esame) gestendo selezione e doppio clic.
+     * @brief Inserisce una cella libera oppure un blocco unico multi-slot (tramite rowSpan) per le prenotazioni che coprono più fasce orarie.
      */
-    private VBox creaCellaSlot(Aula aula, LocalDate data, LocalTime slotInizio, LocalTime slotFine, Prenotazione p) {
+    private void aggiungiCellaAllaGriglia(Aula aula, LocalDate data, int colIndex, int rowIndex,
+                                          LocalTime slotInizio, LocalTime slotFine, Prenotazione p) {
+        if (p == null) {
+            VBox cellaVuota = creaCellaSlot(aula, data, slotInizio, slotFine, null, false);
+            gridCalendario.add(cellaVuota, colIndex, rowIndex, 1, 1);
+            return;
+        }
+
+        boolean isBloccoPostEsame = p.getTipologiaAttivita() == TipologiaAttivita.ESAME
+                && !slotInizio.isBefore(p.getOraFine());
+
+        if (isBloccoPostEsame) {
+            if (!slotInizio.equals(p.getOraFine())) {
+                return;
+            }
+            LocalTime fineBloccoVisibile = p.getOraFineEffettiva().isAfter(CostantiUniBook.ORA_CHIUSURA)
+                    ? CostantiUniBook.ORA_CHIUSURA
+                    : p.getOraFineEffettiva();
+            int rowSpanBlocco = (int) Math.max(1, Duration.between(p.getOraFine(), fineBloccoVisibile).toMinutes()
+                    / CostantiUniBook.DURATA_SLOT_MINUTI);
+
+            VBox cellaBlocco = creaCellaSlot(aula, data, slotInizio, slotFine, p, true);
+            gridCalendario.add(cellaBlocco, colIndex, rowIndex, 1, rowSpanBlocco);
+            return;
+        }
+
+        LocalTime inizioVisibile = p.getOraInizio().isBefore(CostantiUniBook.ORA_APERTURA)
+                ? CostantiUniBook.ORA_APERTURA
+                : p.getOraInizio();
+        if (!slotInizio.equals(inizioVisibile)) {
+            return;
+        }
+
+        LocalTime fineVisibile = p.getOraFine().isAfter(CostantiUniBook.ORA_CHIUSURA)
+                ? CostantiUniBook.ORA_CHIUSURA
+                : p.getOraFine();
+        int rowSpan = (int) Math.max(1, Duration.between(inizioVisibile, fineVisibile).toMinutes()
+                / CostantiUniBook.DURATA_SLOT_MINUTI);
+
+        VBox cellaUnica = creaCellaSlot(aula, data, slotInizio, slotFine, p, false);
+        gridCalendario.add(cellaUnica, colIndex, rowIndex, 1, rowSpan);
+    }
+
+    /**
+     * @brief Crea il nodo grafico per una cella oraria (libera, occupata a blocco unico o blocco post-esame) gestendo selezione e doppio clic.
+     */
+    private VBox creaCellaSlot(Aula aula, LocalDate data, LocalTime slotInizio, LocalTime slotFine,
+                               Prenotazione p, boolean isBloccoPostEsame) {
         VBox cella = new VBox(2.0);
         cella.setMinHeight(50.0);
-        cella.setPrefHeight(52.0);
+        cella.setMaxHeight(Double.MAX_VALUE);
         cella.setMinWidth(155.0);
-        cella.setPadding(new Insets(5.0, 7.0, 5.0, 7.0));
+        cella.setPadding(new Insets(6.0, 8.0, 6.0, 8.0));
         cella.setAlignment(Pos.CENTER_LEFT);
+        GridPane.setFillHeight(cella, true);
 
         if (p == null) {
             cella.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand;");
@@ -442,9 +491,6 @@ public class CalendarioController {
             });
             return cella;
         }
-
-        boolean isBloccoPostEsame = p.getTipologiaAttivita() == TipologiaAttivita.ESAME
-                && !slotInizio.isBefore(p.getOraFine());
 
         String stileBase = getStileCellaOccupata(p.getTipologiaAttivita(), isBloccoPostEsame);
         cella.setUserData(new CellaInfo(p, stileBase));
@@ -465,7 +511,7 @@ public class CalendarioController {
         if (isBloccoPostEsame) {
             lblTitolo.setText("[BLOCCO POST-ESAME]");
             lblTitolo.setStyle("-fx-text-fill: #92400e; -fx-font-size: 11px; -fx-font-weight: bold;");
-            lblDettaglio.setText("Tolleranza 60 min (" + p.getNomeAttivita() + ")");
+            lblDettaglio.setText("Tolleranza " + CostantiUniBook.MINUTI_BLOCCO_POST_ESAME + " min (" + p.getNomeAttivita() + ")");
             lblDettaglio.setStyle("-fx-text-fill: #92400e; -fx-font-size: 10.5px;");
         } else {
             String coloreTesto = getColoreTestoTipologia(p.getTipologiaAttivita());
@@ -564,7 +610,7 @@ public class CalendarioController {
         } else {
             lblSelezioneCorrente.setText("Selezionata: " + prenotazioneSelezionata.getNomeAttivita()
                     + " — Aula " + prenotazioneSelezionata.getCodiceAula()
-                    + " (" + prenotazioneSelezionata.getData().format(FORMATO_DATA)
+                    + " (" + prenotazioneSelezionata.getData().format(FORMATO_DATA_UI)
                     + " " + prenotazioneSelezionata.getOraInizio().format(FORMATO_ORA)
                     + "–" + prenotazioneSelezionata.getOraFine().format(FORMATO_ORA) + ")");
         }
@@ -592,7 +638,7 @@ public class CalendarioController {
     }
 
     /**
-     * @brief Crea la cella della prima colonna contenente la fascia oraria di 60 minuti.
+     * @brief Crea la cella della prima colonna contenente la fascia oraria standard.
      */
     private VBox creaCellaFasciaOraria(LocalTime inizio, LocalTime fine) {
         VBox box = new VBox();
