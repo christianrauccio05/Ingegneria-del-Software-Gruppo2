@@ -48,6 +48,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 /**
  * @brief Gestisce la griglia oraria del dipartimento (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni.
@@ -271,6 +272,9 @@ public class CalendarioController {
                 Alert scelta = new Alert(Alert.AlertType.CONFIRMATION,
                         "La prenotazione selezionata appartiene a una serie ricorrente. Come vuoi procedere?",
                         btnSingola, btnSerie, btnAnnulla);
+                if (gridCalendario != null && gridCalendario.getScene() != null) {
+                    scelta.initOwner(gridCalendario.getScene().getWindow());
+                }
                 scelta.setTitle("Eliminazione prenotazione ricorrente");
                 scelta.setHeaderText(null);
 
@@ -286,6 +290,9 @@ public class CalendarioController {
                 Alert conferma = new Alert(Alert.AlertType.CONFIRMATION,
                         "Confermi l'eliminazione definitiva della prenotazione selezionata?",
                         ButtonType.YES, ButtonType.NO);
+                if (gridCalendario != null && gridCalendario.getScene() != null) {
+                    conferma.initOwner(gridCalendario.getScene().getWindow());
+                }
                 conferma.setTitle("Conferma eliminazione");
                 conferma.setHeaderText(null);
 
@@ -826,7 +833,7 @@ public class CalendarioController {
             controller.initDati(aulaService, docenteService, prenotazioneService, daModificare);
 
             Stage dialog = new Stage();
-            dialog.initOwner(gridCalendario.getScene().getWindow());
+            configuraOwnerEIcona(dialog);
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle(daModificare == null ? "Nuova Prenotazione" : "Modifica Prenotazione");
             dialog.setScene(new Scene(root));
@@ -861,7 +868,7 @@ public class CalendarioController {
             );
 
             Stage dialog = new Stage();
-            dialog.initOwner(gridCalendario.getScene().getWindow());
+            configuraOwnerEIcona(dialog);
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Nuova Prenotazione - Aula " + aula.getCodice());
             dialog.setScene(new Scene(root));
@@ -870,6 +877,20 @@ public class CalendarioController {
             aggiornaGriglia();
         } catch (IOException e) {
             mostraAlert(Alert.AlertType.ERROR, "Errore apertura finestra", "Impossibile aprire il modulo prenotazione: " + e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Collega lo stage modale alla finestra principale ereditandone l'icona applicativa.
+     * @param[in] dialog Finestra modale da configurare.
+     */
+    private void configuraOwnerEIcona(Stage dialog) {
+        if (gridCalendario != null && gridCalendario.getScene() != null) {
+            Window owner = gridCalendario.getScene().getWindow();
+            dialog.initOwner(owner);
+            if (owner instanceof Stage) {
+                dialog.getIcons().addAll(((Stage) owner).getIcons());
+            }
         }
     }
 
@@ -907,6 +928,9 @@ public class CalendarioController {
      */
     private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
         Alert alert = new Alert(tipo);
+        if (gridCalendario != null && gridCalendario.getScene() != null) {
+            alert.initOwner(gridCalendario.getScene().getWindow());
+        }
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
