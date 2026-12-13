@@ -42,23 +42,23 @@
                <children>
                   <Button mnemonicParsing="false" onAction="#mostraCalendario" style="-fx-background-color: #ffffff; -fx-text-fill: #1f2933; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #bcccdc; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8 16 8 16; -fx-cursor: hand;" text="Calendario e Prenotazioni">
                      <tooltip>
-                        <Tooltip text="Visualizza il planning orario e gestisci le prenotazioni (UC3)" />
+                        <Tooltip text="Visualizza il planning orario e gestisci le prenotazioni" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#mostraAule" style="-fx-background-color: #ffffff; -fx-text-fill: #1f2933; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #bcccdc; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8 16 8 16; -fx-cursor: hand;" text="Gestione Aule">
                      <tooltip>
-                        <Tooltip text="Consulta e aggiorna l'anagrafica delle aule didattiche e dei laboratori (UC1)" />
+                        <Tooltip text="Consulta e aggiorna l'anagrafica delle aule didattiche e dei laboratori" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#mostraDocenti" style="-fx-background-color: #ffffff; -fx-text-fill: #1f2933; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #bcccdc; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8 16 8 16; -fx-cursor: hand;" text="Gestione Docenti">
                      <tooltip>
-                        <Tooltip text="Consulta e aggiorna l'anagrafica dei docenti e il carico didattico semestrale (UC2)" />
+                        <Tooltip text="Consulta e aggiorna l'anagrafica dei docenti e il carico didattico semestrale" />
                      </tooltip>
                   </Button>
                   <Region HBox.hgrow="ALWAYS" />
                   <Button mnemonicParsing="false" onAction="#mostraRicercaDisponibilita" style="-fx-background-color: #248a6b; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 8 16 8 16; -fx-background-radius: 4; -fx-cursor: hand;" text="Cerca Aule Disponibili">
                      <tooltip>
-                        <Tooltip text="Verifica rapidamente le aule libere per data, fascia oraria e capienza (UC3.1)" />
+                        <Tooltip text="Verifica rapidamente le aule libere per data, fascia oraria e capienza" />
                      </tooltip>
                   </Button>
                </children>
