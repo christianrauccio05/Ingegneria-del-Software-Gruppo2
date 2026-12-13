@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 
 /**
@@ -27,6 +28,9 @@ public class MainController {
 
     @FXML
     private BorderPane rootPane;
+    
+    @FXML
+    private Label lblStato;
 
     /**
      * @brief Inietta i servizi di business logic nel controller principale e inizializza la vista predefinita.
@@ -49,7 +53,7 @@ public class MainController {
     @FXML
     private void mostraCalendario() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CalendarioView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook/view/CalendarioView.fxml"));
             Parent view = loader.load();
             CalendarioController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
@@ -81,7 +85,7 @@ public class MainController {
     @FXML
     private void mostraDocenti() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/DocentiView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook//view/DocentiView.fxml"));
             Parent view = loader.load();
             DocentiController controller = loader.getController();
             controller.initServices(docenteService, prenotazioneService);
@@ -97,7 +101,7 @@ public class MainController {
     @FXML
     private void mostraRicercaDisponibilita() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RicercaDisponibilitaView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook//view/RicercaDisponibilitaView.fxml"));
             Parent view = loader.load();
             RicercaDisponibilitaController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
@@ -114,6 +118,19 @@ public class MainController {
     private void impostaVistaCentrale(Parent view) {
         if (rootPane != null) {
             rootPane.setCenter(view);
+        }
+    }
+    
+    /**
+     * @brief Aggiorna il riepilogo numerico nella barra di stato inferiore.
+     */
+    private void aggiornaBarraStato() {
+        if (lblStato != null) {
+            lblStato.setText(String.format(
+                    "Archivio attivo — Aule: %d | Docenti: %d | Prenotazioni: %d",
+                    aulaService.getTutte().size(),
+                    docenteService.getTutti().size(),
+                    prenotazioneService.getTutte().size()));
         }
     }
 
