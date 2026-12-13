@@ -826,6 +826,7 @@ public class CalendarioController {
             controller.initDati(aulaService, docenteService, prenotazioneService, daModificare);
 
             Stage dialog = new Stage();
+            dialog.initOwner(gridCalendario.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle(daModificare == null ? "Nuova Prenotazione" : "Modifica Prenotazione");
             dialog.setScene(new Scene(root));
@@ -860,6 +861,7 @@ public class CalendarioController {
             );
 
             Stage dialog = new Stage();
+            dialog.initOwner(gridCalendario.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Nuova Prenotazione - Aula " + aula.getCodice());
             dialog.setScene(new Scene(root));
