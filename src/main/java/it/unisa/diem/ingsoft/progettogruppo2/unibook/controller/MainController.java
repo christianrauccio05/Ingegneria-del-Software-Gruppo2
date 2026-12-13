@@ -12,14 +12,19 @@ import java.util.Objects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * @brief Gestisce la finestra principale e il cambio dinamico delle sezioni funzionali (Calendario, Aule, Docenti, Ricerca).
  * @author Andrea
  */
 public class MainController {
+
+    private static final String VIEW_BASE_PATH = "/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/";
 
     private AulaService aulaService;
     private DocenteService docenteService;
@@ -49,7 +54,7 @@ public class MainController {
     @FXML
     private void mostraCalendario() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CalendarioView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "CalendarioView.fxml"));
             Parent view = loader.load();
             CalendarioController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
@@ -65,7 +70,7 @@ public class MainController {
     @FXML
     private void mostraAule() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AuleView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "AuleView.fxml"));
             Parent view = loader.load();
             AuleController controller = loader.getController();
             controller.initServices(aulaService, prenotazioneService);
@@ -81,7 +86,7 @@ public class MainController {
     @FXML
     private void mostraDocenti() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/DocentiView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "DocentiView.fxml"));
             Parent view = loader.load();
             DocentiController controller = loader.getController();
             controller.initServices(docenteService, prenotazioneService);
@@ -92,18 +97,25 @@ public class MainController {
     }
 
     /**
-     * @brief Carica e visualizza nell'area centrale la vista dedicata alla ricerca rapida delle aule libere (UC3.1).
+     * @brief Carica e visualizza la finestra modale dedicata alla ricerca rapida delle aule libere (UC3.1).
      */
     @FXML
     private void mostraRicercaDisponibilita() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RicercaDisponibilitaView.fxml"));
-            Parent view = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW_BASE_PATH + "RicercaDisponibilitaDialog.fxml"));
+            Parent root = loader.load();
             RicercaDisponibilitaController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
-            impostaVistaCentrale(view);
+
+            Stage dialog = new Stage();
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setTitle("Ricerca Disponibilità Aule");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+
+            mostraCalendario();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile caricare la vista Ricerca Disponibilità: " + e.getMessage());
+            mostraErrore("Errore di navigazione", "Impossibile aprire la finestra Ricerca Disponibilità: " + e.getMessage());
         }
     }
 
