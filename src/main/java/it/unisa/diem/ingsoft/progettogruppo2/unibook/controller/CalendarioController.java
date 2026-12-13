@@ -141,4 +141,113 @@ public class CalendarioController {
                 }
             } else {
                 Alert conferma = new Alert(Alert.AlertType.CONFIRMATION,
-                        "Confermi l'eliminazione definitiva della prenot
+                        "Confermi l'eliminazione definitiva della prenotazione selezionata?",
+                        ButtonType.YES, ButtonType.NO);
+                conferma.setTitle("Conferma eliminazione");
+                conferma.setHeaderText(null);
+
+                if (conferma.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+                    return;
+                }
+                prenotazioneService.eliminaSingola(selezionata.getId());
+            }
+
+            prenotazioneService.salva();
+            onApplicaFiltri();
+            mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Prenotazione eliminata con successo.");
+        } catch (Exception e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore eliminazione", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Applica i filtri selezionati (aula, docente, tipologia attività, intervallo di date) all'elenco prenotazioni (UC3.5).
+     */
+    @FXML
+    private void onApplicaFiltri() {
+        Aula aula = (cmbFiltroAula != null) ? cmbFiltroAula.getValue() : null;
+        Docente docente = (cmbFiltroDocente != null) ? cmbFiltroDocente.getValue() : null;
+        TipologiaAttivita tipologia = (cmbFiltroTipologia != null) ? cmbFiltroTipologia.getValue() : null;
+        LocalDate dal = (dpDal != null) ? dpDal.getValue() : null;
+        LocalDate al = (dpAl != null) ? dpAl.getValue() : null;
+
+        if (dal != null && al != null && dal.isAfter(al)) {
+            mostraAlert(Alert.AlertType.WARNING, "Intervallo non valido", "La data di inizio filtro (Dal) non può essere successiva alla data di fine (Al).");
+            return;
+        }
+
+        List<Prenotazione> filtrate = prenotazioneService.filtraPrenotazioni(aula, docente, tipologia, dal, al);
+        aggiornaVista(filtrate);
+    }
+
+    /**
+     * @brief Azzera tutti i filtri di ricerca ripristinando la visualizzazione completa delle prenotazioni (UC3.5).
+     */
+    @FXML
+    private void onResetFiltri() {
+        if (cmbFiltroAula != null) cmbFiltroAula.setValue(null);
+        if (cmbFiltroDocente != null) cmbFiltroDocente.setValue(null);
+        if (cmbFiltroTipologia != null) cmbFiltroTipologia.setValue(null);
+        if (dpDal != null) dpDal.setValue(null);
+        if (dpAl != null) dpAl.setValue(null);
+
+        aggiornaVista(prenotazioneService.getTutte());
+    }
+
+    /**
+     * @brief Carica e apre in modalità modale il dialog per la creazione o modifica di una prenotazione.
+     * @param[in] daModificare Prenotazione esistente da modificare, oppure null per un nuovo inserimento.
+     */
+    private void apriDialogPrenotazione(Prenotazione daModificare) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/PrenotazioneDialogView.fxml"));
+            Parent root = loader.load();
+
+            PrenotazioneDialogController controller = loader.getController();
+            controller.initDati(aulaService, docenteService, prenotazioneService, daModificare);
+
+            Stage dialog = new Stage();
+            dialog.initModality(Modality.APPLICATION_MODAL);
+            dialog.setTitle(daModificare == null ? "Nuova Prenotazione" : "Modifica Prenotazione");
+            dialog.setScene(new Scene(root));
+            dialog.showAndWait();
+
+            onApplicaFiltri();
+        } catch (IOException e) {
+            mostraAlert(Alert.AlertType.ERROR, "Errore apertura finestra", "Impossibile aprire il modulo prenotazione: " + e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Restituisce la prenotazione attualmente selezionata nella tabella.
+     * @return Prenotazione selezionata oppure null se nessuna riga è selezionata.
+     */
+    private Prenotazione getPrenotazioneSelezionata() {
+        return (tablePrenotazioni != null) ? tablePrenotazioni.getSelectionModel().getSelectedItem() : null;
+    }
+
+    /**
+     * @brief Aggiorna i record mostrati nella tabella delle prenotazioni.
+     * @param[in] prenotazioni Lista di prenotazioni da visualizzare.
+     */
+    private void aggiornaVista(List<Prenotazione> prenotazioni) {
+        listaPrenotazioni.setAll(prenotazioni);
+        if (tablePrenotazioni != null) {
+            tablePrenotazioni.setItems(listaPrenotazioni);
+        }
+    }
+
+    /**
+     * @brief Visualizza una finestra modale di notifica all'operatore (requisito IU3).
+     * @param[in] tipo Tipologia di alert (INFO, WARNING, ERROR).
+     * @param[in] titolo Titolo della finestra.
+     * @param[in] messaggio Testo descrittivo da mostrare.
+     */
+    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+}
