@@ -20,6 +20,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.beans.property.SimpleStringProperty;
 
 /**
  * @brief Gestisce la tabella dei docenti, il calcolo del carico didattico semestrale e le operazioni CRUD.
@@ -35,6 +36,15 @@ public class DocentiController {
 
     @FXML
     private TableColumn<Docente, Number> colCaricoDidattico;
+    
+    @FXML
+    private TableColumn<Docente, String> colCognome;
+
+    @FXML
+    private TableColumn<Docente, String> colNome;
+
+    @FXML
+    private TableColumn<Docente, String> colEmail;
 
     @FXML
     private TextField txtFiltroRicerca;
@@ -61,6 +71,23 @@ public class DocentiController {
         this.docenteService = Objects.requireNonNull(docenteService, "docenteService non può essere null");
         this.prenotazioneService = Objects.requireNonNull(prenotazioneService, "prenotazioneService non può essere null");
 
+        inizializzaTabella();
+        aggiornaTabella(docenteService.getTutti());
+    }
+
+    /**
+     * @brief Configura le colonne della tabella docenti, il carico didattico semestrale e il listener di selezione riga.
+     */
+    private void inizializzaTabella() {
+        if (colCognome != null) {
+            colCognome.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCognome()));
+        }
+        if (colNome != null) {
+            colNome.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNome()));
+        }
+        if (colEmail != null) {
+            colEmail.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
+        }
         if (colCaricoDidattico != null) {
             colCaricoDidattico.setCellValueFactory(cellData -> {
                 Docente docente = cellData.getValue();
@@ -73,7 +100,16 @@ public class DocentiController {
             });
         }
 
-        aggiornaTabella(docenteService.getTutti());
+        if (tableDocenti != null) {
+            tableDocenti.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+            tableDocenti.getSelectionModel().selectedItemProperty().addListener((obs, vecchio, selezionato) -> {
+                if (selezionato != null) {
+                    if (txtCognome != null) txtCognome.setText(selezionato.getCognome());
+                    if (txtNome != null) txtNome.setText(selezionato.getNome());
+                    if (txtEmail != null) txtEmail.setText(selezionato.getEmail());
+                }
+            });
+        }
     }
 
     /**
@@ -151,6 +187,7 @@ public class DocentiController {
             docenteService.elimina(selezionato.getEmail(), haPrenotazioniFuture);
             docenteService.salva();
 
+            pulisciCampiForm();
             aggiornaTabella(docenteService.getTutti());
             mostraAlert(Alert.AlertType.INFORMATION, "Operazione completata", "Docente eliminato con successo.");
         } catch (Exception e) {
