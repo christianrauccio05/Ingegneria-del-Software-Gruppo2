@@ -53,7 +53,7 @@ public class MainController {
     @FXML
     private void mostraCalendario() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook/view/CalendarioView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/CalendarioView.fxml"));
             Parent view = loader.load();
             CalendarioController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
@@ -69,7 +69,7 @@ public class MainController {
     @FXML
     private void mostraAule() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AuleView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/AuleView.fxml"));
             Parent view = loader.load();
             AuleController controller = loader.getController();
             controller.initServices(aulaService, prenotazioneService);
@@ -85,7 +85,7 @@ public class MainController {
     @FXML
     private void mostraDocenti() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook//view/DocentiView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/DocentiView.fxml"));
             Parent view = loader.load();
             DocentiController controller = loader.getController();
             controller.initServices(docenteService, prenotazioneService);
@@ -101,7 +101,7 @@ public class MainController {
     @FXML
     private void mostraRicercaDisponibilita() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("it/unisa/diem/ingsoft/progettogruppo2/unibook//view/RicercaDisponibilitaView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/RicercaDisponibilitaView.fxml"));
             Parent view = loader.load();
             RicercaDisponibilitaController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
