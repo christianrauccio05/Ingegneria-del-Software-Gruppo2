@@ -1,11 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController">
-    
-</AnchorPane>
+<BorderPane prefHeight="580.0" prefWidth="1150.0" style="-fx-background-color: #f1f4f7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController">
+   <padding>
+      <Insets bottom="16.0" left="20.0" right="20.0" top="14.0" />
+   </padding>
+   <top>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="12.0" />
+         </BorderPane.margin>
+         <children>
+            <!-- INTESTAZIONE SEZIONE -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label minWidth="-Infinity" style="-fx-text-fill: #1e3a5f; -fx-font-size: 18px; -fx-font-weight: bold;" text="Gestione Calendario e Prenotazioni" />
+                  <Separator orientation="VERTICAL" />
+                  <Label style="-fx-text-fill: #486581; -fx-font-size: 12.5px;" text="Consulta, filtra e pianifica le prenotazioni singole o ricorrenti delle aule (UC3)" />
+               </children>
+            </HBox>
+
+            <!-- PANNELLO FILTRI PRENOTAZIONI (UC3.5) -->
+            <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;">
+               <padding>
+                  <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+               </padding>
+               <children>
+                  <!-- RIGA 1: FILTRI PER AULA, DOCENTE E TIPOLOGIA ATTIVITÀ -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label minWidth="-Infinity" style="-fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Aula:" />
+                        <ComboBox fx:id="cmbFiltroAula" prefWidth="200.0" promptText="Tutte le aule" style="-fx-font-size: 12.5px;" />
+
+                        <Label minWidth="-Infinity" style="-fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Docente:" />
+                        <ComboBox fx:id="cmbFiltroDocente" prefWidth="220.0" promptText="Tutti i docenti" style="-fx-font-size: 12.5px;" />
+
+                        <Label minWidth="-Infinity" style="-fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Tipologia:" />
+                        <ComboBox fx:id="cmbFiltroTipologia" prefWidth="165.0" promptText="Tutte" style="-fx-font-size: 12.5px;" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+
+                  <!-- RIGA 2: INTERVALLO DATE E PULSANTI FILTRO -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label minWidth="-Infinity" style="-fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Dal:" />
+                        <DatePicker fx:id="dpDal" prefWidth="150.0" promptText="Data inizio" style="-fx-font-size: 12.5px;" />
+
+                        <Label minWidth="-Infinity" style="-fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Al:" />
+                        <DatePicker fx:id="dpAl" prefWidth="150.0" promptText="Data fine" style="-fx-font-size: 12.5px;" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onResetFiltri" style="-fx-background-color: #ffffff; -fx-text-fill: #1f2933; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-border-color: #bcccdc; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 16 6 16; -fx-cursor: hand;" text="Reset">
+                           <tooltip>
+                              <Tooltip text="Azzera tutti i filtri e mostra l'intero archivio prenotazioni" />
+                           </tooltip>
+                        </Button>
+                        <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onApplicaFiltri" style="-fx-background-color: #172e4d; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 6 18 6 18; -fx-background-radius: 4; -fx-cursor: hand;" text="Applica Filtri">
+                           <tooltip>
+                              <Tooltip text="Filtra le prenotazioni in base ai criteri selezionati (UC3.5)" />
+                           </tooltip>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <!-- TABELLA ELENCO PRENOTAZIONI -->
+      <VBox style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+         </padding>
+         <children>
+            <TableView fx:id="tablePrenotazioni" style="-fx-font-size: 12.5px;" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colData" prefWidth="110.0" text="Data" />
+                  <TableColumn fx:id="colOraInizio" prefWidth="90.0" text="Ora Inizio" />
+                  <TableColumn fx:id="colOraFine" prefWidth="90.0" text="Ora Fine" />
+                  <TableColumn fx:id="colAula" prefWidth="150.0" text="Aula" />
+                  <TableColumn fx:id="colDocente" prefWidth="190.0" text="Docente" />
+                  <TableColumn fx:id="colTipologia" prefWidth="115.0" text="Tipologia" />
+                  <TableColumn fx:id="colNomeAttivita" prefWidth="245.0" text="Denominazione Attività" />
+                  <TableColumn fx:id="colRicorrente" prefWidth="100.0" text="Ricorrenza" />
+               </columns>
+               <placeholder>
+                  <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Nessuna prenotazione trovata per i criteri selezionati" />
+               </placeholder>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <!-- BARRA AZIONI PRENOTAZIONE (UC3.2, UC3.3, UC3.6, UC3.7, UC3.8) -->
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="12.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+         </padding>
+         <children>
+            <Label style="-fx-text-fill: #486581; -fx-font-size: 12.5px;" text="Seleziona una prenotazione dall'elenco per modificarla o eliminarla (singola o serie)" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onNuovaPrenotazione" style="-fx-background-color: #248a6b; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 16 7 16; -fx-background-radius: 4; -fx-cursor: hand;" text="+ Nuova Prenotazione">
+               <tooltip>
+                  <Tooltip text="Inserisce una nuova prenotazione singola o ricorrente (UC3.2, UC3.3)" />
+               </tooltip>
+            </Button>
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onModificaPrenotazione" style="-fx-background-color: #1e3a5f; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 16 7 16; -fx-background-radius: 4; -fx-cursor: hand;" text="Modifica Selezionata">
+               <tooltip>
+                  <Tooltip text="Modifica i dati della prenotazione selezionata (UC3.6)" />
+               </tooltip>
+            </Button>
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onEliminaPrenotazione" style="-fx-background-color: #b83232; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 16 7 16; -fx-background-radius: 4; -fx-cursor: hand;" text="Elimina Selezionata">
+               <tooltip>
+                  <Tooltip text="Elimina la singola occorrenza o l'intera serie futura (UC3.7, UC3.8)" />
+               </tooltip>
+            </Button>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
