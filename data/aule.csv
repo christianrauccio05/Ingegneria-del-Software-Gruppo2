@@ -1,0 +1,14 @@
+codice;nome;edificio;piano;capienza;tipologia;elettrificata
+F-01;Aula F1;F;0;220;AULA;true
+F-02;Aula F2;F;0;180;AULA;true
+F-03;Aula F3;F;1;140;AULA;false
+F-05;Aula F5;F;1;110;AULA;true
+F2-01;Aula F2-1;F2;0;160;AULA;true
+F2-02;Aula F2-2;F2;1;90;AULA;false
+F3-01;Aula P1 (Edificio F3);F3;0;200;AULA;true
+F3-02;Aula P2 (Edificio F3);F3;1;120;AULA;true
+E-01;Aula E1;E;0;130;AULA;false
+E2-L1;Laboratorio di Informatica DIEM;E2;1;45;LABORATORIO;true
+E2-L2;Laboratorio Reti e Sistemi;E2;1;36;LABORATORIO;true
+F2-L1;Laboratorio Elettronica e Telecomunicazioni;F2;2;30;LABORATORIO;true
+F3-L1;Laboratorio Automatica e Robotica;F3;2;28;LABORATORIO;true
