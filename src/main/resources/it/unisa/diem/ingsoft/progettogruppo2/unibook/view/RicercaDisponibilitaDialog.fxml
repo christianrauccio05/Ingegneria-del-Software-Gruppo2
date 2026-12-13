@@ -35,7 +35,7 @@
                </children>
             </HBox>
 
-            <!-- PANNELLO CRITERI DI RICERCA (FI4.1 - FI4.3) -->
+            <!-- PANNELLO CRITERI DI RICERCA -->
             <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;">
                <padding>
                   <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
@@ -78,7 +78,7 @@
 
                         <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onCercaAuleLibere" style="-fx-background-color: #172e4d; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 4; -fx-cursor: hand;" text="Cerca Aule Libere">
                            <tooltip>
-                              <Tooltip text="Cerca le aule prive di conflitti per i parametri impostati (FI4.1 - FI4.3)" />
+                              <Tooltip text="Cerca le aule prive di conflitti per i parametri impostati" />
                            </tooltip>
                         </Button>
                      </children>
@@ -105,9 +105,6 @@
                   <TableColumn fx:id="colTipologia" prefWidth="145.0" text="Tipologia" />
                   <TableColumn fx:id="colElettrificata" prefWidth="115.0" text="Elettrificata" />
                </columns>
-               <columnResizePolicy>
-                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-               </columnResizePolicy>
                <placeholder>
                   <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Imposta data e fascia oraria e clicca su 'Cerca Aule Libere' per visualizzare le aule disponibili" />
                </placeholder>
@@ -116,7 +113,7 @@
       </VBox>
    </center>
    <bottom>
-      <!-- BARRA AZIONE PRENOTAZIONE DIRETTA (FI4.4) -->
+      <!-- BARRA AZIONE PRENOTAZIONE DIRETTA -->
       <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets top="12.0" />
@@ -129,7 +126,7 @@
             <Region HBox.hgrow="ALWAYS" />
             <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#onPrenotaAulaSelezionata" style="-fx-background-color: #248a6b; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 8 18 8 18; -fx-background-radius: 4; -fx-cursor: hand;" text="Prenota Aula Selezionata">
                <tooltip>
-                  <Tooltip text="Apre la finestra di prenotazione precompilata con aula, date e orari selezionati (FI4.4)" />
+                  <Tooltip text="Apre la finestra di prenotazione precompilata con aula, date e orari selezionati" />
                </tooltip>
             </Button>
          </children>
