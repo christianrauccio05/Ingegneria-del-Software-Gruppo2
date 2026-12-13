@@ -116,8 +116,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_csv_repositor
 <p>Classe astratta che implementa la persistenza su file CSV in codifica UTF-8 (requisiti FI5.1, FI5.2, NF2, IS1).  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaException;</code><br />
+<code>import java.io.BufferedReader;</code><br />
+<code>import java.io.BufferedWriter;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.nio.charset.StandardCharsets;</code><br />
+<code>import java.nio.file.AtomicMoveNotSupportedException;</code><br />
+<code>import java.nio.file.Files;</code><br />
 <code>import java.nio.file.Path;</code><br />
+<code>import java.nio.file.StandardCopyOption;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.ArrayList;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Objects;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

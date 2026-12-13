@@ -115,13 +115,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_uni_book_app_
 
 <p>Classe principale di avvio dell'applicazione JavaFX UniBook (requisiti FI5.2, IU1).  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import javafx.application.Application;</code><br />
+<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.MainController;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.exception.PersistenzaException;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.AulaCsvRepository;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.DocenteCsvRepository;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.recurrence.WeeklyRecurrence;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.ConflictChecker;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;</code><br />
+<code>import java.io.InputStream;</code><br />
+<code>import java.nio.file.Paths;</code><br />
+<code>import java.util.HashMap;</code><br />
+<code>import java.util.Map;</code><br />
+<code>import javafx.application.Application;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.image.Image;</code><br />
 <code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2EUniBookApp" id="r_it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2EUniBookApp"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1_uni_book_app.html">it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point dell'applicazione desktop UniBook.  <a href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1_uni_book_app.html#details">Continua...</a><br /></td></tr>
+<tr class="memitem:it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2EUniBookApp_2ECaricamentoAction" id="r_it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2EUniBookApp_2ECaricamentoAction"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1_uni_book_app_1_1_caricamento_action.html">it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp.CaricamentoAction</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Classe principale di avvio dell'applicazione JavaFX UniBook (requisiti FI5.2, IU1). </p>

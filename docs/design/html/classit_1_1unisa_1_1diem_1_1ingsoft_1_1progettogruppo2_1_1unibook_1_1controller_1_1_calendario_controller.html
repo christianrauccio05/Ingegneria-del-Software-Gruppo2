@@ -113,16 +113,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce la griglia/lista delle prenotazioni, i filtri di visualizzazione e l'apertura dei dialoghi di creazione/modifica.  
+<p>Gestisce la griglia oraria del dipartimento (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni.  
  <a href="#details">Continua...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:ae0d67b3c03073bce69e39012a29c613d" id="r_ae0d67b3c03073bce69e39012a29c613d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0d67b3c03073bce69e39012a29c613d">initServices</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_docente_service.html">DocenteService</a> docenteService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService)</td></tr>
-<tr class="memdesc:ae0d67b3c03073bce69e39012a29c613d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari al controller del calendario e carica le prenotazioni attive.  <br /></td></tr>
+<tr class="memdesc:ae0d67b3c03073bce69e39012a29c613d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari al controller del calendario, popola i filtri e costruisce la griglia iniziale (IU1).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Gestisce la griglia/lista delle prenotazioni, i filtri di visualizzazione e l'apertura dei dialoghi di creazione/modifica. </p>
+<div class="textblock"><p>Gestisce la griglia oraria del dipartimento (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni. </p>
 <dl class="section author"><dt>Autore</dt><dd>Andrea </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="ae0d67b3c03073bce69e39012a29c613d" name="ae0d67b3c03073bce69e39012a29c613d"></a>
@@ -149,17 +149,17 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inietta i servizi necessari al controller del calendario e carica le prenotazioni attive. </p>
+<p>Inietta i servizi necessari al controller del calendario, popola i filtri e costruisce la griglia iniziale (IU1). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aulaService</td><td>Servizio per il recupero delle aule nei filtri e nei dialoghi. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aulaService</td><td>Servizio per il recupero delle aule nei filtri e nelle colonne della griglia. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">docenteService</td><td>Servizio per il recupero dei docenti nei filtri e nei dialoghi. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneService</td><td>Servizio per la gestione e il filtraggio delle prenotazioni. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; docenteService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I servizi sono inizializzati e la vista del calendario è popolata. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I servizi sono inizializzati e la vista giornaliera della data corrente è visualizzata nella griglia. </dd></dl>
 
 </div>
 </div>

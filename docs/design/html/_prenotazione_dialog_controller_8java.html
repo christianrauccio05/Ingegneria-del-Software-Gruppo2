@@ -115,15 +115,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazione_
 
 <p>Controller JavaFX per la finestra modale di creazione e modifica di una prenotazione (requisiti UC3.1, UC3.2, IU3).  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import java.time.LocalDate;</code><br />
-<code>import java.time.LocalTime;</code><br />
-<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;</code><br />
+<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.util.Objects;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.CheckBox;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

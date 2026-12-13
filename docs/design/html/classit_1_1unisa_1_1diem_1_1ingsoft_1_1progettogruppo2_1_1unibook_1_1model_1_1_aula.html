@@ -233,12 +233,6 @@ Il campo relativo alla tipologia dell'aula non può essere vuoto. </dd></dl>
 <dd>
 <span class="tt">tipologia != null</span> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>L'istanza è inizializzata con i valori forniti e rispetta tutte le invarianti di classe. </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td></td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -478,7 +472,7 @@ Il campo relativo alla tipologia dell'aula non può essere vuoto. </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">edificio != null &amp;&amp; !edificio.isBlank()</span> </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">edificio != null &amp;&amp; !edificio.trim().isEmpty()</span> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd><span class="tt"><a class="el" href="#ac98554905f10c009c538c3a7490de004" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio)</span> </dd></dl>
 
 </div>
@@ -531,7 +525,7 @@ Il campo relativo alla tipologia dell'aula non può essere vuoto. </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">nome != null &amp;&amp; !nome.isBlank()</span> </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">nome != null &amp;&amp; !nome.trim().isEmpty()</span> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd><span class="tt"><a class="el" href="#a94d272d6e20c6d0fb1834745ae5d666c" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome)</span> </dd></dl>
 
 </div>
@@ -605,7 +599,7 @@ Il campo relativo alla tipologia dell'aula non può essere vuoto. </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce una rappresentazione testuale sintetica dell'aula. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Stringa descrittiva dell'aula (codice, nome ed edificio). </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Stringa descrittiva dell'aula (codice, nome, edificio e piano). </dd></dl>
 
 </div>
 </div>

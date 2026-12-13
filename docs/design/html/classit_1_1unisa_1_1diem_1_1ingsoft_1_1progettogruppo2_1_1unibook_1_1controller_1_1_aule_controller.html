@@ -113,16 +113,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce la tabella delle aule, i filtri di ricerca e le azioni di inserimento, modifica ed eliminazione.  
+<p>Gestisce la vista anagrafica aule, consentendo inserimento, modifica, eliminazione e filtraggio (UC1).  
  <a href="#details">Continua...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:a1d6a6984af642080fb54a5c63103b4ab" id="r_a1d6a6984af642080fb54a5c63103b4ab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d6a6984af642080fb54a5c63103b4ab">initServices</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html">AulaService</a> aulaService, <a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService)</td></tr>
-<tr class="memdesc:a1d6a6984af642080fb54a5c63103b4ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari al controller e popola la tabella delle aule.  <br /></td></tr>
+<tr class="memdesc:a1d6a6984af642080fb54a5c63103b4ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i servizi necessari e popola la tabella iniziale delle aule (UC1.4).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Gestisce la tabella delle aule, i filtri di ricerca e le azioni di inserimento, modifica ed eliminazione. </p>
+<div class="textblock"><p>Gestisce la vista anagrafica aule, consentendo inserimento, modifica, eliminazione e filtraggio (UC1). </p>
 <dl class="section author"><dt>Autore</dt><dd>Andrea </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="a1d6a6984af642080fb54a5c63103b4ab" name="a1d6a6984af642080fb54a5c63103b4ab"></a>
@@ -144,16 +144,16 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inietta i servizi necessari al controller e popola la tabella delle aule. </p>
+<p>Inietta i servizi necessari e popola la tabella iniziale delle aule (UC1.4). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">aulaService</td><td>Servizio per la gestione dell'anagrafica aule. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneService</td><td>Servizio prenotazioni utilizzato per verificare eventuali prenotazioni future prima dell'eliminazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneService</td><td>Servizio per verificare la presenza di prenotazioni future. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">aulaService != null &amp;&amp; prenotazioneService != null</span> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I servizi sono inizializzati e l'elenco delle aule è caricato nella vista. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I riferimenti ai servizi sono inizializzati e l'elenco completo delle aule è caricato nella vista. </dd></dl>
 
 </div>
 </div>

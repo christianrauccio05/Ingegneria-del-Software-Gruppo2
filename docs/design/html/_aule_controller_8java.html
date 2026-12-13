@@ -113,19 +113,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_aule_controll
 </div><!--header-->
 <div class="contents">
 
-<p>Controller JavaFX per la gestione grafica dell'anagrafica delle aule (requisiti BF01, UC1, IU2).  
+<p>Controller per la gestione dell'anagrafica delle aule didattiche (requisiti BF01, FI1.1 - FI1.7).  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
+<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAula;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Objects;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.CheckBox;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.TableView;</code><br />
+<code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.beans.property.SimpleObjectProperty;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2Econtroller_2EAuleController" id="r_it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2Econtroller_2EAuleController"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_aule_controller.html">it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la tabella delle aule, i filtri di ricerca e le azioni di inserimento, modifica ed eliminazione.  <a href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_aule_controller.html#details">Continua...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la vista anagrafica aule, consentendo inserimento, modifica, eliminazione e filtraggio (UC1).  <a href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_aule_controller.html#details">Continua...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller JavaFX per la gestione grafica dell'anagrafica delle aule (requisiti BF01, UC1, IU2). </p>
+<div class="textblock"><p>Controller per la gestione dell'anagrafica delle aule didattiche (requisiti BF01, FI1.1 - FI1.7). </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -384,7 +384,7 @@ Membri pubblici</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><span class="tt">idSerie != null &amp;&amp; !idSerie.trim().isEmpty()</span> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le prenotazioni con <span class="tt">idSerieRicorrente</span> uguale a <span class="tt">idSerie</span> sono rimosse dalla memoria e dal file CSV. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le prenotazioni future con <span class="tt">idSerieRicorrente</span> uguale a <span class="tt">idSerie</span> sono rimosse dalla memoria e dal file CSV, preservando lo storico passato. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1exception_1_1_persistenza_exception.html">PersistenzaException</a></td><td>Se fallisce il salvataggio automatico su file CSV. </td></tr>

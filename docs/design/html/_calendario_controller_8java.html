@@ -113,20 +113,61 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_calendario_co
 </div><!--header-->
 <div class="contents">
 
-<p>Controller JavaFX per la visualizzazione del calendario e la gestione delle prenotazioni (requisiti BF03, UC3, IU1).  
+<p>Controller JavaFX per la visualizzazione tabellare del calendario (giornaliero/settimanale) e la gestione delle prenotazioni (requisiti BF03, UC3, IU1).  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
+<div class="textblock"><code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.model.TipologiaAttivita;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.DocenteService;</code><br />
 <code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.service.PrenotazioneService;</code><br />
+<code>import it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.time.DayOfWeek;</code><br />
+<code>import java.time.Duration;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.time.format.TextStyle;</code><br />
+<code>import java.time.temporal.TemporalAdjusters;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Locale;</code><br />
+<code>import java.util.Objects;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import java.util.Set;</code><br />
+<code>import java.util.TreeSet;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.geometry.Insets;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.ButtonBar;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.ListCell;</code><br />
+<code>import javafx.scene.control.RadioButton;</code><br />
+<code>import javafx.scene.control.Tooltip;</code><br />
+<code>import javafx.scene.layout.ColumnConstraints;</code><br />
+<code>import javafx.scene.layout.GridPane;</code><br />
+<code>import javafx.scene.layout.Priority;</code><br />
+<code>import javafx.scene.layout.VBox;</code><br />
+<code>import javafx.stage.Modality;</code><br />
+<code>import javafx.stage.Stage;</code><br />
+<code>import javafx.stage.Window;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2Econtroller_2ECalendarioController" id="r_it_2Eunisa_2Ediem_2Eingsoft_2Eprogettogruppo2_2Eunibook_2Econtroller_2ECalendarioController"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_calendario_controller.html">it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la griglia/lista delle prenotazioni, i filtri di visualizzazione e l'apertura dei dialoghi di creazione/modifica.  <a href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_calendario_controller.html#details">Continua...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la griglia oraria del dipartimento (vista giornaliera e settimanale), i filtri e le operazioni CRUD sulle prenotazioni.  <a href="classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_calendario_controller.html#details">Continua...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Controller JavaFX per la visualizzazione del calendario e la gestione delle prenotazioni (requisiti BF03, UC3, IU1). </p>
+<div class="textblock"><p>Controller JavaFX per la visualizzazione tabellare del calendario (giornaliero/settimanale) e la gestione delle prenotazioni (requisiti BF03, UC3, IU1). </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

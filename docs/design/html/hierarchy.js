@@ -7,6 +7,7 @@ var hierarchy =
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.service.AulaService", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_aula_service.html", null ],
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.AuleController", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_aule_controller.html", null ],
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.controller.CalendarioController", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1controller_1_1_calendario_controller.html", null ],
+    [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.UniBookApp.CaricamentoAction", "interfaceit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1_uni_book_app_1_1_caricamento_action.html", null ],
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.service.ConflictChecker", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1service_1_1_conflict_checker.html", null ],
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.util.CostantiUniBook", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1util_1_1_costanti_uni_book.html", null ],
     [ "it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository&lt; Aula &gt;", "classit_1_1unisa_1_1diem_1_1ingsoft_1_1progettogruppo2_1_1unibook_1_1persistence_1_1_csv_repository.html", [
