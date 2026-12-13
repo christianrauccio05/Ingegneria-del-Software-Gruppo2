@@ -39,7 +39,7 @@ import javafx.stage.Stage;
  */
 public class UniBookApp extends Application {
 
-    private static final String VIEW_MAIN = "/view/MainView.fxml";
+    private static final String VIEW_MAIN = "/it/unisa/diem/ingsoft/progettogruppo2/unibook/view/MainView.fxml";
     private static final String APP_ICON_PATH = "/it/unisa/diem/ingsoft/progettogruppo2/unibook/images/unibook_logo.png";
 
     /**
