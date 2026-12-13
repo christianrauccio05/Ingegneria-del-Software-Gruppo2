@@ -32,7 +32,7 @@
                </children>
             </HBox>
 
-            <!-- BARRA FILTRO DI RICERCA (UC2.5) -->
+            <!-- BARRA FILTRO DI RICERCA -->
             <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;">
                <padding>
                   <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
@@ -54,7 +54,7 @@
       </VBox>
    </top>
    <center>
-      <!-- TABELLA ELENCO DOCENTI E CARICO SEMESTRALE (UC2.4) -->
+      <!-- TABELLA ELENCO DOCENTI E CARICO SEMESTRALE -->
       <VBox style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
@@ -67,9 +67,6 @@
                   <TableColumn fx:id="colEmail" prefWidth="340.0" text="E-mail Istituzionale" />
                   <TableColumn fx:id="colCaricoDidattico" prefWidth="180.0" text="Carico Semestrale (h)" />
                </columns>
-               <columnResizePolicy>
-                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-               </columnResizePolicy>
                <placeholder>
                   <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Nessun docente trovato in archivio." />
                </placeholder>
@@ -78,7 +75,7 @@
       </VBox>
    </center>
    <bottom>
-      <!-- MODULO INSERIMENTO / MODIFICA E PULSANTI AZIONE (UC2.1, UC2.2, UC2.3) -->
+      <!-- MODULO INSERIMENTO / MODIFICA E PULSANTI AZIONE -->
       <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-border-color: #bcccdc; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets top="12.0" />
@@ -108,17 +105,17 @@
 
                   <Button mnemonicParsing="false" onAction="#onAggiungiDocente" style="-fx-background-color: #248a6b; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="+ Aggiungi Docente">
                      <tooltip>
-                        <Tooltip text="Registra un nuovo docente nell'anagrafica (UC2.1)" />
+                        <Tooltip text="Registra un nuovo docente nell'anagrafica" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#onModificaDocente" style="-fx-background-color: #1e3a5f; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="Modifica Selezionato">
                      <tooltip>
-                        <Tooltip text="Aggiorna nome e cognome del docente selezionato (UC2.2)" />
+                        <Tooltip text="Aggiorna nome e cognome del docente selezionato" />
                      </tooltip>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#onEliminaDocente" style="-fx-background-color: #b83232; -fx-text-fill: #ffffff; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 7 14 7 14; -fx-background-radius: 4; -fx-cursor: hand;" text="Elimina Selezionato">
                      <tooltip>
-                        <Tooltip text="Rimuove il docente selezionato se privo di prenotazioni future (UC2.3)" />
+                        <Tooltip text="Rimuove il docente selezionato se privo di prenotazioni future" />
                      </tooltip>
                   </Button>
                </children>
