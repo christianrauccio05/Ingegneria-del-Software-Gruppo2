@@ -74,6 +74,7 @@ public class MainController {
             AuleController controller = loader.getController();
             controller.initServices(aulaService, prenotazioneService);
             impostaVistaCentrale(view);
+            aggiornaBarraStato();
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile caricare la vista Aule: " + e.getMessage());
         }
@@ -90,6 +91,7 @@ public class MainController {
             DocentiController controller = loader.getController();
             controller.initServices(docenteService, prenotazioneService);
             impostaVistaCentrale(view);
+            aggiornaBarraStato();
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile caricare la vista Docenti: " + e.getMessage());
         }
@@ -106,6 +108,7 @@ public class MainController {
             RicercaDisponibilitaController controller = loader.getController();
             controller.initServices(aulaService, docenteService, prenotazioneService);
             impostaVistaCentrale(view);
+            aggiornaBarraStato();
         } catch (IOException e) {
             mostraErrore("Errore di navigazione", "Impossibile caricare la vista Ricerca Disponibilità: " + e.getMessage());
         }
