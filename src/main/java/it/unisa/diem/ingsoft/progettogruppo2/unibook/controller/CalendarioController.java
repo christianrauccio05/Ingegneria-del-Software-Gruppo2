@@ -30,6 +30,10 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import java.time.LocalTime;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.TableColumn;
 
 /**
  * @brief Gestisce la griglia/lista delle prenotazioni, i filtri di visualizzazione e l'apertura dei dialoghi di creazione/modifica.
@@ -46,6 +50,30 @@ public class CalendarioController {
 
     @FXML
     private TableView<Prenotazione> tablePrenotazioni;
+    
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> colData;
+
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colOraInizio;
+
+    @FXML
+    private TableColumn<Prenotazione, LocalTime> colOraFine;
+
+    @FXML
+    private TableColumn<Prenotazione, String> colAula;
+
+    @FXML
+    private TableColumn<Prenotazione, String> colDocente;
+
+    @FXML
+    private TableColumn<Prenotazione, TipologiaAttivita> colTipologia;
+
+    @FXML
+    private TableColumn<Prenotazione, String> colNomeAttivita;
+
+    @FXML
+    private TableColumn<Prenotazione, String> colRicorrente;
 
     @FXML
     private ComboBox<Aula> cmbFiltroAula;
@@ -87,7 +115,56 @@ public class CalendarioController {
             cmbFiltroTipologia.getItems().setAll(TipologiaAttivita.values());
         }
 
+        inizializzaTabella();
         aggiornaVista(prenotazioneService.getTutte());
+    }
+
+    /**
+     * @brief Configura le colonne e il ridimensionamento della tabella delle prenotazioni, preservando eventuali riferimenti storici.
+     */
+    private void inizializzaTabella() {
+        if (colData != null) {
+            colData.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getData()));
+        }
+        if (colOraInizio != null) {
+            colOraInizio.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getOraInizio()));
+        }
+        if (colOraFine != null) {
+            colOraFine.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getOraFine()));
+        }
+        if (colAula != null) {
+            colAula.setCellValueFactory(cellData -> {
+                Prenotazione p = cellData.getValue();
+                Aula aula = p.getAula();
+                String labelAula = (aula != null)
+                        ? aula.getCodice() + " - " + aula.getNome()
+                        : p.getCodiceAula() + " (storico)";
+                return new SimpleStringProperty(labelAula);
+            });
+        }
+        if (colDocente != null) {
+            colDocente.setCellValueFactory(cellData -> {
+                Prenotazione p = cellData.getValue();
+                Docente docente = p.getDocente();
+                String labelDocente = (docente != null)
+                        ? docente.getCognome() + " " + docente.getNome()
+                        : p.getEmailDocente() + " (storico)";
+                return new SimpleStringProperty(labelDocente);
+            });
+        }
+        if (colTipologia != null) {
+            colTipologia.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getTipologiaAttivita()));
+        }
+        if (colNomeAttivita != null) {
+            colNomeAttivita.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNomeAttivita()));
+        }
+        if (colRicorrente != null) {
+            colRicorrente.setCellValueFactory(cellData ->
+                    new SimpleStringProperty(cellData.getValue().isRicorrente() ? "Settimanale" : "Singola"));
+        }
+        if (tablePrenotazioni != null) {
+            tablePrenotazioni.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        }
     }
 
     /**
