@@ -18,6 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 /**
  * @brief Gestisce la finestra principale e il cambio dinamico delle sezioni funzionali (Calendario, Aule, Docenti, Ricerca).
@@ -115,7 +116,13 @@ public class MainController {
             controller.initServices(aulaService, docenteService, prenotazioneService);
 
             Stage dialog = new Stage();
-            dialog.initOwner(rootPane.getScene().getWindow());
+            if (rootPane != null && rootPane.getScene() != null) {
+                Window owner = rootPane.getScene().getWindow();
+                dialog.initOwner(owner);
+                if (owner instanceof Stage) {
+                    dialog.getIcons().addAll(((Stage) owner).getIcons());
+                }
+            }
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Ricerca Disponibilità Aule");
             dialog.setScene(new Scene(root));
@@ -155,6 +162,9 @@ public class MainController {
      */
     private void mostraErrore(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
+        if (rootPane != null && rootPane.getScene() != null) {
+            alert.initOwner(rootPane.getScene().getWindow());
+        }
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
