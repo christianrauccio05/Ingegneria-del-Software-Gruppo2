@@ -10,7 +10,7 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -19,7 +19,7 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# virtual machine crash logs
 hs_err_pid*
 replay_pid*
 
@@ -32,7 +32,6 @@ nbproject/private/
 *.iml
 .vscode/
 
-# Local runtime data (avoid pushing test CSVs)
-aule.csv
-docenti.csv
-prenotazioni.csv
+# Backup file corrotto e temporanei
+data/*.bak
+data/*.tmp
