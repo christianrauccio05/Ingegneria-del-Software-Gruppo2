@@ -20,6 +20,9 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.TableColumn;
 
 /**
  * @brief Gestisce la vista anagrafica aule, consentendo inserimento, modifica, eliminazione e filtraggio (UC1).
@@ -32,6 +35,27 @@ public class AuleController {
 
     @FXML
     private TableView<Aula> tableAule;
+    
+    @FXML
+    private TableColumn<Aula, String> colCodice;
+
+    @FXML
+    private TableColumn<Aula, String> colNome;
+
+    @FXML
+    private TableColumn<Aula, String> colEdificio;
+
+    @FXML
+    private TableColumn<Aula, Integer> colPiano;
+
+    @FXML
+    private TableColumn<Aula, Integer> colCapienza;
+
+    @FXML
+    private TableColumn<Aula, TipologiaAula> colTipologia;
+
+    @FXML
+    private TableColumn<Aula, String> colElettrificata;
 
     @FXML
     private TextField txtFiltroTesto;
@@ -86,7 +110,51 @@ public class AuleController {
             cmbFiltroTipologia.getItems().setAll(TipologiaAula.values());
         }
 
+        inizializzaTabella();
         aggiornaTabella(aulaService.getTutte());
+    }
+
+    /**
+     * @brief Configura le colonne della tabella aule, il ridimensionamento e il listener di selezione riga.
+     */
+    private void inizializzaTabella() {
+        if (colCodice != null) {
+            colCodice.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCodice()));
+        }
+        if (colNome != null) {
+            colNome.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getNome()));
+        }
+        if (colEdificio != null) {
+            colEdificio.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEdificio()));
+        }
+        if (colPiano != null) {
+            colPiano.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getPiano()));
+        }
+        if (colCapienza != null) {
+            colCapienza.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getCapienza()));
+        }
+        if (colTipologia != null) {
+            colTipologia.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getTipologia()));
+        }
+        if (colElettrificata != null) {
+            colElettrificata.setCellValueFactory(cellData ->
+                    new SimpleStringProperty(cellData.getValue().isElettrificata() ? "Sì" : "No"));
+        }
+
+        if (tableAule != null) {
+            tableAule.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+            tableAule.getSelectionModel().selectedItemProperty().addListener((obs, vecchia, selezionata) -> {
+                if (selezionata != null) {
+                    if (txtCodice != null) txtCodice.setText(selezionata.getCodice());
+                    if (txtNome != null) txtNome.setText(selezionata.getNome());
+                    if (txtEdificio != null) txtEdificio.setText(selezionata.getEdificio());
+                    if (txtPiano != null) txtPiano.setText(String.valueOf(selezionata.getPiano()));
+                    if (txtCapienza != null) txtCapienza.setText(String.valueOf(selezionata.getCapienza()));
+                    if (cmbTipologia != null) cmbTipologia.setValue(selezionata.getTipologia());
+                    if (chkElettrificata != null) chkElettrificata.setSelected(selezionata.isElettrificata());
+                }
+            });
+        }
     }
 
     /**
