@@ -29,7 +29,7 @@
                <children>
                   <Label minWidth="-Infinity" style="-fx-text-fill: #1e3a5f; -fx-font-size: 18px; -fx-font-weight: bold;" text="Gestione Calendario e Prenotazioni" />
                   <Separator orientation="VERTICAL" />
-                  <Label style="-fx-text-fill: #486581; -fx-font-size: 12.5px;" text="Consulta, filtra e pianifica le prenotazioni singole o ricorrenti delle aule (UC3)" />
+                  <Label style="-fx-text-fill: #486581; -fx-font-size: 12.5px;" text="Consulta, filtra e pianifica le prenotazioni singole o ricorrenti delle aule." />
                </children>
             </HBox>
 
@@ -102,7 +102,7 @@
                   <TableColumn fx:id="colRicorrente" prefWidth="100.0" text="Ricorrenza" />
                </columns>
                <placeholder>
-                  <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Nessuna prenotazione trovata per i criteri selezionati" />
+                  <Label style="-fx-text-fill: #627d98; -fx-font-size: 13px;" text="Nessuna prenotazione trovata per i criteri selezionati." />
                </placeholder>
             </TableView>
          </children>
