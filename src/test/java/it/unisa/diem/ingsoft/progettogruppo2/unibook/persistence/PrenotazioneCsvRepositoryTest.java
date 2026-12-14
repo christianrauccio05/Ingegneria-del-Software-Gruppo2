@@ -209,7 +209,7 @@ public class PrenotazioneCsvRepositoryTest {
     @Test
     public void testCaricaTuttiFileCorrotto() throws Exception {
         List<String> righeCorrotte = Arrays.asList(
-                "id;codiceAula;emailDocente;tipologiaAttivita;denominazione;data;oraInizio;oraFine;idSerieRicorrente",
+                "id;codiceAula;emailDocente;tipologiaAttivita;nomeAttivita;data;oraInizio;oraFine;idSerieRicorrente",
                 "PREN-001;F-01;m.rossi@unisa.it;LEZIONE;Corso;DATA_ERRATA;08:30;10:30;"
         );
         Files.write(csvFile, righeCorrotte, StandardCharsets.UTF_8);
