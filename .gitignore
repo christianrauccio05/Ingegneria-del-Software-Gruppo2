@@ -35,3 +35,4 @@ nbproject/private/
 # Backup file corrotto e temporanei
 data/*.bak
 data/*.tmp
+/nbproject/
