@@ -18,35 +18,39 @@ participant ":Repository<Aula>" as Repo
 Admin -> Ctrl : seleziona aula e clicca Elimina\n[onEliminaAula()]
 activate Ctrl
 
-Ctrl -> PS : filtraPrenotazioni(aulaSelezionata,\nnull, null, LocalDate.now(), null)
-activate PS
-PS --> Ctrl : prenotazioniFuture : List<Prenotazione>
-deactivate PS
+Ctrl --> Admin : chiede conferma eliminazione (Alert)
+Admin -> Ctrl : conferma eliminazione
 
-Ctrl -> Ctrl : haPrenotazioniFuture =\n!prenotazioniFuture.isEmpty()
+opt Amministratore conferma
+    Ctrl -> PS : haPrenotazioniFuturePerAula(\nselezionata.getCodice(), LocalDateTime.now())
+    activate PS
+    PS --> Ctrl : haPrenotazioniFuture : boolean
+    deactivate PS
 
-Ctrl -> AS : elimina(aulaSelezionata.getCodice(),\nhaPrenotazioniFuture)
-activate AS
+    Ctrl -> AS : elimina(selezionata.getCodice(),\nhaPrenotazioniFuture)
+    activate AS
 
-alt haPrenotazioniFuture == true oppure aula assente
-    AS --> Ctrl : <<throws>> ValidazioneException
-    Ctrl --> Admin : mostra Alert (rimozione bloccata:\nprenotazioni future presenti)
-else nessuna prenotazione futura
-    AS -> AS : rimuove aula dalla lista in memoria
-    AS -> Repo : salvaTutti(aule)
-    activate Repo
-    Repo --> AS : ok / <<throws>> PersistenzaException
-    deactivate Repo
+    alt haPrenotazioniFuture == true oppure aula assente
+        AS --> Ctrl : <<throws>> ValidazioneException
+        Ctrl --> Admin : mostra Alert (rimozione bloccata:\nprenotazioni future presenti)
+    else nessuna prenotazione futura
+        AS -> AS : rimuove aula dalla lista in memoria
+        AS -> Repo : salvaTutti(aule)
+        activate Repo
+        Repo --> AS : ok / <<throws>> PersistenzaException
+        deactivate Repo
 
-    alt salvataggio CSV riuscito
-        AS --> Ctrl : ok
-        Ctrl --> Admin : aggiorna tabella aule e mostra conferma
-    else PersistenzaException (errore I/O)
-        AS --> Ctrl : <<throws>> PersistenzaException
-        Ctrl --> Admin : mostra Alert errore salvataggio su file
+        alt salvataggio CSV riuscito
+            AS --> Ctrl : ok
+            Ctrl --> Admin : aggiorna tabella aule e mostra conferma
+        else PersistenzaException (errore I/O)
+            AS --> Ctrl : <<throws>> PersistenzaException
+            Ctrl --> Admin : mostra Alert errore salvataggio su file
+        end
     end
+
+    deactivate AS
 end
 
-deactivate AS
 deactivate Ctrl
 @enduml

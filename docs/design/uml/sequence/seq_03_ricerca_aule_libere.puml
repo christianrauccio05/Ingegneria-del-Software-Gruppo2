@@ -1,0 +1,65 @@
+@startuml
+title UC3.1 - Ricerca Rapida Aule Disponibili
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+autonumber
+
+actor "Amministratore" as Admin
+participant ":RicercaDisponibilita\nController" as Ctrl
+participant ":AulaService" as AS
+participant ":PrenotazioneService" as PS
+participant "ValidatoriInput" as Val
+participant ":RecurrencePolicy" as RP
+participant ":ConflictChecker" as CC
+
+Admin -> Ctrl : inserisce date/intervallo, orari, capienza,\ntipologia, elettrificazione e docente [onCercaAuleLibere()]
+activate Ctrl
+
+Ctrl -> AS : getTutte()
+activate AS
+AS --> Ctrl : catalogoAule : List<Aula>
+deactivate AS
+
+Ctrl -> PS : trovaAuleLibere(catalogoAule, dataInizio,\ndataFineSerie, oraInizio, oraFine, capienzaMinima,\ntipologia, soloElettrificate, docente)
+activate PS
+
+PS -> Val : validaIntervalloDate(dataInizio, dataFineSerie) &\nvalidaSlotOrario(oraInizio, oraFine)
+activate Val
+Val --> PS
+deactivate Val
+
+alt parametri temporali non validi (ValidazioneException)
+    PS --> Ctrl : <<throws>> ValidazioneException
+    Ctrl --> Admin : mostra Alert errore parametri
+else parametri temporali validi
+    PS -> RP : generaDate(dataInizio, dataFineSerie)
+    activate RP
+    RP --> PS : dateDaVerificare : List<LocalDate>
+    deactivate RP
+
+    loop per ogni aula in catalogoAule conforme a capienza, tipologia ed elettrificazione
+        loop per ogni data in dateDaVerificare
+            PS -> PS : costruisce Prenotazione di test (aula e docente)
+            PS -> CC : verificaConflitti(candidata, prenotazioni, null)
+            activate CC
+            CC --> PS : ok / <<throws>> ConflittoException
+            deactivate CC
+        end
+
+        opt nessun conflitto su tutte le date
+            PS -> PS : aggiunge aula ad auleLibere
+        end
+    end
+
+    PS --> Ctrl : auleLibere : List<Aula>
+    Ctrl --> Admin : aggiorna TableView con le aule disponibili
+end
+
+deactivate PS
+deactivate Ctrl
+@enduml
