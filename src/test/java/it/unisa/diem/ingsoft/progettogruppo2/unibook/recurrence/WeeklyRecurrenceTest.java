@@ -32,7 +32,7 @@ public class WeeklyRecurrenceTest {
 
     @Test
     public void testGeneraDate() {
-        // 1. Caso nominale su piÃ¹ settimane con estremo finale incluso (multiplo esatto di +7 giorni)
+        // 1. Caso nominale su più settimane con estremo finale incluso (multiplo esatto di +7 giorni)
         LocalDate inizio = LocalDate.of(2026, 11, 30);
         LocalDate fineEsatta = LocalDate.of(2026, 12, 21);
 
