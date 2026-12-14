@@ -243,7 +243,7 @@ public class PrenotazioneTest {
     @Test
     public void testToString() {
         assertEquals(
-                "[Lezione] Ingegneria del Software - 2026-10-12 (09:30-11:30) - Aula F1",
+                "[LEZIONE] Ingegneria del Software - 2026-10-12 (09:30-11:30) - Aula F1",
                 prenotazione.toString()
         );
     }
