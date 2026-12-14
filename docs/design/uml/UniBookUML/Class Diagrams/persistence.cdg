@@ -2,15 +2,7 @@
 
 <ClassDiagram name="main.java.it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence">
   <ClassDiagramComponents>
-    <Interface name="Repository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="460.0" yPosition="30.0">
-      <Methods>
-        <Method name="caricaTutti" returnType="List&lt;T&gt;" visibility="public"/>
-        <Method name="salvaTutti" returnType="void" visibility="public">
-          <Argument type="List&lt;T&gt;" name="elementi"/>
-        </Method>
-      </Methods>
-    </Interface>
-    <Class name="CsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" isAbstract="true" xPosition="410.0" yPosition="210.0">
+    <Class name="CsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" isAbstract="true" xPosition="618.0" yPosition="306.0">
       <Fields>
         <Field name="filePath" type="Path" visibility="protected" isFinal="true"/>
       </Fields>
@@ -24,6 +16,16 @@
         <Method name="salvaTutti" returnType="void" visibility="public">
           <Argument type="List&lt;T&gt;" name="elementi"/>
         </Method>
+        <Method name="creaCartellaSeMancante" returnType="void" visibility="private"/>
+        <Method name="inizializzaFileVuoto" returnType="void" visibility="private"/>
+        <Method name="salvaCopiaDiSicurezza" returnType="void" visibility="private"/>
+        <Method name="spostaFileAtomicamente" returnType="void" visibility="private">
+          <Argument type="Path" name="sorgente"/>
+          <Argument type="Path" name="destinazione"/>
+        </Method>
+        <Method name="eliminaFileSenzaErrori" returnType="void" visibility="private">
+          <Argument type="Path" name="percorso"/>
+        </Method>
         <Method name="getHeaderCsv" returnType="String" visibility="protected" isAbstract="true"/>
         <Method name="toCsvRow" returnType="String" visibility="protected" isAbstract="true">
           <Argument type="T" name="elemento"/>
@@ -33,8 +35,11 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="AulaCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="30.0" yPosition="510.0">
-      <Fields/>
+    <Class name="AulaCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="126.0" yPosition="896.0">
+      <Fields>
+        <Field name="HEADER" type="String" visibility="private" isStatic="true" isFinal="true"/>
+        <Field name="NUMERO_COLONNE" type="int" visibility="private" isStatic="true" isFinal="true"/>
+      </Fields>
       <Constructors>
         <Constructor visibility="public">
           <Argument type="Path" name="filePath"/>
@@ -48,10 +53,16 @@
         <Method name="fromCsvRow" returnType="Aula" visibility="protected">
           <Argument type="String" name="riga"/>
         </Method>
+        <Method name="parseBooleanoStretto" returnType="boolean" visibility="private">
+          <Argument type="String" name="valore"/>
+        </Method>
       </Methods>
     </Class>
-    <Class name="DocenteCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="430.0" yPosition="510.0">
-      <Fields/>
+    <Class name="DocenteCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="692.0" yPosition="877.0">
+      <Fields>
+        <Field name="HEADER" type="String" visibility="private" isStatic="true" isFinal="true"/>
+        <Field name="NUMERO_COLONNE" type="int" visibility="private" isStatic="true" isFinal="true"/>
+      </Fields>
       <Constructors>
         <Constructor visibility="public">
           <Argument type="Path" name="filePath"/>
@@ -67,8 +78,10 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioneCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="860.0" yPosition="510.0">
+    <Class name="PrenotazioneCsvRepository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="1925.0" yPosition="107.0">
       <Fields>
+        <Field name="HEADER" type="String" visibility="private" isStatic="true" isFinal="true"/>
+        <Field name="NUMERO_COLONNE" type="int" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="mappaAule" type="Map&lt;String, Aula&gt;" visibility="private" isFinal="true"/>
         <Field name="mappaDocenti" type="Map&lt;String, Docente&gt;" visibility="private" isFinal="true"/>
       </Fields>
@@ -89,7 +102,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Aula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="30.0" yPosition="830.0">
+    <Class name="Aula" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="744.0" yPosition="1407.0">
       <Fields>
         <Field name="codice" type="String" visibility="private" isFinal="true"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -143,7 +156,7 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Docente" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="620.0" yPosition="830.0">
+    <Class name="Docente" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1234.0" yPosition="581.0">
       <Fields>
         <Field name="email" type="String" visibility="private" isFinal="true"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -174,7 +187,7 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1040.0" yPosition="830.0">
+    <Class name="Prenotazione" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.model" visibility="public" xPosition="1800.0" yPosition="1054.0">
       <Fields>
         <Field name="id" type="String" visibility="private" isFinal="true"/>
         <Field name="codiceAula" type="String" visibility="private"/>
@@ -245,16 +258,24 @@
         <Method name="toString" returnType="String" visibility="public"/>
       </Methods>
     </Class>
+    <Interface name="Repository" package="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence" visibility="public" xPosition="705.0" yPosition="79.0">
+      <Methods>
+        <Method name="caricaTutti" returnType="List&lt;T&gt;" visibility="public"/>
+        <Method name="salvaTutti" returnType="void" visibility="public">
+          <Argument type="List&lt;T&gt;" name="elementi"/>
+        </Method>
+      </Methods>
+    </Interface>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository"/>
-    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.AulaCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
-    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.DocenteCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
-    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.AulaCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.DocenteCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.AulaCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.AulaCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.Repository"/>
     <HasRelation name="mappaAule" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="Map&lt;String, Aula&gt;"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
     <HasRelation name="mappaDocenti" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.PrenotazioneCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="Map&lt;String, Docente&gt;"/>
+    <UseRelation name="" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.DocenteCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <IsRelation name="is" source="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.DocenteCsvRepository" target="it.unisa.diem.ingsoft.progettogruppo2.unibook.persistence.CsvRepository"/>
   </ClassDiagramRelations>
 </ClassDiagram>
