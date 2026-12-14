@@ -12,7 +12,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.exception;
 
 /**
  *
- * @author chris
+ * @author Christian Rauccio
  */
 public class PersistenzaException extends Exception {
     /**
