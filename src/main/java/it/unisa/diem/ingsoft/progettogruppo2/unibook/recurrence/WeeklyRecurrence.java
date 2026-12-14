@@ -24,7 +24,9 @@ public class WeeklyRecurrence implements RecurrencePolicy {
     */
     @Override
     public List<LocalDate> generaDate(LocalDate dataInizio, LocalDate dataFine) {
-        assert dataInizio != null && dataFine != null && !dataInizio.isAfter(dataFine);
+        if (dataInizio == null || dataFine == null || dataInizio.isAfter(dataFine)) {
+            throw new IllegalArgumentException("Intervallo di date non valido per la ricorrenza settimanale.");
+        }
 
         List<LocalDate> date = new ArrayList<>();
         LocalDate corrente = dataInizio;
