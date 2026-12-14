@@ -64,7 +64,7 @@ public class PrenotazioneCsvRepositoryTest {
     @Test
     public void testGetHeaderCsv() {
         assertEquals(
-                "id;codiceAula;emailDocente;tipologiaAttivita;denominazione;data;oraInizio;oraFine;idSerieRicorrente",
+                "id;codiceAula;emailDocente;tipologiaAttivita;nomeAttivita;data;oraInizio;oraFine;idSerieRicorrente",
                 repository.getHeaderCsv()
         );
     }
