@@ -6,7 +6,7 @@ package it.unisa.diem.ingsoft.progettogruppo2.unibook.model;
 
 /**
  * 
- * @author chris
+ * @author Christian Rauccio
  */
 public enum TipologiaAttivita {
     /**
