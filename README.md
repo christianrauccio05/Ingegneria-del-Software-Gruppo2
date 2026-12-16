@@ -1,4 +1,4 @@
-##  Gruppo 2 — Sviluppatori 
+## Gruppo 2 — Sviluppatori
 
 - **Rauccio Christian**
 - **Monaco Marco**
@@ -28,9 +28,10 @@ Progetto sviluppato per il corso di **Ingegneria del Software** (Project Assignm
 
 Il progetto è strutturato con **Apache Maven** e adotta il pattern architetturale **MVC (Model-View-Controller)** stratificato per disaccoppiare completamente la logica applicativa dall'interfaccia grafica:
 
-- **Linguaggio e UI:** Java 8 (`JDK 1.8`), JavaFX, FXML (SceneBuilder) e CSS
-- **Testing:** JUnit 5 (`src/test/java`)
-- **Documentazione:** Doxygen (`Doxyfile` / `docs/doxygen`)
+- **Linguaggio e UI:** Java 8 (`JDK 1.8`), JavaFX e FXML (SceneBuilder)
+- **Build Automation:** Apache Maven `3.10.1` tramite Maven Wrapper (`mvnw` / `mvnw.cmd`)
+- **Testing:** JUnit 5 (`src/test/java` — 109 test unitari automatizzati)
+- **Documentazione:** Doxygen (`Doxyfile` / `docs/design`)
 - **Persistenza:** File system locale in formato CSV (`data/*.csv`)
 
 ---
@@ -39,20 +40,22 @@ Il progetto è strutturato con **Apache Maven** e adotta il pattern architettura
 
 ```text
 Ingegneria-del-Software-Gruppo2/
-├── data/                     # Archivi CSV (aule.csv, docenti.csv, prenotazioni.csv)
-├── docs/                     # Documentazione di requisiti, progettazione (UML) e Doxygen
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties   # Configurazione Maven Wrapper (Apache Maven 3.10.1)
+├── data/                              # Archivi CSV (aule.csv, docenti.csv, prenotazioni.csv)
+├── docs/                              # Documentazione di requisiti, progettazione (UML) e Doxygen
 ├── src/
 │   ├── main/
 │   │   ├── java/it/unisa/diem/ingsoft/progettogruppo2/unibook/
-│   │   │   ├── controller/   # Controller JavaFX delle viste FXML
-│   │   │   ├── exception/    # Eccezioni personalizzate di dominio e persistenza
-│   │   │   ├── model/        # Entità del dominio ed enumerazioni
-│   │   │   ├── persistence/  # Repository generici e implementazioni CSV atomiche
-│   │   │   ├── recurrence/   # Politiche di ricorrenza settimanale
-│   │   │   ├── service/      # Logica di business e verifica conflitti
-│   │   │   ├── util/         # Costanti regolamentari e validatori di input
-│   │   │   └── UniBookApp.java
-│   │   └── resources/        # File .fxml, foglio di stile CSS e risorse grafiche
-│   └── test/                 # Suite di test unitari JUnit 5
-├── Doxyfile                  # Configurazione per la generazione della documentazione Doxygen
-└── pom.xml                   # Configurazione del progetto Maven
+│   │   │   ├── controller/            # Controller JavaFX delle viste FXML
+│   │   │   ├── exception/             # Eccezioni personalizzate di dominio e persistenza
+│   │   │   ├── model/                 # Entità del dominio ed enumerazioni
+│   │   │   ├── persistence/           # Repository generici e implementazioni CSV atomiche
+│   │   │   ├── recurrence/            # Politiche di ricorrenza settimanale
+│   │   │   ├── service/               # Logica di business e verifica conflitti
+│   │   │   ├── util/                  # Costanti regolamentari e validatori di input
+│   │   │   └── UniBookApp.java        # Entry point dell'applicazione JavaFX
+│   │   └── resources/                 # File .fxml, fogli di stile CSS e risorse grafiche
+│   └── test/                          # Suite di test unitari JUnit 5
+├── av
